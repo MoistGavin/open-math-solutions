@@ -1,6 +1,8 @@
 # Why 144 is the exact common divisor
 
-**12 December 2026 · Number theory · Lean checked**
+**12 December 2026 · Number theory · Exactness for every positive even exponent · Lean checked**
+
+**Earlier work and scope.** The [11 December proof by joaquinkeonimenendez-ops](https://github.com/joaquinkeonimenendez-ops/oeis-conjecture-proofs/blob/fffebe412b790c1975aedbf43c5109d9279bb3b0/writeups/A403338.md) gives the exact gcd 144 for exponent 12 and a common divisor for every positive even exponent. Section 5 reports numerical evidence for general exactness and explicitly leaves it unproved. Here we prove that exactness statement for every exponent in the family.
 [Source question](https://oeis.org/A403338) · [Complete proof](../lean/PentagonalContent.lean) · [Theorems and axioms](../checks/PentagonalContent.txt)
 
 Karan Sharma’s [A403338](https://oeis.org/A403338/internal) records a divisibility pattern tested through index 10,000. Every term after the initial 1 is a multiple of 144. The first few terms actually suggest a larger common divisor. The gcd through index 6 is 1,872. Including index 7 removes the extra factor of 13.
@@ -50,7 +52,7 @@ The condition at 2 holds because $x\equiv1\pmod4$. At $k=-1$ we have $x=25$, so 
 
 The theorem `PentagonalContent.a403338_literal` states the result using the actual infinite product and the two-sided sum. The file constructs the quotient over the integers, proves uniqueness and establishes both directions of the common-divisor criterion. `PentagonalContent.exact_content` is the general theorem.
 
-The weighted series go back to Ramanujan. Berndt and Yee’s [paper on page 188 of the lost notebook](https://doi.org/10.1017/S0017089502001076) supplies context for the Eisenstein-series identities. The argument above works directly with the generating function and does not need those identities. The [OEIS snapshot](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A403/A403338.seq) described the 144 observation as empirical. On 12 December, searches of GitHub issues, pull requests and Lean code by the sequence identifier, the Left to Solve catalogue and the literature on weighted pentagonal series found no prior proof of this exact gcd formula. Historical priority remains open to correction.
+The weighted series go back to Ramanujan. Berndt and Yee’s [paper on page 188 of the lost notebook](https://doi.org/10.1017/S0017089502001076) supplies context for the Eisenstein-series identities. The argument above works directly with the generating function and does not need those identities. The [OEIS snapshot](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A403/A403338.seq) described the 144 observation as empirical. A search of GitHub repository descriptions and READMEs on 12 December 2026 located the earlier [Lean development](https://github.com/joaquinkeonimenendez-ops/oeis-conjecture-proofs/blob/fffebe412b790c1975aedbf43c5109d9279bb3b0/Oeisproofs/A403338.lean) after the initial publication of this note. Its theorem `family` gives divisibility for every exponent and `gcd_a` gives a sharp witness for exponent 12. The distinction here is the proof of sharpness for every positive even exponent. Historical priority for that extension remains open to correction.
 
 ## Independent arithmetic check
 

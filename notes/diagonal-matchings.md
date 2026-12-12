@@ -1,6 +1,8 @@
 # Counting perfect matchings with the most diagonal edges
 
-**12 December 2026 · Combinatorics · Lean checked**
+**12 December 2026 · Combinatorics · Independent verification in Lean**
+
+**Earlier proofs.** [Aarush Vankadari and Neon](https://github.com/aarushvan/math-conjectures/tree/7b620be8cacd477afa1b02e7af7bcea6ad0e1322/13-oeis-a403080-diagonal-grid) published a bijective proof and [David Ihle](https://github.com/Xaragan/Mathebeweise/tree/2fe05b536b7b8ab257f3522e67293772ca7d3a35/Mathebeweise/A403080) published a Lean proof before this one. This article provides an independent formalization and an interactive construction.
 
 [Original question](https://oeis.org/A403080) · [Final theorem](../lean/SquareGrid.lean) · [Theorems and axioms](../checks/SquareGrid.txt) · [Independent enumeration](../checks/square.py)
 
@@ -80,7 +82,7 @@ The entry point is `DiagonalDimers.Square.a403080_square`. Its companion theorem
 
 ## Source and checks
 
-Ryłko’s [original note](https://dawidrylko.github.io/lattice-dimers/notes/triangular-lattice/rectangles-by-diagonal-pieces.html) gives the upper bound and computational evidence. The [December snapshot of the question](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A403/A403080.seq) lists the factorial count as a conjecture tested through $n=10$. A search on 12 December 2026 of the author’s material, public GitHub issues, pull requests and Lean code, the Left to Solve catalogue and related literature did not turn up a proof of this count. Earlier work may exist under another description.
+Ryłko’s [original note](https://dawidrylko.github.io/lattice-dimers/notes/triangular-lattice/rectangles-by-diagonal-pieces.html) gives the upper bound and computational evidence. The [December snapshot of the question](https://github.com/oeis/oeisdata/blob/ee8c2ae176a4248f9cf5012ca3b9170db0c9bfcc/seq/A403/A403080.seq) lists the factorial count as a conjecture tested through $n=10$. An initial search missed the earlier proofs linked above. On 12 December 2026 a broader search of repository descriptions and READMEs located them. The original claim of a gap in the literature is withdrawn. Both earlier arguments also use the grouping of diagonal lines.
 
 The [independent check](../checks/square.py) enumerates grid matchings directly by scanning the board row by row and keeping the best diagonal total and its multiplicity at each frontier. It agrees through $14$ by $14$. A separate test constructs every choice through $10$ by $10$, checks incidence and compares the number of distinct outputs. All eleven last entries in the published table agree.
 

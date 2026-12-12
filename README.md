@@ -1,11 +1,11 @@
-# Solutions to open questions in mathematics
+# Mathematics in Lean
 
-An archive of proofs developed with OpenAI Codex for [Gavin Lewis’s math research site](https://math.gavinlewis.us/). Each entry links the original question, a mathematical explanation, the full Lean source and a reproducible check.
+An archive of results and independent verifications developed with OpenAI Codex for [Gavin Lewis’s math research site](https://math.gavinlewis.us/). Each entry links the original question, a mathematical explanation, the full Lean source and a reproducible check.
 
 | Question | Result | Evidence |
 | --- | --- | --- |
-| [OEIS A403080](https://oeis.org/A403080) | [A bijection proves the factorial count of every square matching with the most diagonal edges.](notes/diagonal-matchings.md) | [Lean](lean/SquareGrid.lean) · [Axioms](checks/SquareGrid.txt) · [Grid enumeration](checks/square.py) |
-| [OEIS A403338](https://oeis.org/A403338) | [The exact common divisor is 144. A single formula works for every positive even exponent.](notes/pentagonal.md) | [Lean](lean/PentagonalContent.lean) · [Axioms](checks/PentagonalContent.txt) · [Arithmetic check](checks/pentagonal.py) |
+| [OEIS A403080](https://oeis.org/A403080) | [Independent verification of the factorial count for maximum-diagonal matchings. Earlier proofs are credited in the note.](notes/diagonal-matchings.md) | [Lean](lean/SquareGrid.lean) · [Axioms](checks/SquareGrid.txt) · [Grid enumeration](checks/square.py) |
+| [OEIS A403338](https://oeis.org/A403338) | [Exact gcd for every positive even exponent, extending earlier work on the 144 case and family divisibility.](notes/pentagonal.md) | [Lean](lean/PentagonalContent.lean) · [Axioms](checks/PentagonalContent.txt) · [Arithmetic check](checks/pentagonal.py) |
 
 ## Reproduce the proofs
 
