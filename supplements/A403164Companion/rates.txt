@@ -1,0 +1,15 @@
+Every table value, the series and all three class recurrences agree through their tested ranges.
+Series checked to n=180, table to n=41.
+Direct enumeration agrees for the fixed-point and triangle refinement through n = 15
+n = 9999 relative frequencies by (triangles,fixed points)
+(0, 1) 0.449997011 limit 9/20
+(1, 0) 0.300018003 limit 3/10
+(1, 2) 0.149998996 limit 3/20
+(2, 1) 0.099985989 limit 1/10
+n = 10000 relative frequencies by (triangles,fixed points)
+(0, 0) 0.219522194 limit 9/41
+(0, 2) 0.219522194 limit 9/41
+(1, 1) 0.439024864 limit 18/41
+(2, 0) 0.097542647 limit 4/41
+(2, 2) 0.024388100 limit 1/41
+Large-size numerical checks passed. The limiting argument is separate.

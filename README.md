@@ -39,6 +39,15 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory site
 
 Open [the local collection](http://127.0.0.1:8000/solutions.html). The tracker links point to the full website at deployment. Run `node checks/explorers.mjs` with Node 22.7 or newer to test the interactive calculations. Article templates and the optional tracker staging tool are in [web](web/).
 
+## Supplementary proofs
+
+Two independent Lean projects include their own toolchains, source digests, axiom audits and verification commands. Run the commands in each linked directory to check them. The root verification script covers the main collection.
+
+* **[Fixed points and 3-cycles in A403164](supplements/A403164Companion/)**. [BBBOYRE’s earlier work](https://github.com/BBBOYRE/oeis-lean-proofs/tree/7ee52867d635dba5fd353c647720a2553eb3d89f) proves the total count and describes the split by 3-cycles. The [companion note](supplements/A403164Companion/A403164Companion.md) gives the exact joint counts with fixed points and the two limiting distributions. For example, the probability of no fixed points tends to 13/41 at even sizes and 3/10 at odd sizes.
+* **[Mirror symmetries of binary necklaces](supplements/NecklaceMirrors/)**. This separately posed problem fixes the number of beads of each color and the number of color changes. The proof counts primitive necklaces by the type of their reflection axis and classifies equality between the two counts.
+
+The assistant machine checked 51 and 36 modules respectively. Each project's numerical checks were rerun independently of Lean. These supplements carry no claim of historical priority.
+
 ## Reading the status
 
 “Lean checked” means the displayed mathematical statement has a complete kernel-checked proof. It does not certify historical priority or peer review. Each note records what the source said and what earlier work was found when the problem was selected. Corrections and references to earlier solutions are welcome in [Issues](https://github.com/MoistGavin/open-math-solutions/issues).

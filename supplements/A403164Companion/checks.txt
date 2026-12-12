@@ -1,0 +1,22 @@
+All cell tests and 165 corner parameters through size 8 passed.
+n Catalan involutions one-cycle two-cycles (counting only 3-cycles)
+0 1 1 0 0
+1 1 1 0 0
+2 2 2 0 0
+3 5 3 1 0
+4 14 6 2 0
+5 42 10 6 0
+6 132 20 12 1
+7 429 35 28 2
+8 1430 70 54 8
+9 4862 126 115 14
+10 16796 252 218 41
+11 58786 462 447 68
+12 208012 924 844 179
+13 742900 1716 1703 290
+14 2674440 3432 3222 731
+15 9694845 6435 6457 1172
+Bijections in all three classes match the generated sets at every tested size.
+Raw decompositions and simplified series agree through size 41.
+Conjectured series agrees through size 150.
+All 42 table values agree.

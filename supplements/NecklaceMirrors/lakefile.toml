@@ -1,0 +1,15 @@
+name = "open_math_solutions"
+version = "1.0.0"
+defaultTargets = ["Solutions"]
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Solutions"
+srcDir = "lean"
+globs = ["BeadBits", "BeadDecode", "BeadRotation", "RunCore", "RunOrbit", "RunPairs", "BeadRuns", "BeadQuotient", "MirrorWeight", "MirrorBase", "MirrorFixed", "BeadAxis", "BeadReverse", "RunLift", "RunPeriod", "RunPositive", "RunRoots", "MirrorParity", "RunWeighted", "BeadTransport", "BeadPairs", "BeadCounts", "MirrorRows", "MirrorRowCounts", "MirrorMarked", "MirrorDivisors", "MirrorHalving", "MirrorGrowth", "MirrorClassification", "MirrorBridge", "MirrorRun", "MirrorUnsigned", "RunFixed", "RunMoebius", "RunExample", "BeadTheorems"]
