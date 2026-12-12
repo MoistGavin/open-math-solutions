@@ -265,6 +265,10 @@ def index():
 </article>"""
     body+=f"""
 <div class="reader">
+<h2>Supplementary proofs</h2>
+<p><a href="{repo}/tree/81360f5a3fa7f170b7503078c6be916e377a27f7/supplements/A403164Companion">Fixed points and 3-cycles ↗</a> · For the permutations in <a href="https://oeis.org/A403164">A403164</a>, the probability of no fixed points tends to 13/41 at even sizes and 3/10 at odd sizes. The joint distribution builds on the same counting problem as <a href="https://github.com/BBBOYRE/oeis-lean-proofs/tree/7ee52867d635dba5fd353c647720a2553eb3d89f">BBBOYRE’s earlier total count and 3-cycle analysis</a>.</p>
+<p><a href="{repo}/tree/81360f5a3fa7f170b7503078c6be916e377a27f7/supplements/NecklaceMirrors">Mirrors of binary necklaces ↗</a> · Fix the number of beads of each color and the number of color changes. How many primitive necklaces have a mirror axis through beads, and how many have one through gaps? This is a separate counting study.</p>
+<p class="fine">Both supplements have complete Lean projects and independent numerical checks. Each has its own verification instructions. We make no priority claim for these studies.</p>
 <h2>How to check a result</h2>
 <p>Each article links the original question, a pinned copy of the Lean source and a separate numerical check. The <a href="{repo}">public repository</a> includes instructions to replay every proof in Lean’s kernel.</p>
 <p class="fine">These proofs were developed with OpenAI Codex. Searches for existing solutions and pending submissions are documented in the notes. We welcome earlier references and corrections.</p>
