@@ -1,0 +1,18 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+DirectionRealize.lean  SHA-256 4c134f4b8ba6e167254b4bc3527b5a5c68451e80ec198db7aae24fbf13b858db
+
+PlanarTransitivity.classification (S : Set PlanarTransitivity.G) :
+  PlanarTransitivity.Realizable S ↔ PlanarTransitivity.SpectrumForm S
+'PlanarTransitivity.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarTransitivity.binary_iff (S : Set PlanarTransitivity.G) :
+  (∃ X, PlanarTransitivity.Subshift X ∧ PlanarTransitivity.spectrum X = S) ↔ PlanarTransitivity.SpectrumForm S
+'PlanarTransitivity.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarTransitivity.binary_spectrum (D : Set PlanarTransitivity.G) (χ : PlanarTransitivity.Family) :
+  PlanarTransitivity.spectrum (PlanarTransitivity.binary D χ) = {v | PlanarTransitivity.Allowed D χ v}
+'PlanarTransitivity.binary_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarTransitivity.binary_subshift (D : Set PlanarTransitivity.G) (χ : PlanarTransitivity.Family) :
+  PlanarTransitivity.Subshift (PlanarTransitivity.binary D χ)
+'PlanarTransitivity.binary_subshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarTransitivity.necessary {A : Type} [TopologicalSpace A] {X : Set (PlanarTransitivity.Config A)}
+  (h : PlanarTransitivity.Subshift X) : PlanarTransitivity.SpectrumForm (PlanarTransitivity.spectrum X)
+'PlanarTransitivity.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

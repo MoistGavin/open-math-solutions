@@ -1,0 +1,19 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+RankRealize.lean  SHA-256 4742cf3d1fc749d6ef4e27ce909d30b17a7a3d48163dfb73d86b0f58ab1810b2
+
+LatticeTransitivity.classification {d : ℕ} (S : Set (LatticeTransitivity.Lattice d)) :
+  LatticeTransitivity.Realizable S ↔ LatticeTransitivity.SpectrumForm S
+'LatticeTransitivity.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.binary_iff {d : ℕ} (S : Set (LatticeTransitivity.Lattice d)) :
+  (∃ X, LatticeTransitivity.Subshift X ∧ LatticeTransitivity.spectrum X = S) ↔ LatticeTransitivity.SpectrumForm S
+'LatticeTransitivity.binary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.binary_spectrum {d : ℕ} (D : Set (LatticeTransitivity.Lattice d))
+  (χ : LatticeTransitivity.Family d) :
+  LatticeTransitivity.spectrum (LatticeTransitivity.binary D χ) = {v | LatticeTransitivity.Allowed D χ v}
+'LatticeTransitivity.binary_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.binary_subshift {d : ℕ} (D : Set (LatticeTransitivity.Lattice d))
+  (χ : LatticeTransitivity.Family d) : LatticeTransitivity.Subshift (LatticeTransitivity.binary D χ)
+'LatticeTransitivity.binary_subshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.necessary {d : ℕ} {A : Type} [TopologicalSpace A] {X : Set (LatticeTransitivity.Config d A)}
+  (h : LatticeTransitivity.Subshift X) : LatticeTransitivity.SpectrumForm (LatticeTransitivity.spectrum X)
+'LatticeTransitivity.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]

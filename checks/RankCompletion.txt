@@ -1,0 +1,29 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+RankCompletion.lean  SHA-256 ca5aae960dff4c0f7f81797fc4e70bd03b6b20a9c2ed842719cfc06e3e22543f
+
+LatticeTransitivity.Oracle.completion {d : ℕ} (f : LatticeTransitivity.Oracle.Input d) :
+  LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output f) =
+    LatticeTransitivity.forced (LatticeTransitivity.Oracle.setOfInput f)
+'LatticeTransitivity.Oracle.completion' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.uniform_minimum {d : ℕ} (f : LatticeTransitivity.Oracle.Input d) :
+  LatticeTransitivity.Subshift (LatticeTransitivity.Oracle.output f) ∧
+    IsLeast {T | LatticeTransitivity.Realizable T ∧ LatticeTransitivity.Oracle.setOfInput f ⊆ T}
+        (LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output f)) ∧
+      ∀ (A B : Finset (LatticeTransitivity.Lattice d)),
+        LatticeTransitivity.Oracle.accepts f A B = true ↔
+          LatticeTransitivity.Oracle.Occurs (LatticeTransitivity.Oracle.output f) A B
+'LatticeTransitivity.uniform_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.finite_solution {d : ℕ} (s t : Finset (LatticeTransitivity.Lattice d)) :
+  LatticeTransitivity.compatible s t = true ↔
+    LatticeTransitivity.Subshift (LatticeTransitivity.Oracle.output (LatticeTransitivity.finiteInput s)) ∧
+      ↑s ⊆ LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output (LatticeTransitivity.finiteInput s)) ∧
+        (∀ v ∈ t,
+            v ∉ LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output (LatticeTransitivity.finiteInput s))) ∧
+          ∀ (A B : Finset (LatticeTransitivity.Lattice d)),
+            LatticeTransitivity.Oracle.accepts (LatticeTransitivity.finiteInput s) A B = true ↔
+              LatticeTransitivity.Oracle.Occurs (LatticeTransitivity.Oracle.output (LatticeTransitivity.finiteInput s))
+                A B
+'LatticeTransitivity.finite_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.closed_spectra {d : ℕ} :
+  IsClosed {f | LatticeTransitivity.Realizable (LatticeTransitivity.Oracle.setOfInput f)}
+'LatticeTransitivity.closed_spectra' depends on axioms: [propext, Classical.choice, Quot.sound]

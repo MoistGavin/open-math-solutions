@@ -1,3 +1,8 @@
+import RankCompletion
+import RankWitness
+import OracleTest
+import RankRealize
+import DirectionRealize
 import MatharDFinite
 import MatharShorter
 import SpiralVisibility
@@ -153,3 +158,67 @@ import PentagonalContent
 #print axioms Mathar.A137644.d_finite
 #check Mathar.A137637.d_finite
 #print axioms Mathar.A137637.d_finite
+#check PlanarTransitivity.classification
+#print axioms PlanarTransitivity.classification
+#check PlanarTransitivity.binary_iff
+#print axioms PlanarTransitivity.binary_iff
+#check PlanarTransitivity.binary_spectrum
+#print axioms PlanarTransitivity.binary_spectrum
+#check PlanarTransitivity.binary_subshift
+#print axioms PlanarTransitivity.binary_subshift
+#check PlanarTransitivity.necessary
+#print axioms PlanarTransitivity.necessary
+#check LatticeTransitivity.classification
+#print axioms LatticeTransitivity.classification
+#check LatticeTransitivity.binary_iff
+#print axioms LatticeTransitivity.binary_iff
+#check LatticeTransitivity.binary_spectrum
+#print axioms LatticeTransitivity.binary_spectrum
+#check LatticeTransitivity.binary_subshift
+#print axioms LatticeTransitivity.binary_subshift
+#check LatticeTransitivity.necessary
+#print axioms LatticeTransitivity.necessary
+#check LatticeTransitivity.classification_and_algorithm
+#print axioms LatticeTransitivity.classification_and_algorithm
+#check LatticeTransitivity.Oracle.uniform_realization
+#print axioms LatticeTransitivity.Oracle.uniform_realization
+#check LatticeTransitivity.Oracle.output_subshift
+#print axioms LatticeTransitivity.Oracle.output_subshift
+#check LatticeTransitivity.Oracle.output_spectrum
+#print axioms LatticeTransitivity.Oracle.output_spectrum
+#check LatticeTransitivity.Oracle.accepts_iff
+#print axioms LatticeTransitivity.Oracle.accepts_iff
+#check LatticeTransitivity.Oracle.accepts
+#print axioms LatticeTransitivity.Oracle.accepts
+#check LatticeTransitivity.forced_by_choice
+#print axioms LatticeTransitivity.forced_by_choice
+#check LatticeTransitivity.forced_realizable
+#print axioms LatticeTransitivity.forced_realizable
+#check LatticeTransitivity.realizable_sInter
+#print axioms LatticeTransitivity.realizable_sInter
+#check LatticeTransitivity.simultaneous
+#print axioms LatticeTransitivity.simultaneous
+#check LatticeTransitivity.forced_minimum
+#print axioms LatticeTransitivity.forced_minimum
+#check LatticeTransitivity.forced_iff
+#print axioms LatticeTransitivity.forced_iff
+#check LatticeTransitivity.three_force_double
+#print axioms LatticeTransitivity.three_force_double
+#check LatticeTransitivity.covers_iff
+#print axioms LatticeTransitivity.covers_iff
+#check LatticeTransitivity.implies_iff
+#print axioms LatticeTransitivity.implies_iff
+#check LatticeTransitivity.compatible_iff
+#print axioms LatticeTransitivity.compatible_iff
+#check LatticeTransitivity.finite_witness
+#print axioms LatticeTransitivity.finite_witness
+#check LatticeTransitivity.finite_obstructions
+#print axioms LatticeTransitivity.finite_obstructions
+#check LatticeTransitivity.Oracle.completion
+#print axioms LatticeTransitivity.Oracle.completion
+#check LatticeTransitivity.uniform_minimum
+#print axioms LatticeTransitivity.uniform_minimum
+#check LatticeTransitivity.finite_solution
+#print axioms LatticeTransitivity.finite_solution
+#check LatticeTransitivity.closed_spectra
+#print axioms LatticeTransitivity.closed_spectra

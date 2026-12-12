@@ -1,0 +1,55 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+RankWitness.lean  SHA-256 f3462ea35eb5a1b5ef158ba63e6e762175c85694c2e84dc0ed722d41db29e6e0
+
+LatticeTransitivity.forced_by_choice {d : ℕ} {S : Set (LatticeTransitivity.Lattice d)} (h : 0 ∉ S)
+  {χ : LatticeTransitivity.Family d} (hc : LatticeTransitivity.CompleteChoice S χ) :
+  LatticeTransitivity.forced S = {v | LatticeTransitivity.Allowed (LatticeTransitivity.missing S) χ v}
+'LatticeTransitivity.forced_by_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.forced_realizable {d : ℕ} (S : Set (LatticeTransitivity.Lattice d)) :
+  LatticeTransitivity.Realizable (LatticeTransitivity.forced S)
+'LatticeTransitivity.forced_realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.realizable_sInter {d : ℕ} (𝒮 : Set (Set (LatticeTransitivity.Lattice d)))
+  (h : ∀ S ∈ 𝒮, LatticeTransitivity.Realizable S) : LatticeTransitivity.Realizable (⋂₀ 𝒮)
+'LatticeTransitivity.realizable_sInter' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.simultaneous {d : ℕ} (S N : Set (LatticeTransitivity.Lattice d)) :
+  (∃ X,
+      LatticeTransitivity.Subshift X ∧
+        S ⊆ LatticeTransitivity.spectrum X ∧ ∀ z ∈ N, z ∉ LatticeTransitivity.spectrum X) ↔
+    ∀ z ∈ N, z ∉ LatticeTransitivity.forced S
+'LatticeTransitivity.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.forced_minimum {d : ℕ} (S : Set (LatticeTransitivity.Lattice d)) :
+  IsLeast {T | LatticeTransitivity.Realizable T ∧ S ⊆ T} (LatticeTransitivity.forced S)
+'LatticeTransitivity.forced_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.forced_iff {d : ℕ} (S : Set (LatticeTransitivity.Lattice d)) (v : LatticeTransitivity.Lattice d) :
+  v ∈ LatticeTransitivity.forced S ↔
+    0 ∈ S ∨
+      v ≠ 0 ∧
+        (∃ w ∈ S, LatticeTransitivity.det v w = 0) ∧
+          ∀ (p : ℕ),
+            Nat.Prime p →
+              LatticeTransitivity.CommonDivisor p v → ∀ (θ : LatticeTransitivity.Lattice d →+ ZMod p), ∃ w ∈ S, θ w = 0
+'LatticeTransitivity.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.three_force_double {d : ℕ} {S : Set (LatticeTransitivity.Lattice d)}
+  {v w : LatticeTransitivity.Lattice d} (ha : v ∈ S) (hb : w ∈ S) (hab : v + w ∈ S) :
+  2 • v ∈ LatticeTransitivity.forced S
+'LatticeTransitivity.three_force_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.covers_iff {d p : ℕ} (s : Finset (LatticeTransitivity.Lattice d)) (hp : Nat.Prime p) :
+  LatticeTransitivity.covers s p = true ↔ ∀ (θ : LatticeTransitivity.Lattice d →+ ZMod p), ∃ w ∈ s, θ w = 0
+'LatticeTransitivity.covers_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.implies_iff {d : ℕ} (s : Finset (LatticeTransitivity.Lattice d))
+  (v : LatticeTransitivity.Lattice d) : LatticeTransitivity.implies s v = true ↔ v ∈ LatticeTransitivity.forced ↑s
+'LatticeTransitivity.implies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.compatible_iff {d : ℕ} (s t : Finset (LatticeTransitivity.Lattice d)) :
+  LatticeTransitivity.compatible s t = true ↔
+    ∃ X,
+      LatticeTransitivity.Subshift X ∧ ↑s ⊆ LatticeTransitivity.spectrum X ∧ ∀ v ∈ t, v ∉ LatticeTransitivity.spectrum X
+'LatticeTransitivity.compatible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.finite_witness {d : ℕ} (S : Set (LatticeTransitivity.Lattice d))
+  (v : LatticeTransitivity.Lattice d) :
+  v ∈ LatticeTransitivity.forced S ↔ ∃ s, ↑s ⊆ S ∧ LatticeTransitivity.implies s v = true
+'LatticeTransitivity.finite_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.finite_obstructions {d : ℕ} (S : Set (LatticeTransitivity.Lattice d)) :
+  LatticeTransitivity.Realizable S ↔
+    ∀ (s : Finset (LatticeTransitivity.Lattice d)) (v : LatticeTransitivity.Lattice d),
+      ↑s ⊆ S → v ∉ S → LatticeTransitivity.compatible s {v} = true
+'LatticeTransitivity.finite_obstructions' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,36 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+OracleTest.lean  SHA-256 1aa0eed76860fee82c0168e761d677aaae3b278a054821a3a58ecb30d7407756
+
+LatticeTransitivity.classification_and_algorithm (d : ℕ) :
+  (∀ (S : Set (LatticeTransitivity.Lattice d)), LatticeTransitivity.Realizable S ↔ LatticeTransitivity.SpectrumForm S) ∧
+    ∀ (f : LatticeTransitivity.Oracle.Input d),
+      LatticeTransitivity.Realizable (LatticeTransitivity.Oracle.setOfInput f) →
+        LatticeTransitivity.Subshift (LatticeTransitivity.Oracle.output f) ∧
+          LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output f) = LatticeTransitivity.Oracle.setOfInput f ∧
+            ∀ (A B : Finset (LatticeTransitivity.Lattice d)),
+              LatticeTransitivity.Oracle.accepts f A B = true ↔
+                LatticeTransitivity.Oracle.Occurs (LatticeTransitivity.Oracle.output f) A B
+'LatticeTransitivity.classification_and_algorithm' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.Oracle.uniform_realization {d : ℕ} (f : LatticeTransitivity.Oracle.Input d)
+  (h : LatticeTransitivity.SpectrumForm (LatticeTransitivity.Oracle.setOfInput f)) :
+  LatticeTransitivity.Subshift (LatticeTransitivity.Oracle.output f) ∧
+    LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output f) = LatticeTransitivity.Oracle.setOfInput f ∧
+      ∀ (A B : Finset (LatticeTransitivity.Lattice d)),
+        LatticeTransitivity.Oracle.accepts f A B = true ↔
+          LatticeTransitivity.Oracle.Occurs (LatticeTransitivity.Oracle.output f) A B
+'LatticeTransitivity.Oracle.uniform_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.Oracle.output_subshift {d : ℕ} (f : LatticeTransitivity.Oracle.Input d) :
+  LatticeTransitivity.Subshift (LatticeTransitivity.Oracle.output f)
+'LatticeTransitivity.Oracle.output_subshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.Oracle.output_spectrum {d : ℕ} (f : LatticeTransitivity.Oracle.Input d)
+  (h : LatticeTransitivity.SpectrumForm (LatticeTransitivity.Oracle.setOfInput f)) :
+  LatticeTransitivity.spectrum (LatticeTransitivity.Oracle.output f) = LatticeTransitivity.Oracle.setOfInput f
+'LatticeTransitivity.Oracle.output_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.Oracle.accepts_iff {d : ℕ} (f : LatticeTransitivity.Oracle.Input d)
+  (A B : Finset (LatticeTransitivity.Lattice d)) :
+  LatticeTransitivity.Oracle.accepts f A B = true ↔
+    LatticeTransitivity.Oracle.Occurs (LatticeTransitivity.Oracle.output f) A B
+'LatticeTransitivity.Oracle.accepts_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+LatticeTransitivity.Oracle.accepts {d : ℕ} (f : LatticeTransitivity.Oracle.Input d)
+  (A B : Finset (LatticeTransitivity.Lattice d)) : Bool
+'LatticeTransitivity.Oracle.accepts' depends on axioms: [propext, Classical.choice, Quot.sound]
