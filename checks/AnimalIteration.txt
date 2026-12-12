@@ -1,0 +1,16 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+AnimalIteration.lean  SHA-256 486ef622bc53e8998bc155d4aa27b5eef524ab46e4fd5b42726e368eccbbe3e2
+
+HalfAnimals.positive (m : ℕ) : HalfAnimals.gf (2 * m + 1) = HalfAnimals.next m (HalfAnimals.gf (2 * m + 1))
+'HalfAnimals.positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+HalfAnimals.count_iteration (m n : ℕ) :
+  ↑(HalfAnimals.count (2 * m + 1) n) = (PowerSeries.coeff n) ((HalfAnimals.next m)^[n] 1)
+'HalfAnimals.count_iteration' depends on axioms: [propext, Classical.choice, Quot.sound]
+HalfAnimals.count_zero (m : ℕ) : HalfAnimals.count (2 * m + 1) 0 = 1
+'HalfAnimals.count_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+HalfAnimals.count_successor (m n : ℕ) :
+  ↑(HalfAnimals.count (2 * m + 1) (n + 1)) =
+    ∑ ij ∈ Finset.antidiagonal n,
+      ↑(HalfAnimals.count (2 * m + 1) ij.1) *
+        ∑ j ∈ Finset.range (m + 1), (PowerSeries.coeff ij.2) (HalfAnimals.P (2 * m + 1) ^ (2 * j + 1))
+'HalfAnimals.count_successor' depends on axioms: [propext, Classical.choice, Quot.sound]

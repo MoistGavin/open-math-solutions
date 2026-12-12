@@ -1,3 +1,5 @@
+import AnimalIteration
+import AnimalResults
 import RankCompletion
 import RankWitness
 import OracleTest
@@ -222,3 +224,25 @@ import PentagonalContent
 #print axioms LatticeTransitivity.finite_solution
 #check LatticeTransitivity.closed_spectra
 #print axioms LatticeTransitivity.closed_spectra
+#check HalfAnimals.equation
+#print axioms HalfAnimals.equation
+#check HalfAnimals.unique_solution
+#print axioms HalfAnimals.unique_solution
+#check HalfAnimals.count_as_coeff
+#print axioms HalfAnimals.count_as_coeff
+#check HalfAnimals.A011791_eq_A259757
+#print axioms HalfAnimals.A011791_eq_A259757
+#check HalfAnimals.A011792_eq_A295537
+#print axioms HalfAnimals.A011792_eq_A295537
+#check HalfAnimals.A011791
+#print axioms HalfAnimals.A011791
+#check HalfAnimals.A011792
+#print axioms HalfAnimals.A011792
+#check HalfAnimals.positive
+#print axioms HalfAnimals.positive
+#check HalfAnimals.count_iteration
+#print axioms HalfAnimals.count_iteration
+#check HalfAnimals.count_zero
+#print axioms HalfAnimals.count_zero
+#check HalfAnimals.count_successor
+#print axioms HalfAnimals.count_successor
