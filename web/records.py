@@ -6,6 +6,64 @@ host = 'https://math.gavinlewis.us/'
 revision = 'f4c35d15569f6f9070e38af2a4f7b07151dc8ea9'
 
 entries = [
+    dict(slug='a403092', question='A403092', revision='a3da9c229e98fbc617ff5f68e3844c458ddff85d',
+         field='Integer sequences', script='hiccup-explorer.js',
+         title='How long can the sequence go without a hiccup?',
+         heading='Two growth laws for a hiccup sequence',
+         summary='A rule that looks back at earlier terms decides whether to skip a number. We prove how often it skips and how long a run can last. Jump to any term up to 10⁶⁰ without generating its predecessors.',
+         tracker='How long can a hiccup sequence run without skipping? · A403092',
+         tracker_summary='For Cloitre’s sequence, the excess a(n) − n grows like ∛(9/4) n^(2/3) and the longest run of unit gaps like ∛12 n^(1/3). Lean also verifies exact direct lookup of both quantities at every index.',
+         button='Find a term', module='HiccupGrowth', note='hiccup', numerical='hiccup.py',
+         author='Benoît Cloitre', credit='The entry reports both growth exponents from experiments through ten million gaps.',
+         original='https://arxiv.org/pdf/2612.07657#page=29', extra='Example 20 of the original paper', short='Hiccup growth',
+         more=[('Direct lookup and derivation','notes/hiccup_fast.md'),('Lean term calculation','lean/HiccupLookup.lean'),
+               ('Lean run calculation','lean/HiccupLongest.lean'),('Python calculator','checks/hiccup_fast.py')],
+         simple=('How many times can the sequence take a step of one before it skips a number?',
+                 ['Start at 3. Every step adds one or two. A step of two leaves a missing number.',
+                  'In the first ten million steps, the longest uninterrupted run of ones lasts 488 steps. The pattern of missing numbers predicts the record for any number of steps.']),
+         college=('The omitted integers have an exact spacing rule with two integer parameters.',
+                  ['Ordinary transitions shorten the initial spacing by one. When it reaches five it merges with the next spacing.',
+                   'For the controlling parameter d, the index is asymptotic to d³/12, the excess to d²/4 and the longest run to d. Taking ratios gives the two leading constants.']),
+         normal=['Lean builds the sequence from the original membership tests and proves both limits. A separate executable proof gives exact values at every index.',
+                 'Cloitre, Fokkink, Joshi and Rust announced unbounded runs. The precise growth laws and the calculation are the results presented here.']),
+    dict(slug='a403329', question='A403329', revision='43f1365cbebaca7802b6a04f3f44e92bcebff454',
+         field='Matrix theory', script='permanent-explorer.js',
+         title='Why the next permanent is always three larger',
+         heading='The smallest permanent and the gap of three',
+         summary='In a 5 × 5 matrix, one arrangement gives 280. No arrangement gives 281 or 282. We prove the minimum in every size and explain why the same gap of three persists from order 3 onward.',
+         tracker='Which arrangement minimizes the permanent? · A403329',
+         tracker_summary='The minimum satisfies m(n) = 4m(n−1) − 2m(n−2) from order 4. From order 3 there is one minimizing assignment, and the next distinct value is exactly three larger.',
+         button='Swap the labels', module='HessenbergMinimum', note='minimum-permanent', numerical='minimum.py',
+         author='Stefano Spezia', credit='Fatih Sik proposed the recurrence for the minimum. The note credits the earlier computations and work on the maximum.',
+         original='https://oeis.org/history?seq=A403329', extra='Proposed recurrence and history', short='The gap of three',
+         more=[('Uniqueness and second value','lean/HessenbergSecond.lean'),('Second value audit','checks/HessenbergSecond.txt')],
+         simple=('What is the smallest sum of products you can make by moving numbers between the diagonals?',
+                 ['Use 1 just below the diagonal. Write 2, 3, 4 and so on across the top.',
+                  'Starting at size 3, switching just the last two numbers makes the total rise by three. No switch or rearrangement can raise it by only one or two.']),
+         college=('Expand the permanent into a convolution with weights b^(i−1) aᵢ, where b is the subdiagonal.',
+                  ['Monotonicity reduces the choice of b to 1 or 2. An exact comparison and the rearrangement inequality sort the remaining row.',
+                   'The first candidate wins from order 3. Strict separation of its multipliers gives a gap of at least 3, realized by swapping the last two entries.']),
+         normal=['The labels 1 through n+1 occupy the subdiagonal and first row of an upper Hessenberg–Toeplitz matrix. Lean starts at the definition of the permanent and checks all orders, including 0 and 1.',
+                 'Independent enumeration covers all 46,233 assignments through order 7. Earlier computations reach order 21.']),
+    dict(slug='diamond', question='A403005', related=['A403066','A403291'], revision='a3da9c229e98fbc617ff5f68e3844c458ddff85d',
+         field='Graph theory', script='diamond-explorer.js',
+         title='How many atoms are exactly n bonds away?',
+         heading='Counting neighbors in stacked diamond',
+         summary='At distance three, two sites in the same crystal see 24 and 25 atoms. One formula explains the difference and proves three empirical predictions for layered diamond, including the full generating functions.',
+         tracker='How many atoms are exactly n bonds away? · A403005, A403066, A403291',
+         tracker_summary='A direct graph-distance count works for every stacking, even one that never repeats. It proves two recurrences and a generating function for all the specified sites in the 4H and 6H networks.',
+         button='Explore the layers', module='DiamondResults', note='diamond', numerical='diamond.py',
+         author='James Baker', credit='The three entries give the conjectured formulas and graph-search programs. The earlier Barlow formula accounts for the even distances.',
+         original='https://neilsloane.com/doc/Me220.pdf#page=20', extra='Conway and Sloane, §4', short='Diamond layers',
+         more=[('General counting theorem','lean/DiamondCoordination.lean'),('Formal generating functions','lean/DiamondSeries.lean')],
+         simple=('Start at one atom. How many different atoms do you reach for the first time in exactly three moves?',
+                 ['Each atom has four neighbors. At the third move, several routes can reach the same atom.',
+                  'The order of the layers decides which routes meet. In a six-layer repeat, one starting site sees 24 atoms at distance three and another sees 25.']),
+         college=('In each direction count the two kinds of layer transitions in a prefix and multiply their counts.',
+                  ['The correction to the quadratic count is the sum of these products. At odd distances, count one extra transition on the side of the oblique bonds.',
+                   'In a balanced repeat of length 2b the result satisfies a(n+4b) − a(n) = 21b(n+2b) for n ≥ 1. Second differences give the recurrences.']),
+         normal=['The proof checks which bonds occur on the occupied triangular layers, counts reachable points in each slice and removes every point accessible by a shorter walk.',
+                 'The final statements cover both orientations and every atom of each named type. Independent breadth-first searches match all 154 published terms.']),
     dict(slug='a403080', question='A403080', field='Independent verification', status='Independent Lean verification', script='board-explorer.js',
          title='How many grid matchings use the most diagonals?',
          heading='Counting matchings with the most diagonal pairs',
@@ -48,6 +106,9 @@ entries.sort(key=lambda item: item['slug']=='a403080')
 for entry in entries:
     entry.setdefault('revision',revision)
     entry.setdefault('date','2026-12-12')
+    entry.setdefault('related',[])
+    entry.setdefault('more',[])
+    entry.setdefault('status','Complete Lean proof')
     entry['path']=entry['slug']+'.html'
     entry['url']=host+entry['path']
     entry['source']='https://oeis.org/'+entry['question']
@@ -62,7 +123,7 @@ def record(e):
     return dict(id=e['slug'],title=e['tracker'],date=e['date'],project='sequences',
                 status=e.get('status','Complete Lean proof'),summary=e['tracker_summary'],
                 links=[[e['button'],e['url']],['Proof and derivation',e['notes']],['Lean theorem',e['lean']],['Axiom check',e['audit']],
-                       ['Original question',e['source']]],
+                       ['Original question',e['source']]]+[[k,'https://oeis.org/'+k] for k in e['related']],
                 explanations=dict(
                   simple=dict(summary=e['simple'][0],detail=e['simple'][1]),
                   college=dict(summary=e['college'][0],detail=e['college'][1]),

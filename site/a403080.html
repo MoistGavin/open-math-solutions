@@ -7,7 +7,7 @@
 <meta name="description" content="A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. Explore an independent verification of the factorial formula previously proved by Vankadari and Neon, and by Ihle.">
 <title>How many grid matchings use the most diagonals? · Gavin Lewis</title>
 <link rel="canonical" href="https://math.gavinlewis.us/a403080.html">
-<link rel="stylesheet" href="solutions.css?v=52c17116a471b822">
+<link rel="stylesheet" href="solutions.css?v=85101bc120445f52">
 <script type="module" src="board-explorer.js?v=03d96443a58e0fbd"></script>
 </head>
 <body>
@@ -23,7 +23,7 @@
 <p class="dek">A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. Explore an independent verification of the factorial formula previously proved by Vankadari and Neon, and by Ihle.</p>
 <div class="actions"><a class="action" href="#explore">Explore the grid ↓</a><a href="#proof">Read the proof</a><a href="#files">Source files</a></div>
 </div>
-<noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore{display:none}</style></noscript>
+<noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore,.far-box{display:none}</style></noscript>
 <section id="explore" class="lab panel" aria-label="Interactive perfect matching">
   <figure class="visual">
     <svg id="board" role="img" aria-label="Perfect matching on a six by six grid"></svg>
@@ -96,13 +96,14 @@
 <a href="https://github.com/MoistGavin/open-math-solutions/archive/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9.zip">Download proof project (.zip)</a>
 <a href="https://github.com/MoistGavin/open-math-solutions/blob/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9/notes/diagonal-matchings.md">Mathematical note ↗</a>
 <a href="https://github.com/MoistGavin/open-math-solutions/blob/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9/checks/square.py">Independent Python check ↗</a>
+
 <p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
 <span class="other">Original question</span>
 <a href="https://oeis.org/A403080">OEIS A403080 ↗</a>
 <a href="https://dawidrylko.github.io/lattice-dimers/notes/triangular-lattice/rectangles-by-diagonal-pieces.html">Ryłko’s original note ↗</a>
 <p>Dawid Ryłko submitted the sequence. The original note gives the upper bound. The factorial count was conjectured from the first eleven rows.</p>
 <p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
-<span class="other">More proofs</span><a href="a403338.html">Why 144 survives →</a>
+<span class="other">More proofs</span><a href="a403092.html">Hiccup growth →</a><a href="a403329.html">The gap of three →</a><a href="diamond.html">Diamond layers →</a><a href="a403338.html">Why 144 survives →</a>
 </aside>
 </div>
 

@@ -23,7 +23,7 @@ The script builds the modules, prints the public theorem types, checks their axi
 
 ## Interactive articles
 
-The [sequence collection](site/solutions.html) includes a grid matching explorer and a running common-divisor calculator. The files are self-contained apart from links to the source materials. To view them locally, serve the `site` folder over HTTP.
+The [live sequence collection](https://math.gavinlewis.us/solutions.html) includes calculators for the permanent, hiccup sequence and common divisors, an interactive grid of matched pairs and a rotatable diamond network. The files are self-contained apart from links to the source materials. To view them locally, serve the `site` folder over HTTP.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site

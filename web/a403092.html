@@ -1,0 +1,93 @@
+<div class="series panel" id="explore">
+  <section aria-labelledby="compute">
+    <h2 id="compute">Jump to a term</h2>
+    <form id="query" class="stack">
+      <label class="kicker" for="index">Index <i>n</i> · 1 to 10<sup>60</sup></label>
+      <div class="row"><input id="index" type="text" inputmode="numeric" autocapitalize="off" autocomplete="off" required aria-describedby="limits" value="10000000">
+        <button class="action" type="submit">Calculate</button></div>
+      <p id="limits" class="hint">Enter the digits without separators, or pick an example.</p>
+      <div class="presets">
+        <button type="button" data-n="71">71</button>
+        <button type="button" data-n="345">345</button>
+        <button type="button" data-n="10000000">10<sup>7</sup></button>
+        <button type="button" data-n="1000000000000000000">10<sup>18</sup></button>
+        <button type="button" data-n="1000000000000000000000000000000000000000000000000000000000000">10<sup>60</sup></button>
+      </div>
+    </form>
+    <div class="counts hr" aria-live="polite">
+      <div class="kicker">Term <i>a</i>(<i>n</i>)</div>
+      <div id="term" class="number"></div>
+      <p class="hint">Excess above the index &nbsp;<b id="excess" class="summand"></b></p>
+      <p class="hint">Longest run in the first <i>n</i> gaps &nbsp;<b id="run" class="summand"></b></p>
+    </div>
+    <div class="ratios hr">
+      <div class="counts"><span>Excess ÷ <i>n</i><sup>2/3</sup></span>
+        <span class="figure" id="excess-ratio"></span><span class="hint">Limit ≈ 1.310371</span></div>
+      <div class="counts"><span>Run ÷ <i>n</i><sup>1/3</sup></span>
+        <span class="figure" id="run-ratio"></span><span class="hint">Limit ≈ 2.289428</span></div>
+    </div>
+    <p class="hint">The term and both counts use exact integer arithmetic. The ratios are rounded to six decimal places.</p>
+    <a class="share" id="share" href="#explore">Link to this calculation</a>
+  </section>
+  <section aria-labelledby="patterns">
+    <h2 id="patterns">Watch the omissions</h2>
+    <p class="hint">Step through the first ten generations of the pattern, beginning at 69. Each generation starts at the last missing number of the preceding one.</p>
+    <div class="split">
+      <span class="kicker" id="where"></span>
+      <div class="stepper">
+        <button id="older" type="button" aria-label="Previous generation">−</button>
+        <button id="newer" type="button" aria-label="Next generation">+</button>
+      </div>
+    </div>
+    <figure>
+      <div id="strip" aria-hidden="true"></div>
+      <figcaption class="legend"><b id="range"></b><span style="--color:#16478b">Present</span><span style="--color:#ad450e">Missing</span></figcaption>
+    </figure>
+    <div class="counts" aria-live="polite">
+      <span id="skips"></span>
+      <span class="kicker">Distances between omissions</span>
+      <b id="spacings"></b>
+      <p class="hint" id="behavior"></p>
+    </div>
+    <div class="presets"><button id="merge" type="button">Go to the first merger</button></div>
+  </section>
+</div>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Two laws hidden in the gaps</h2>
+  <p>Start at 3. At step <i>m</i> look for <i>m</i> − 5 among the terms you have written. If it appears, check for <i>m</i> itself. Otherwise check for <i>m</i> − 2. Add one if the second check succeeds and two if it fails.</p>
+  <p>The first terms are 3, 5, 7, 9, 10, 12, 13, 15, 16, 17, 18, 19, 21, … . The step from 15 to 19 takes four unit gaps. Write <i>L</i>(<i>n</i>) for the longest such run among the first <i>n</i> gaps, including the gap from term <i>n</i> to term <i>n</i> + 1.</p>
+  <div class="result">(<i>a</i>(<i>n</i>) − <i>n</i>) / <i>n</i><sup>2/3</sup> → ∛(9/4)<br><i>L</i>(<i>n</i>) / <i>n</i><sup>1/3</sup> → ∛12</div>
+  <p>The empirical exponents in the OEIS entry are both correct. The limits also predict how large each quantity gets. At ten million the excess is 60,537. The longest run is 488.</p>
+  <h3>Track the numbers left out</h3>
+  <p>Call an omitted integer a hole. Since <i>a</i>(<i>m</i>) ≥ <i>m</i> + 2, a future term can never change an answer to a past membership test. So we can study the pattern of holes as a whole.</p>
+  <p>A jump of two leaves a hole just below its endpoint. If two successive jumps occur <i>b</i> steps apart, the holes they produce are <i>b</i> + 1 apart. That extra unit is where the growth comes from.</p>
+  <p>Take the holes <b>69, 81, 86, 90, 93</b>. The four spacings are 12, 5, 4, 3. To describe every later group we need only the starting hole <i>z</i> and two parameters <i>r</i> and <i>d</i>. They start at 69, 7 and 9.</p>
+  <ol>
+    <li>Start with a spacing of <i>r</i> + 5.</li>
+    <li>List <i>d</i>, <i>d</i> − 2, <i>d</i> − 4, … while the number is at least 10.</li>
+    <li>Include 5 if <i>d</i> is odd. Always finish with 4 and 3.</li>
+  </ol>
+  <p>Write <i>w</i> for the final hole. Adding these spacings gives</p>
+  <div class="formula"><i>w</i> = <i>z</i> + ⌊(<i>d</i> + 1)² / 4⌋ + <i>r</i> − 8.</div>
+  <h3>Why a spacing of five matters</h3>
+  <p>At a hole <i>m</i>, the first test produces a jump when <i>m</i> − 5 is present. A spacing of exactly five suppresses that jump. The other kind of jump occurs when <i>m</i> − 5 and <i>m</i> − 2 are both holes. They are three apart, which happens at the final pair of the group.</p>
+  <p>The starting alignment is <i>a</i>(71) = 94. In general <i>a</i>(<i>z</i> + 2) = <i>w</i> + 1. Reading the next inputs through <i>w</i> + 2 grows each ordinary spacing by one. The first starts two positions late, so it shrinks by one. At the other end, 4, 3 becomes 5, 4, 3 and 5, 4, 3 becomes 10, 4, 3.</p>
+  <p>When the first spacing reaches 5 it merges with the next one. Thus a new group starts at <i>w</i> and the parameters obey</p>
+  <div class="formula">If <i>r</i> &gt; 0, use (<i>r</i> − 1, <i>d</i> + 1).<br>If <i>r</i> = 0, use (<i>d</i> − 1, <i>d</i> − 1).</div>
+  <p>The last jump supplies the new alignment. Checking the initial group from the recursion and iterating this argument proves the spacing rule.</p>
+  <h3>From the spacings to the constants</h3>
+  <p>Take the group with <i>z</i> + 2 ≤ <i>n</i> &lt; <i>w</i> + 2. The exact spacing sum and induction through both transitions give the following estimates, valid from term 71 onward.</p>
+  <div class="formula"><i>d</i>³ − 8<i>d</i>² ≤ 12<i>n</i> ≤ <i>d</i>³ + 50<i>d</i>²<br>
+  <i>d</i>² − 8<i>d</i> ≤ 4(<i>a</i>(<i>n</i>) − <i>n</i>) ≤ <i>d</i>² + 16<i>d</i><br>
+  <i>d</i> − 9 ≤ <i>L</i>(<i>n</i>) ≤ <i>d</i> + 65</div>
+  <p>The first line forces <i>d</i> to grow without bound. The three main terms are then <i>d</i>³/12, <i>d</i>²/4 and <i>d</i>. Divide out the powers of <i>n</i> to get the two constants. The mathematical note gives the induction, including the step where two spacings merge.</p>
+  <h3>How the calculator jumps ahead</h3>
+  <p>Between mergers the sum <i>r</i> + <i>d</i> stays fixed. Write it as 2<i>q</i> + 2. The first value of <i>q</i> is 7 and each merger doubles it. Summing the shifts of <i>z</i> gives a cubic formula for the start of any group. A binary search then finds the group containing the chosen term.</p>
+  <p>The first <i>m</i> descending spacings contain exactly <i>m</i>(<i>d</i> − <i>m</i>) present integers. A second search finds the term within the group. A run record can improve only in its first two spacings. This takes a number of integer operations proportional to the number of digits in the index.</p>
+  <h3>Earlier work and checks</h3>
+  <p><a href="https://arxiv.org/pdf/2612.07657#page=29">Cloitre, Fokkink, Joshi and Rust, Example 20</a> describe the mergers and announce arbitrarily long runs. They also announce a separate result on non-morphicity with a proof to come. The results here concern both precise growth laws and direct calculation. Our searches found no earlier proof of these limits.</p>
+  <p>The independent recursion check matched every omission from 69 through ten million gaps. A separate test compared 444,855 pairs of values returned by this calculator with direct computation.</p>
+</article>
+@RESOURCES@
+</div>

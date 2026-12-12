@@ -1,0 +1,93 @@
+<section id="explore" class="lab panel" aria-label="Interactive diamond network">
+  <figure class="visual crystal-visual">
+    <div>
+      <canvas id="crystal" width="1000" height="900" role="img" aria-label="Atoms within three bonds of a 6H hexagonal site"></canvas>
+      <div class="legend">
+        <span style="--color:#df6515">Start</span><span style="--color:#88a3c5">Nearer</span><span style="--color:#2166bc">At distance <b id="distance">3</b></span>
+      </div>
+    </div>
+    <div class="camera">
+      <p class="hint">Drag the crystal or use the sliders to rotate it.</p>
+      <div class="row">
+        <label class="slider">Rotation<input id="angle" type="range" min="0" max="359" value="23"></label>
+        <label class="slider">Tilt<input id="elevation" type="range" min="-80" max="80" value="18"></label>
+        <button type="button" id="reset-view">Reset view</button>
+      </div>
+    </div>
+  </figure>
+  <div class="controls">
+    <div class="counts" aria-live="polite">
+      <span class="kicker" id="which-site"></span>
+      <div class="number" id="shell-total">24 atoms</div>
+      <small id="cluster-size"></small>
+    </div>
+    <div class="counts">
+      <label class="kicker" for="radius">Distance in bonds</label>
+      <div class="stepper">
+        <button id="closer" type="button" aria-label="One bond closer">−</button>
+        <div class="slider"><input type="range" id="radius" min="0" max="8" step="1" value="3">
+          <div class="split"><span>0</span><span>4</span><span>8</span></div>
+        </div>
+        <button id="further" type="button" aria-label="One bond farther">+</button>
+      </div>
+    </div>
+    <div class="stack" id="sites">
+      <div class="split kicker"><span>Starting site</span><span>Count</span></div>
+      <button type="button" class="split" id="site-0"><span>4H · hexagonal</span><b>24</b></button>
+      <button type="button" class="split" id="site-1"><span>6H · hexagonal</span><b>24</b></button>
+      <button type="button" class="split" id="site-2"><span>6H · cubic by hexagonal</span><b>25</b></button>
+    </div>
+    <div class="counts hr">
+      <span class="kicker">Base count + upward term + downward term</span>
+      <div class="bigcount" id="how"></div>
+      <small>The colored atoms come from a graph search. The formula counts changes of direction in the layer sequence. The two counts are checked against one another.</small>
+    </div>
+    <a class="share" href="#explore" id="share">Link to this view</a>
+  </div>
+</section>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Count each atom on its first visit</h2>
+  <p>Each atom in this model of diamond has four bonds. Follow two and you can reach 12 new atoms. At the next step, routes can meet. Which routes meet depends on the order of the layers.</p>
+  <p>The letters A, B and C name the three ways to position a triangular layer. The 4H stack repeats <b>ABAC</b>. The 6H stack repeats <b>ABCACB</b>. Each layer is a pair of sheets, joined by vertical bonds. A lower atom also has three sloping bonds to the layer below. An upper atom has three to the layer above.</p>
+  <p>Call a layer hexagonal if the letters on either side match and cubic otherwise. Now switch between the two 6H sites in the explorer. At distance 3, the hexagonal site has 24 neighbors. A cubic site with its sloping bonds going to a hexagonal layer has 25.</p>
+  <div class="result">At every distance, two products of counts of layer transitions give the exact answer. The rule works even when the layers never repeat.</div>
+  <h3>Read the layer sequence</h3>
+  <p>Begin at a lower atom. Read <i>d</i> transitions upward. Count a plus for A to B, B to C or C to A, and a minus for the reverse. Multiply the number of pluses by the number of minuses to get <i>U</i>(<i>d</i>). Repeat downward to get <i>D</i>(<i>d</i>). For a starting atom on the upper sheet, interchange the two directions.</p>
+  <p>Let <i>a</i>(<i>n</i>) count the atoms whose <em>shortest</em> route takes <i>n</i> bonds. The starting atom gives <i>a</i>(0) = 1. For positive distances we obtain</p>
+  <div class="formula"><i>a</i>(2<i>m</i>) = 10<i>m</i>² + 2 + <i>U</i>(<i>m</i>) + <i>D</i>(<i>m</i>)<br>
+  <i>a</i>(2<i>m</i> + 1) = 10<i>m</i>² + 10<i>m</i> + 4 + <i>U</i>(<i>m</i>) + <i>D</i>(<i>m</i> + 1).</div>
+  <p>At distance 3, the first product is always zero. Two downward transitions in the same direction give a second product of zero. A change of direction gives one. That is the extra atom in the 6H example.</p>
+  <section class="far-box stack" aria-label="Calculate at a large distance">
+    <h3>Beyond the model</h3>
+    <form id="count-query" class="stack">
+      <label for="far" class="hint">Any distance from 0 through 10<sup>30</sup>, without separators</label>
+      <div class="row"><input type="text" inputmode="numeric" autocomplete="off" required id="far" value="100">
+        <button type="submit" class="action">Count</button></div>
+    </form>
+    <div class="counts" aria-live="polite">
+      <strong>Distance <span id="chosen-distance"></span></strong>
+      <div class="split"><a href="https://oeis.org/A403005">4H hexagonal</a><b id="sum-0"></b></div>
+      <div class="split"><a href="https://oeis.org/A403066">6H hexagonal</a><b id="sum-1"></b></div>
+      <div class="split"><a href="https://oeis.org/A403291">6H cubic by hexagonal</a><b id="sum-2"></b></div>
+    </div>
+  </section>
+  <h3>Why the count works</h3>
+  <p>First allow walks with repeated vertices. A slice through all atoms reached after exactly <i>n</i> steps is a hexagon of lattice points. It can shrink to a triangle or a point. In integer coordinates it consists of pairs <i>i</i>, <i>j</i> for which <i>i</i>, <i>j</i> and <i>i</i> + <i>j</i> all lie between −<i>B</i> and <i>A</i>.</p>
+  <p>Crossing a plus transition raises <i>A</i> by one. Crossing a minus transition raises <i>B</i> by one. This follows by checking the three shortest sloping bond vectors. The size of the slice is</p>
+  <div class="formula">(<i>A</i> + <i>B</i> + 1)² − <i>A</i>(<i>A</i> + 1)/2 − <i>B</i>(<i>B</i> + 1)/2.</div>
+  <p>The two subtractions cut triangular corners off the square of coordinate pairs. With <i>p</i> plus and <i>q</i> minus transitions on the way to a layer <i>d</i> levels away, the slice parameters are <i>A</i> = <i>p</i> + <i>M</i> − <i>d</i> and <i>B</i> = <i>q</i> + <i>M</i> − <i>d</i>. Here <i>M</i> is the maximum depth in that direction.</p>
+  <p>After 2<i>m</i> steps the walk ends at a lower atom, reaching depth <i>m</i> on both sides. After another step the downward side gains one layer. This accounts for the different arguments in the odd formula.</p>
+  <p>Every bond changes upper to lower or lower to upper. Any shorter walk to an endpoint has the same parity, and going out and back adds two steps. To count atoms first reached after <i>n</i> steps, subtract the set reached after <i>n</i> − 2. In each old layer the two parameters increase together, so its growth depends only on their sum. Only the outermost layers retain a dependence on which signs occurred. These give the products <i>U</i> and <i>D</i>.</p>
+  <h3>Three empirical formulas follow</h3>
+  <p>In a balanced repeat of 2<i>b</i> transitions, each kind occurs <i>b</i> times. Extending a prefix by one such repeat increases its product by <i>bd</i> + <i>b</i>². Substituting into the two formulas gives, for <i>n</i> ≥ 1,</p>
+  <div class="formula"><i>a</i>(<i>n</i> + 4<i>b</i>) − <i>a</i>(<i>n</i>) = 21<i>b</i>(<i>n</i> + 2<i>b</i>).</div>
+  <p>Use <i>b</i> = 2 for 4H and 3 for 6H. The second difference of the right side vanishes. This gives Baker’s recurrences from index 11 for <a href="https://oeis.org/A403005">A403005</a> and 15 for <a href="https://oeis.org/A403066">A403066</a>. For <a href="https://oeis.org/A403291">A403291</a>, multiply the generating series by (1 − <i>x</i>)²(1 − <i>x</i>¹²). Only degrees 0 through 14 remain. Their coefficients are</p>
+  <div class="formula">1, 2, 5, 5, 5, 5, 7, 3, 7, 5, 5, 5, 5, 2, 1.</div>
+  <p>The Lean proof includes all three generating functions, upper and lower sites, and all starting positions of each indicated type.</p>
+  <h3>What was known</h3>
+  <p><a href="https://neilsloane.com/doc/Me220.pdf#page=20">Conway and Sloane’s 1997 formula for Barlow packings</a> gives the even distances by joining lower atoms two bonds apart. Odd distances need the unequal depths above and below the starting layer. <a href="https://doi.org/10.1021/cm00014a025">O’Keeffe’s 1991 paper</a> concerns site classification. Only its abstract and bibliographic record were available for this review.</p>
+  <p>We found no earlier proof of these three empirical formulas in the sources checked. A separate graph search matched all 154 terms in the three entries and the direct formula through distance 64 for the three example roots.</p>
+</article>
+@RESOURCES@
+</div>

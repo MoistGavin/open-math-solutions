@@ -1,0 +1,59 @@
+<section id="explore" class="lab panel" aria-label="Explore the permanent">
+  <figure class="visual">
+    <div class="matrix-frame"><table id="matrix" aria-label="Current matrix"></table></div>
+    <figcaption class="legend">
+      <span style="--color:#12705b">Subdiagonal</span>
+      <span style="--color:#b24609">Changed row labels</span>
+    </figcaption>
+  </figure>
+  <div class="controls">
+    <div class="split">
+      <label class="control">Order <select id="order"><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option><option value="6">6 × 6</option><option value="7">7 × 7</option><option value="8">8 × 8</option><option value="9">9 × 9</option></select></label>
+      <button type="button" id="mix">Shuffle</button>
+    </div>
+    <div class="stack">
+      <div class="kicker">Subdiagonal &nbsp; | &nbsp; First row</div>
+      <div class="btngroup" id="labels"></div>
+      <p id="instruction" class="hint" aria-live="polite"></p>
+    </div>
+    <div class="counts hr" aria-live="polite">
+      <div class="kicker">Permanent</div>
+      <div class="number" id="permanent"></div>
+      <span class="emphasis" id="difference"></span>
+    </div>
+    <div class="presets">
+      <button type="button" id="best">Minimum &nbsp;<b id="minimum"></b></button>
+      <button type="button" id="second">Next value &nbsp;<b id="next"></b></button>
+    </div>
+    <div class="stack"><p class="hint" id="explain"></p>
+    <a class="share" id="share" href="#explore">Link to this arrangement</a></div>
+  </div>
+</section>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>The cheapest swap</h2>
+  <p>Choose one entry from every row, using each column once. Multiply the chosen entries together, then add the products over all possible choices. This sum is the <em>permanent</em>.</p>
+  <p>For an <i>n</i> × <i>n</i> matrix, assign the numbers 1 through <i>n</i> + 1 to the subdiagonal and the first row in any order. Each label continues down its own diagonal. Everything below the subdiagonal is zero. Which arrangement gives the smallest permanent?</p>
+  <div class="result">From order 3 onward, the unique minimum puts 1 on the subdiagonal and 2, 3, …, <i>n</i> + 1 across the top. The next distinct permanent is always exactly 3 larger.</div>
+  <p>At order 5 the permanent jumps from 280 to 283. Try moving 2 off the main diagonal. The much larger jump gives a clue about which positions matter most.</p>
+  <h3>A recurrence for every arrangement</h3>
+  <p>Call the subdiagonal <i>b</i>, the first row <i>a</i>₁, …, <i>a</i>ₙ, and the permanent of the first <i>k</i> rows and columns <i>P</i>ₖ. Put <i>P</i>₀ = 1. When the first row chooses column <i>i</i>, the first <i>i</i> − 1 columns have only one possible way to contribute a nonzero product. Each must take the entry <i>b</i> just below the diagonal. The rest is a smaller copy of the matrix.</p>
+  <div class="formula"><i>P</i>ₖ = ∑<sub>1 ≤ i ≤ k</sub> <i>b</i><sup>i−1</sup> <i>a</i>ᵢ <i>P</i><sub>k−i</sub>.</div>
+  <p>Call the factor <i>b</i><sup>i−1</sup> <i>a</i>ᵢ the weight <i>u</i>ᵢ. Increasing any weight can only increase or preserve the permanent. When the main diagonal differs from 1, swap the label 1 into the subdiagonal. Even at the position <i>i</i> where 1 used to sit the weight falls from <i>b</i><sup>i−1</sup> to <i>b</i>, or stays the same. When the diagonal is 1, use the same reasoning to put 2 on the subdiagonal.</p>
+  <h3>Why the smaller entries come first</h3>
+  <p>Fix one of the two remaining subdiagonals. Let <i>Q</i> be the permanent sequence with the row sorted into increasing order, and let <i>v</i> be its weights. Write <i>T</i>ⱼ = ∑<sub>ℓ=0…j</sub> <i>P</i>ℓ <i>Q</i><sub>j−ℓ</sub>. Expanding the recurrence on either side of this sum gives the exact identity</p>
+  <div class="formula"><i>P</i>ₙ − <i>Q</i>ₙ = ∑<sub>i=1…n</sub> (<i>u</i>ᵢ − <i>v</i>ᵢ) <i>T</i><sub>n−i</sub>.</div>
+  <p>The multipliers <i>b</i><sup>i−1</sup> <i>T</i><sub>n−i</sub> decrease weakly across the row. For <i>b</i> = 1, each <i>Q</i> term at least doubles. For <i>b</i> = 2, the same is true after the step from <i>Q</i>₀ = 1 to <i>Q</i>₁ = 1, because the sorted weights 1, 6, 16, 40, … at least double. In the convolution the extra term <i>P</i><sub>j+1</sub> covers this initial deficit of <i>P</i>ⱼ. Thus <i>T</i><sub>j+1</sub> ≥ <i>bT</i>ⱼ in both cases.</p>
+  <p>The rearrangement inequality puts the smallest row labels opposite the largest multipliers. So the sorted row wins in each case. We can now compare two fixed sequences.</p>
+  <h3>The minimum and the gap</h3>
+  <p>Write <i>M</i> for the sorted candidate with subdiagonal 1 and <i>B</i> for the other. The recurrence gives <i>M</i>₂ = <i>B</i>₂ = 7, <i>M</i>₃ = 24 and <i>B</i>₃ = 29. For <i>k</i> ≥ 4, shifting the weights by one step gives</p>
+  <div class="formula"><i>M</i>ₖ = 4<i>M</i><sub>k−1</sub> − 2<i>M</i><sub>k−2</sub>,<br><i>B</i>ₖ ≥ 3<i>B</i><sub>k−1</sub> + 4<i>B</i><sub>k−2</sub>.</div>
+  <p>As <i>M</i><sub>k−1</sub> ≤ 4<i>M</i><sub>k−2</sub>, induction keeps <i>B</i> at least three ahead from order 3. The minimum begins 1, 1, 7, 24, 82, 280, 956, …, including the empty matrix. At order 1 the subdiagonal goes unused.</p>
+  <p>With <i>b</i> = 1, adjacent multipliers in the comparison differ by at least three. Correcting even one inversion of distinct labels lowers the weighted sum by at least three. For <i>b</i> = 2 with 1 off the main diagonal, the earlier exchange leaves the top row starting at 3 or more. For <i>b</i> ≥ 3 and a diagonal of at least 2, every weight dominates the sorted candidate, and the third is at least 9 in place of 4. The case of a main diagonal of 1 was settled by <i>B</i>.</p>
+  <p>Finally swap only the last two entries of the minimizing row. The two rows still start at 2, giving <i>T</i>₁ = 2 + 2 and <i>T</i>₀ = 1. The exact change is <b>4 − 1 = 3</b>.</p>
+  <h3>Earlier work and checks</h3>
+  <p>Fatih Sik <a href="https://oeis.org/history?seq=A403329">proposed the recurrence</a> and <a href="https://github.com/FatihSik/oeis/tree/181240b8e73071fd8c23434b31df49b85bf0dd4b/A403325-hessenberg-toeplitz">checked it through order 15</a>. <a href="https://zenodo.org/records/25084620">Malcolm McBratney</a> extended the computation to order 21. We found no earlier proof of the minimum or the gap in the sources checked. The related maximum has separate prior proofs, listed in the mathematical note.</p>
+  <p>Lean starts from the permutation definition of a matrix permanent and checks the optimum over all valid assignments. A second implementation enumerated all 46,233 assignments through order 7. The explorer sums products of actual entries by recording which columns have already been used.</p>
+</article>
+@RESOURCES@
+</div>
