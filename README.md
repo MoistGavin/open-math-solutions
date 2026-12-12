@@ -4,18 +4,19 @@ An archive of proofs developed with OpenAI Codex for [Gavin Lewis’s math resea
 
 | Question | Result | Evidence |
 | --- | --- | --- |
+| [OEIS A403080](https://oeis.org/A403080) | [A bijection proves the factorial count of every square matching with the most diagonal edges.](notes/diagonal-matchings.md) | [Lean](lean/SquareGrid.lean) · [Axioms](checks/SquareGrid.txt) · [Grid enumeration](checks/square.py) |
 | [OEIS A403338](https://oeis.org/A403338) | [The exact common divisor is 144. A single formula works for every positive even exponent.](notes/pentagonal.md) | [Lean](lean/PentagonalContent.lean) · [Axioms](checks/PentagonalContent.txt) · [Arithmetic check](checks/pentagonal.py) |
 
 ## Reproduce the proofs
 
-Install [Lean via elan](https://lean-lang.org/install/), clone the repository, and run the following commands from its root. The toolchain and Mathlib revision are pinned.
+Install [Lean via elan](https://lean-lang.org/install/) and Python 3.9 or later, clone the repository, and run the following commands from its root. The toolchain and Mathlib revision are pinned.
 
 ```sh
 lake exe cache get
 ./verify.sh
 ```
 
-The script builds the modules, prints the public theorem types and their axiom dependencies, then runs Lean’s kernel replay tool on the compiled declarations. The reported axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. The numerical checks use Python 3.9 or later and can be run separately.
+The script builds the modules, prints the public theorem types, checks their axiom dependencies and the recorded source digests, then runs Lean’s kernel replay tool on the compiled declarations. The reported axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. The numerical checks use Python 3.9 or later and can be run separately.
 
 ## Reading the status
 

@@ -1,0 +1,19 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+SquareGrid.lean  SHA-256 318c5e3d7be83746c8cfc1b3c57dfb5bf03f9286770c682f75e40bede90de565
+
+DiagonalDimers.Square.squareEquiv (n : ℕ) : DiagonalDimers.Choices n ≃ DiagonalDimers.Square.MaxSquare n
+'DiagonalDimers.Square.squareEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiagonalDimers.Square.upper {n : ℕ} {S : Set DiagonalDimers.Square.Edge} (h : DiagonalDimers.Square.Matching n S) :
+  DiagonalDimers.Square.count DiagonalDimers.Square.diagonal S ≤ 2 * n * (n - 1)
+'DiagonalDimers.Square.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiagonalDimers.Square.a403080_square (n : ℕ) :
+  Nat.card
+      { S //
+        DiagonalDimers.Square.Matching n S ∧
+          Nat.card { e // e ∈ S ∧ e.2.1 = e.1.1 + 1 ∧ e.2.2 = e.1.2 + 1 } = 2 * n * (n - 1) } =
+    if n % 2 = 0 then n.factorial ^ 2 else (n - 1).factorial * (n + 1).factorial
+'DiagonalDimers.Square.a403080_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiagonalDimers.Square.attained (n : ℕ) :
+  ∃ S,
+    DiagonalDimers.Square.Matching n S ∧ DiagonalDimers.Square.count DiagonalDimers.Square.diagonal S = 2 * n * (n - 1)
+'DiagonalDimers.Square.attained' depends on axioms: [propext, Classical.choice, Quot.sound]

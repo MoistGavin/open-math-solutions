@@ -1,3 +1,4 @@
+import SquareGrid
 import PentagonalContent
 #check PentagonalContent.weighted_hasSum
 #print axioms PentagonalContent.weighted_hasSum
@@ -13,3 +14,11 @@ import PentagonalContent
 #print axioms PentagonalContent.a403338_dvd
 #check PentagonalContent.a403338_literal
 #print axioms PentagonalContent.a403338_literal
+#check DiagonalDimers.Square.squareEquiv
+#print axioms DiagonalDimers.Square.squareEquiv
+#check DiagonalDimers.Square.upper
+#print axioms DiagonalDimers.Square.upper
+#check DiagonalDimers.Square.a403080_square
+#print axioms DiagonalDimers.Square.a403080_square
+#check DiagonalDimers.Square.attained
+#print axioms DiagonalDimers.Square.attained

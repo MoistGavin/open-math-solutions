@@ -12,4 +12,4 @@ rev = "v4.33.1"
 [[lean_lib]]
 name = "Solutions"
 srcDir = "lean"
-globs = ["PentagonalContent"]
+globs = ["PentagonalContent", "DimerPaths", "DimerBoard", "DimerBlocks", "DiagonalMatchings", "DimerCoordinates", "DimerIncidence", "SquareGrid"]

@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 cd "$(dirname "$0")"
 lake build
-lake env lean -DwarningAsError=true Audit.lean
-lake env leanchecker -v PentagonalContent
+transcript="$(mktemp)"
+trap 'rm -f "$transcript"' EXIT
+lake env lean -DwarningAsError=true Audit.lean | tee "$transcript"
+python3 checks/audit.py < "$transcript"
+lake env leanchecker -v PentagonalContent DimerPaths DimerBoard DimerBlocks DiagonalMatchings DimerCoordinates DimerIncidence SquareGrid
