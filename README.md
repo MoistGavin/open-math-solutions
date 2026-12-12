@@ -4,6 +4,7 @@ An archive of results and independent verifications developed with OpenAI Codex 
 
 | Question | Result | Evidence |
 | --- | --- | --- |
+| [OEIS A403092](https://oeis.org/A403092) | [Two growth laws for a hiccup sequence. Exact leading constants for the excess and longest run of unit gaps.](notes/hiccup.md) | [Lean](lean/HiccupGrowth.lean) · [Axioms](checks/HiccupGrowth.txt) · [Recursion check](checks/hiccup.py) |
 | [OEIS A403329](https://oeis.org/A403329) | [The minimum Hessenberg–Toeplitz permanent. The minimizer is unique from order 3, and the next value is exactly three larger.](notes/minimum-permanent.md) | [Minimum](lean/HessenbergMinimum.lean) · [Next value](lean/HessenbergSecond.lean) · [Axioms](checks/HessenbergSecond.txt) · [Matrix check](checks/minimum.py) |
 | [OEIS A403080](https://oeis.org/A403080) | [Independent verification of the factorial count for maximum-diagonal matchings. Earlier proofs are credited in the note.](notes/diagonal-matchings.md) | [Lean](lean/SquareGrid.lean) · [Axioms](checks/SquareGrid.txt) · [Grid enumeration](checks/square.py) |
 | [OEIS A403338](https://oeis.org/A403338) | [Exact gcd for every positive even exponent, extending earlier work on the 144 case and family divisibility.](notes/pentagonal.md) | [Lean](lean/PentagonalContent.lean) · [Axioms](checks/PentagonalContent.txt) · [Arithmetic check](checks/pentagonal.py) |

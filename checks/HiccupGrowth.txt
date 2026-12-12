@@ -1,0 +1,37 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HiccupGrowth.lean  SHA-256 c787089a932eaf02538d3d21a0dd14c51606407552a3a2e188c41b641e0079c9
+
+Hiccup.initial : Hiccup.a 1 = 3
+'Hiccup.initial' depends on axioms: [propext, Quot.sound]
+Hiccup.recursion (n : ℕ) (hn : 1 ≤ n) :
+  Hiccup.a (n + 1) =
+    Hiccup.a n +
+      if
+          n + 1 - 5 ∈ Hiccup.history n ∧ n + 1 ∈ Hiccup.history n ∨
+            n + 1 - 5 ∉ Hiccup.history n ∧ n + 1 - 2 ∈ Hiccup.history n then
+        1
+      else 2
+'Hiccup.recursion' depends on axioms: [propext, Quot.sound]
+Hiccup.mem_history (x n : ℕ) : x ∈ Hiccup.history n ↔ ∃ i, 1 ≤ i ∧ i ≤ n ∧ Hiccup.a i = x
+'Hiccup.mem_history' depends on axioms: [propext, Quot.sound]
+Hiccup.longest_spec (n : ℕ) : Hiccup.HasRun n (Hiccup.longest n)
+'Hiccup.longest_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.HasRun.le {n k : ℕ} (h : Hiccup.HasRun n k) : k ≤ Hiccup.longest n
+'Hiccup.HasRun.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.Round.next {z r j : ℕ} (h : Hiccup.Round z r j) :
+  Hiccup.Round (Hiccup.nextZ z r j) (Hiccup.nextR r j) (Hiccup.nextJ r j)
+'Hiccup.Round.next' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.estimates {n : ℕ} (h : 71 ≤ n) : ∃ d, Hiccup.Estimates n d
+'Hiccup.estimates' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.excess_cube : Filter.Tendsto (fun n => ↑(Hiccup.a n - n) ^ 3 / ↑n ^ 2) Filter.atTop (nhds (9 / 4))
+'Hiccup.excess_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.longest_cube : Filter.Tendsto (fun n => ↑(Hiccup.longest n) ^ 3 / ↑n) Filter.atTop (nhds 12)
+'Hiccup.longest_cube' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.excess_asymptotic :
+  Filter.Tendsto (fun n => (↑(Hiccup.a n) - ↑n) / ↑n ^ (2 / 3)) Filter.atTop (nhds ((9 / 4) ^ (1 / 3)))
+'Hiccup.excess_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.longest_asymptotic :
+  Filter.Tendsto (fun n => ↑(Hiccup.longest n) / ↑n ^ (1 / 3)) Filter.atTop (nhds (12 ^ (1 / 3)))
+'Hiccup.longest_asymptotic' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.arbitrarily_long (k : ℕ) : ∃ i, 1 ≤ i ∧ ∀ u < k, Hiccup.a (i + u + 1) = Hiccup.a (i + u) + 1
+'Hiccup.arbitrarily_long' depends on axioms: [propext, Classical.choice, Quot.sound]

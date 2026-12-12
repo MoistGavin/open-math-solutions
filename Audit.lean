@@ -1,3 +1,4 @@
+import HiccupGrowth
 import HessenbergSecond
 import HessenbergMinimum
 import SquareGrid
@@ -40,3 +41,27 @@ import PentagonalContent
 #print axioms HT.next_value
 #check HT.second_minimum
 #print axioms HT.second_minimum
+#check Hiccup.initial
+#print axioms Hiccup.initial
+#check Hiccup.recursion
+#print axioms Hiccup.recursion
+#check Hiccup.mem_history
+#print axioms Hiccup.mem_history
+#check Hiccup.longest_spec
+#print axioms Hiccup.longest_spec
+#check Hiccup.HasRun.le
+#print axioms Hiccup.HasRun.le
+#check Hiccup.Round.next
+#print axioms Hiccup.Round.next
+#check Hiccup.estimates
+#print axioms Hiccup.estimates
+#check Hiccup.excess_cube
+#print axioms Hiccup.excess_cube
+#check Hiccup.longest_cube
+#print axioms Hiccup.longest_cube
+#check Hiccup.excess_asymptotic
+#print axioms Hiccup.excess_asymptotic
+#check Hiccup.longest_asymptotic
+#print axioms Hiccup.longest_asymptotic
+#check Hiccup.arbitrarily_long
+#print axioms Hiccup.arbitrarily_long
