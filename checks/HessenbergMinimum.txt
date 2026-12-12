@@ -1,0 +1,12 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HessenbergMinimum.lean  SHA-256 e0625ba2662b4c7f68ada7a2055e7f889b8869d81e922e5ca32625879bdc48c7
+
+HT.value_succ (b : ℕ) (a : ℕ → ℕ) (k : ℕ) :
+  HT.value b a (k + 1) = ∑ i ∈ Finset.range (k + 1), b ^ i * a (i + 1) * HT.value b a (k - i)
+'HT.value_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+HT.Labels.complete {n b : ℕ} {a : ℕ → ℕ} (h : HT.Labels n b a) : Function.Bijective h.label
+'HT.Labels.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+HT.a403329 (n : ℕ) : IsLeast (HT.possible n) (HT.minSeq n)
+'HT.a403329' depends on axioms: [propext, Classical.choice, Quot.sound]
+HT.a403329_recurrence (k : ℕ) : HT.minSeq (k + 4) + 2 * HT.minSeq (k + 2) = 4 * HT.minSeq (k + 3)
+'HT.a403329_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]

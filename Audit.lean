@@ -1,3 +1,5 @@
+import HessenbergSecond
+import HessenbergMinimum
 import SquareGrid
 import PentagonalContent
 #check PentagonalContent.weighted_hasSum
@@ -22,3 +24,19 @@ import PentagonalContent
 #print axioms DiagonalDimers.Square.a403080_square
 #check DiagonalDimers.Square.attained
 #print axioms DiagonalDimers.Square.attained
+#check HT.value_succ
+#print axioms HT.value_succ
+#check HT.Labels.complete
+#print axioms HT.Labels.complete
+#check HT.a403329
+#print axioms HT.a403329
+#check HT.a403329_recurrence
+#print axioms HT.a403329_recurrence
+#check HT.gap
+#print axioms HT.gap
+#check HT.minimum_unique
+#print axioms HT.minimum_unique
+#check HT.next_value
+#print axioms HT.next_value
+#check HT.second_minimum
+#print axioms HT.second_minimum

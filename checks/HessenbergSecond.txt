@@ -1,0 +1,13 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HessenbergSecond.lean  SHA-256 ead9e001901a0b092917ff29742a7cb93736bd46dd72a998c9f3f1363d15dbeb
+
+HT.gap {n b : ℕ} {a : ℕ → ℕ} (hn : 3 ≤ n) (h : HT.Labels n b a) (hne : ¬(b = 1 ∧ HT.row n a = HT.row n HT.low)) :
+  HT.small n + 3 ≤ HT.value b a n
+'HT.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+HT.minimum_unique {n b : ℕ} {a : ℕ → ℕ} (hn : 3 ≤ n) (h : HT.Labels n b a) :
+  (HT.board b a n).permanent = HT.minSeq n ↔ b = 1 ∧ HT.row n a = HT.row n HT.low
+'HT.minimum_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+HT.next_value (n : ℕ) (hn : 3 ≤ n) : HT.value 1 (HT.nextRow n) n = HT.small n + 3
+'HT.next_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+HT.second_minimum {n : ℕ} (hn : 3 ≤ n) : IsLeast {m | m ∈ HT.possible n ∧ HT.minSeq n < m} (HT.minSeq n + 3)
+'HT.second_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
