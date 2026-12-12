@@ -164,3 +164,62 @@ for(const [i,root] of roots.entries()) {
   }
 }
 console.log('Confirmed 154 diamond counts, all bond lengths, angles, and distances through 16, and large-index shifts through 10^30.');
+
+import {point, radius, sight, gap as spiralGap, exact as spiralCount, sceneMax, largestIndex} from '../site/spiral-explorer.js';
+const sequence=[], previous=new Set();
+let lines=0;
+for (let n=0;n<=10000;n++) {
+  const p=point(n), [x,y]=p, r=radius(n);
+  assert.ok(!previous.has(String(p)));
+  assert.equal(Math.max(Math.abs(x),Math.abs(y),Math.abs(x+y)),r);
+  const a=spiralCount(n);
+  sequence.push(a);
+  if (n<=sceneMax) {
+    let visible=0;
+    for(let m=0;m<n;m++) {
+      lines++;
+      const {g,first}=sight(n,m);
+      if (first===null) visible++;
+      else {
+        assert.ok(previous.has(String(first)));
+        assert.equal(spiralGap(first,p),1);
+        assert.equal(spiralGap(first,point(m)),g-1);
+      }
+    }
+    assert.equal(visible,a);
+  }
+  previous.add(String(p));
+}
+assert.equal(createHash('sha256').update(sequence.join(',')).digest('hex'),'28d891395370cd1538ba21ca6742b9ff5604f0054835a33be60e0eefd968c6e7');
+for (const [n,a] of [[1e6,608146],[1e8,60796177],[1e10,6079278325]]) assert.equal(spiralCount(n),a);
+for (let r=1;3*r*(r+1)<largestIndex;r++) {
+  const end=3*r*(r+1);
+  assert.equal(radius(end),r);
+  assert.equal(radius(end+1),r+1);
+  assert.deepEqual(point(end),[r,-r]);
+  assert.deepEqual(point(end+1),[r+1,-r]);
+}
+for (const bad of [-1,1.5,NaN,largestIndex+1]) assert.throws(()=>spiralCount(bad),RangeError);
+assert.throws(()=>sight(10,10),RangeError);
+console.log('Spiral matched 10,001 published terms, '+lines+' lines of sight and three large examples.');
+
+import {parts as binomialParts,direct as binomialSum,recurrence as binomialSequence} from '../site/binomial-explorer.js';
+let familyTests=0;
+for(const kind of ['A','B']) {
+  const param=kind==='A'?1:2;
+  const n=kind==='A'?500:1000;
+  const hash=kind==='A'?'87a7f2a5f55c0f4f5102ee84ffa121f3c558b72f86c5dbd33f7ea963e69b682c':'53e10b51b0619d4342b57a732569c7bde2de61bb40eda39c24e4256ee661f74a';
+  const shorter=binomialSequence(kind,n,param);
+  assert.deepEqual(shorter,binomialSequence(kind,n,param,true));
+  assert.equal(createHash('sha256').update(shorter.join(',')).digest('hex'),hash);
+  for(let v=0;v<=12;v++) {
+    const predicted=binomialSequence(kind,60,v);
+    for (let i=0;i<=60;i++) {
+      assert.equal(predicted[i],binomialSum(kind,i,v));
+      assert.ok(binomialParts(kind,i,v).some(t=>t.value>0n));
+      familyTests++;
+    }
+  }
+}
+assert.deepEqual(binomialParts('A',3,1).map(t=>t.value),[1n,24n,50n,20n]);
+console.log('Both recurrence orders matched 1,502 table values and '+familyTests+' family cases matched direct sums.');

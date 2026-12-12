@@ -1,0 +1,75 @@
+<div class="series panel sums" id="explore">
+  <section aria-labelledby="sum-title">
+    <h2 id="sum-title">Build the sum</h2>
+    <div class="btngroup" role="group" aria-label="Base sequence">
+      <button id="which-a" type="button" aria-pressed="true">A137644</button>
+      <button id="which-b" type="button" aria-pressed="false">A137637</button>
+    </div>
+    <div class="split">
+      <label for="term-index">Index <i>n</i> · up to 60</label>
+      <div class="stepper">
+        <button type="button" id="back-term" aria-label="Previous term">−</button>
+        <input type="number" id="term-index" min="3" max="60" value="3">
+        <button type="button" id="next-term" aria-label="Next term">+</button>
+      </div>
+    </div>
+    <div class="split">
+      <label class="control"><span id="param-name">Weight v</span><select id="parameter"></select></label>
+      <button type="button" id="restore">Original value</button>
+    </div>
+    <div class="counts hr">
+      <div class="kicker">Contribution at each <i>k</i></div>
+      <p id="term-formula"></p>
+      <svg id="bars" viewBox="0 0 520 224" role="img" aria-label="Terms in the binomial sum"></svg>
+      <div class="control"><span id="factor-term">k = 2</span><div class="slider"><input type="range" id="term-slider" min="0" max="3" value="2" aria-label="Choose summand k"></div></div>
+      <p id="factor-values"></p>
+      <p class="hint" id="portion"></p>
+    </div>
+    <p class="hint">Tap a bar or drag the slider. C(<i>m</i>, <i>j</i>) counts ways to choose <i>j</i> objects from <i>m</i>. The orange bar is the selected contribution.</p>
+  </section>
+  <section aria-labelledby="compare-title">
+    <div class="counts" aria-live="polite" aria-atomic="true">
+      <div class="kicker"><span id="sequence-name"></span> · <span id="term-label"></span></div>
+      <div class="number" id="result-direct"></div>
+      <p id="verify"></p>
+    </div>
+    <h2 id="compare-title">Use <span id="order">3</span> earlier terms</h2>
+    <p>Add these signed products. Each uses a previous term and its coefficient in the recurrence.</p>
+    <div id="weights"></div>
+    <p>Divide the sum by <b id="divide"></b> to get the same answer.</p>
+    <p id="method-count" class="hint"></p>
+    <a class="share" id="share" href="#explore">Link to this calculation</a>
+  </section>
+</div>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Three numbers are enough to get 95</h2>
+  <p>The first sum begins 1, 3, 16, 95, 591. To calculate 95 from the definition, set <i>n</i> = 3 and add the four contributions 1, 24, 50 and 20. There is a second route. Use the three earlier totals.</p>
+  <div class="formula">(17,520 × 16 − 1,624 × 3 + 1,002 × 1) / 2,910 = 95</div>
+  <p>The multipliers change with <i>n</i>, but the number of previous totals stays fixed. On 11 December 2026, R. J. Mathar proposed recurrences with four and five previous terms for two sums submitted by Paul D. Hanna. Both recurrences hold at every index where all those terms exist.</p>
+  <div class="result">A137644 needs only three previous terms.<br>A137637 needs only four.</div>
+  <p>These shorter formulas use higher-degree polynomials. You can also put a weight on each term in the first sum, or change the row of the second array, and still get a recurrence of fixed length.</p>
+  <h3>Two sums with different shapes</h3>
+  <p>In the notation above, the two sums run from <i>k</i> = 0 through <i>n</i>. A choice of more objects than are available contributes zero.</p>
+  <div class="formula"><i>A</i>(<i>n</i>) = ∑ C(<i>n</i> + <i>k</i>, <i>k</i>) C(<i>n</i> + <i>k</i>, <i>n</i> − <i>k</i>)<br>
+  <i>B</i>(<i>n</i>) = ∑ C(2<i>k</i> + 2, <i>k</i>) C(2<i>k</i> + 2, <i>n</i> − <i>k</i>)</div>
+  <p>In the first sum change the weight from 1 to <i>v</i><sup>k</sup>. In the second replace the 2 added to 2<i>k</i> with <i>d</i>. These are the two controls in the calculator.</p>
+  <h3>Turn a proposed identity into cancellation</h3>
+  <p>Move every term of a proposed recurrence to the same side. Expand each sum and collect the contributions at the same <i>k</i>. The goal is to express that combined contribution as a difference.</p>
+  <div class="formula">Contribution at <i>k</i> = <i>H</i>(<i>k</i> + 1) − <i>H</i>(<i>k</i>)</div>
+  <p>Adding over <i>k</i> cancels every interior value. Only <i>H</i>(<i>n</i> + 1) − <i>H</i>(0) remains. In both proofs the two endpoint values are zero.</p>
+  <p>How can we find <i>H</i>? Write each summand using factorials. For a negative integer <i>m</i>, set the reciprocal factorial 1/<i>m</i>! to zero. This convention preserves 1/(<i>m</i> − 1)! = <i>m</i>/<i>m</i>! across the boundary. Each shifted sum can now use a common factorial factor <i>T</i>(<i>k</i>) multiplied by a polynomial.</p>
+  <p>The consecutive factors satisfy <i>D</i>(<i>k</i> + 1)<i>T</i>(<i>k</i> + 1) = <i>N</i>(<i>k</i>)<i>T</i>(<i>k</i>) for explicit polynomials <i>D</i> and <i>N</i>. Try <i>H</i>(<i>k</i>) = <i>D</i>(<i>k</i>)<i>T</i>(<i>k</i>)<i>P</i>(<i>k</i>). Polynomial expansion is enough to verify the choice of <i>P</i>. The note gives the full polynomials.</p>
+  <h3>The second sum needs one more step</h3>
+  <p>Let <i>E</i>(<i>n</i>) be what remains after moving all terms of Mathar’s second recurrence to one side. For <i>n</i> ≥ 6, a linear polynomial <i>P</i> gives the following identity by cancellation.</p>
+  <div class="formula"><i>n E</i>(<i>n</i>) + (<i>n</i> − 2) <i>E</i>(<i>n</i> − 1) = 0</div>
+  <p>Substituting 1, 6, 32, 170, 899 and 4,764 gives <i>E</i>(5) = 0. The identity then forces every later error to vanish. A second proof gives a recurrence for every row <i>d</i> of <a href="https://oeis.org/A137634">A137634</a>. At row 2 a linear combination of these two identities eliminates the oldest term, giving the shorter formula.</p>
+  <h3>What the generating functions satisfy</h3>
+  <p>For a series <i>F</i>(<i>x</i>), the coefficient of degree <i>j</i> in <i>xF</i>′ is <i>j</i> times the same coefficient in <i>F</i>. For <i>x</i>²<i>F</i>″ the multiplier is <i>j</i>(<i>j</i> − 1). Since Mathar’s coefficients are quadratic, these derivatives and the series itself suffice.</p>
+  <p>The first sum gives a homogeneous second-order differential equation. For the second, the two initial coefficients leave 48(1 + <i>x</i>) on the right. Multiply the derivative of that equation by 1 + <i>x</i> and subtract the equation itself. The right side vanishes. This gives a homogeneous third-order equation and completes both D-finiteness proofs.</p>
+  <h3>Checks and earlier work</h3>
+  <p>Both entries already recorded generating functions. The results here verify Mathar’s exact recurrences, the shorter forms and the families above. The literature search found a <a href="https://doi.org/10.1016/j.disc.2020.111826">2020 paper by Yang and Yang</a> on related path counts. We could search its index but could not inspect the whole paper.</p>
+  <p>The direct sums and recurrence calculations matched through index 100. Both recurrences for each sequence reproduced all 1,502 terms in the two public tables. Lean verifies the full statements from the defining sums.</p>
+</article>
+@RESOURCES@
+</div>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="At point 9 you can see seven of the nine earlier points. At point 10,000 you can see 6,098. We prove that the visible fraction approaches 6/π² and give an exact count at every stop.">
+<title>How far can you see along a hexagonal spiral? · Gavin Lewis</title>
+<link rel="canonical" href="https://math.gavinlewis.us/a401675.html">
+<link rel="stylesheet" href="solutions.css?v=81d91ca9595b66cf">
+<script type="module" src="spiral-explorer.js?v=53ac080a7d6029b1"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><span aria-hidden="true">∴</span>Gavin Lewis</a>
+<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html">Sequence proofs</a><a href="https://github.com/MoistGavin/open-math-solutions">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="intro">
+<div class="byline"><a href="https://oeis.org/A401675">OEIS A401675 ↗</a><span>Lattice geometry</span><time datetime="2026-12-12">12 December 2026</time><span class="verified">Lean checked</span></div>
+<h1>How far can you see along a hexagonal spiral?</h1>
+<p class="dek">At point 9 you can see seven of the nine earlier points. At point 10,000 you can see 6,098. We prove that the visible fraction approaches 6/π² and give an exact count at every stop.</p>
+<div class="actions"><a class="action" href="#explore">Trace a line of sight ↓</a><a href="#proof">Read the proof</a><a href="#files">Source files</a></div>
+</div>
+<noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore,.far-box{display:none}</style></noscript>
+<div class="lab panel sky-lab" id="explore">
+  <section class="visual">
+    <div class="split"><span class="kicker" id="level"></span><span class="kicker">Basis 1, 1 + ω</span></div>
+    <svg xmlns="http://www.w3.org/2000/svg" id="sky" viewBox="0 0 480 432" role="img" aria-label="Hexagonal spiral with a line of sight between the selected points" aria-describedby="obstacle"></svg>
+    <div class="legend sky-key">
+      <span style="--color:#b44415">Observer</span><span style="--color:#1453a0">Visible</span>
+      <span class="hollow">Hidden</span><span style="--color:#fbba38">First blocker</span>
+    </div>
+    <div class="row sky-options">
+      <label><input id="trace-path" type="checkbox" checked> Trace spiral</label>
+      <label><input id="labels" type="checkbox" checked> Labels through ring 5</label>
+    </div>
+  </section>
+  <section class="controls">
+    <div class="counts" aria-live="polite" aria-atomic="true">
+      <span class="kicker">Earlier points in view</span>
+      <div class="number" id="visible-count"></div>
+      <p class="hint"><b id="fraction"></b> &nbsp;·&nbsp; Limit 60.792710%</p>
+    </div>
+    <div class="stack">
+      <div class="split">
+        <label for="eye">Observer <i>n</i></label>
+        <div class="stepper">
+          <button type="button" id="previous" aria-label="Previous observer">−</button>
+          <input type="number" id="eye" value="40" min="1" max="468">
+          <button type="button" id="next" aria-label="Next observer">+</button>
+        </div>
+      </div>
+      <input id="eye-slider" type="range" min="1" max="468" value="40" aria-label="Move the observer along the spiral">
+      <div class="presets">
+        <button type="button" data-n="9" data-m="3">9</button>
+        <button type="button" data-n="40" data-m="0">40</button>
+        <button type="button" data-n="67" data-m="23">67</button>
+        <button type="button" data-n="126" data-m="63">126</button>
+        <button type="button" data-n="468" data-m="0">468</button>
+      </div>
+    </div>
+    <div class="counts hr">
+      <div class="split"><label for="aim">Look toward <i>m</i></label><input type="number" id="aim" min="0" max="39" value="0"></div>
+      <p class="hint">Tap any earlier point or enter its number. The dark ring marks your choice.</p>
+    </div>
+    <div class="counts sightline" aria-live="polite" aria-atomic="true">
+      <span class="kicker" id="line-title"></span><b id="line-result"></b>
+      <p id="obstacle" class="hint"></p>
+    </div>
+    <div class="split small"><a class="share" id="share" href="#explore">Link to this view</a><a href="#calculate">Try a larger index ↓</a></div>
+  </section>
+</div>
+<section class="panel sky-search" id="calculate" aria-labelledby="big-title">
+  <div class="stack">
+    <h2 id="big-title">Look further along the spiral</h2>
+    <form class="stack" id="big-query">
+      <label class="hint" for="big-index">Enter an index from 0 to 10 billion</label>
+      <div class="row">
+        <input type="number" inputmode="numeric" id="big-index" value="10000000000" min="0" max="10000000000" required>
+        <button class="action" type="submit">Calculate</button>
+      </div>
+      <div class="presets">
+        <button type="button" data-large="10000">10,000</button>
+        <button type="button" data-large="1000000">One million</button>
+        <button type="button" data-large="10000000000">Ten billion</button>
+      </div>
+    </form>
+  </div>
+  <div class="counts" aria-live="polite" aria-atomic="true">
+    <span class="kicker">Visible points</span>
+    <div class="number" id="large-value"></div>
+    <p id="large-ratio"></p>
+    <p class="hint">The exact sum has <span id="number-divisors"></span> terms. Only the percentage is rounded.</p>
+    <a class="share small" id="big-share" href="#calculate">Link to this calculation</a>
+  </div>
+</section>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Visibility from a moving point</h2>
+  <p>Stand at point 9 and look back at point 3. Point 2 lies exactly halfway between you. Point 6 is also hidden, this time by point 1. You can see the other seven points. Each time you move, the whole view changes.</p>
+  <p>Let <i>a</i>(<i>n</i>) count the earlier points you can see from point <i>n</i>. Karan Sharma observed that a familiar number seemed to describe the visible fraction. Lean checks the limit for every way of going to infinity along the spiral, including stops partway along a side.</p>
+  <div class="result"><i>a</i>(<i>n</i>) / <i>n</i> → 6 / π² ≈ 60.79%</div>
+  <h3>When is the view clear?</h3>
+  <p>The two basis vectors of the drawing have unit length and meet at 60°. In these coordinates, two points with displacement (<i>x</i>, <i>y</i>) can see each other exactly when gcd(<i>x</i>, <i>y</i>) = 1.</p>
+  <p>A common factor <i>g</i> greater than one places another lattice point a fraction 1/<i>g</i> along the segment. Conversely, when the coordinates are coprime, some integer combination of them is 1. Apply the same combination at any intermediate lattice point. The fraction of the journey would have to be an integer, which is impossible strictly between zero and one.</p>
+  <h3>Count multiples in the six directions</h3>
+  <p>Suppose point <i>n</i> is in ring <i>r</i>, so 3<i>r</i>(<i>r</i> − 1) &lt; <i>n</i> ≤ 3<i>r</i>(<i>r</i> + 1). Let <i>M</i><sub>d</sub> count earlier points whose two coordinate differences from the observer are divisible by <i>d</i>.</p>
+  <p>At point 9 these counts are 9, 2, 0, 0. Exactly two points share a factor of two, so 9 − 2 = 7 remain. In larger rings, factors overlap. The Möbius function μ corrects for each overlap by inclusion and exclusion.</p>
+  <div class="formula"><i>a</i>(<i>n</i>) = ∑<sub>1 ≤ d ≤ 2r</sub> μ(<i>d</i>) <i>M</i><sub>d</sub></div>
+  <p>Every displacement has both coordinates bounded by 2<i>r</i> in absolute value, so this finite sum suffices. To compute each count take consecutive pairs from the cycle</p>
+  <div class="formula"><i>x</i>, &nbsp;<i>x</i> + <i>y</i>, &nbsp;<i>y</i>, &nbsp;−<i>x</i>, &nbsp;−<i>x</i> − <i>y</i>, &nbsp;−<i>y</i>.</div>
+  <p>On each side of the hexagon, the corresponding pair gives the ring and the position along that side. For example, on the second side a point is (<i>s</i> − <i>t</i>, <i>t</i>). Its pair is (<i>x</i> + <i>y</i>, <i>y</i>) = (<i>s</i>, <i>t</i>).</p>
+  <p>Requiring the pair to agree with the observer’s pair modulo <i>d</i> picks out every <i>d</i>th ring and then every <i>d</i>th position. The number of positions increases by one from each selected ring to the next. Sum that arithmetic progression, add the center when it qualifies and include only the part of ring <i>r</i> that has already been visited. The mathematical note gives the exact integer formula used above.</p>
+  <h3>Why the motion washes out</h3>
+  <p>On one side, counting all the complete rings gives either <i>c</i>(<i>c</i> − 1)/2 or <i>c</i>(<i>c</i> + 1)/2, with <i>c</i> within one of <i>r</i>/<i>d</i>. The unfinished side adds at most <i>r</i>/<i>d</i> + 1. These estimates hold wherever the observer stands.</p>
+  <div class="formula">|<i>M</i><sub>d</sub> − <i>n</i> / <i>d</i>²| ≤ 18<i>r</i> / <i>d</i> + 13</div>
+  <p>Sum the errors and bound the tail of the convergent series ∑ μ(<i>d</i>)/<i>d</i>² = 1/ζ(2) = 6/π². This gives a bound at every positive index.</p>
+  <div class="formula">|<i>a</i>(<i>n</i>) − 6<i>n</i> / π²| ≤ <i>r</i> (47 + 18 log(2<i>r</i>))</div>
+  <p>The index grows quadratically in the ring number. Dividing by <i>n</i> sends the error to zero. This proves the limit even when the stopping point changes with every ring.</p>
+  <h3>What was known</h3>
+  <p>The density of visible lattice points is classical. See <a href="https://arxiv.org/abs/math-ph/9903046">Baake, Grimm and Warrington</a> for that background. Here the observer moves with the frontier. The proof handles the exact spiral, including its unfinished outer ring, and yields a finite counting algorithm. Our search found no earlier proof or pending answer for this entry.</p>
+  <p>A separate check walks the lattice in the basis 1, ω, where ω = e<sup>2πi/3</sup>. It matched all 10,001 values in <a href="https://oeis.org/A401675/b401675.txt">Sharma’s table</a> and checked 769,892 counts <i>M</i><sub>d</sub> against direct enumeration.</p>
+</article>
+<aside class="resources" id="files" aria-label="Sources and checks">
+<h2>Proof files</h2>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/a597b6240ca32cdb64e00a05900b3af6d209daac/lean/SpiralVisibility.lean">Final Lean theorem ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/a597b6240ca32cdb64e00a05900b3af6d209daac/checks/SpiralVisibility.txt">Axioms and statement ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/archive/a597b6240ca32cdb64e00a05900b3af6d209daac.zip">Download proof project (.zip)</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/a597b6240ca32cdb64e00a05900b3af6d209daac/notes/spiral.md">Mathematical note ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/a597b6240ca32cdb64e00a05900b3af6d209daac/checks/spiral.py">Independent Python check ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/a597b6240ca32cdb64e00a05900b3af6d209daac/lean/SpiralExact.lean">Exact counting formula ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/a597b6240ca32cdb64e00a05900b3af6d209daac/lean/SpiralLimit.lean">Uniform error and limit ↗</a>
+<p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
+<span class="other">Original question</span>
+<a href="https://oeis.org/A401675">OEIS A401675 ↗</a>
+<a href="https://oeis.org/history?seq=A401675">Revision history ↗</a>
+<p>Karan Sharma submitted the sequence. The entry proposes the limit from a point moving along the Eisenstein spiral.</p>
+<p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
+<span class="other">More proofs</span><a href="binomial.html">Binomial recurrences →</a><a href="a403092.html">Hiccup growth →</a><a href="a403329.html">The gap of three →</a><a href="diamond.html">Diamond layers →</a><a href="a403338.html">Why 144 survives →</a><a href="a403080.html">Counting grid matchings →</a>
+</aside>
+</div>
+
+</main>
+<footer><div class="wrap split"><a class="brand" href="/">Gavin Lewis · Math research</a><a href="https://github.com/MoistGavin/open-math-solutions/issues">Corrections and earlier references ↗</a></div></footer>
+</body>
+</html>

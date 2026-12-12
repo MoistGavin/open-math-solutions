@@ -145,11 +145,46 @@ def crystal_plate():
         lines.append(f'<circle cx="{x:.3f}" cy="{y:.3f}" r="{r}" fill="{c}" stroke="white" stroke-width=".016"/>')
     return '<div class="plate crystal" aria-hidden="true"><svg viewBox="-1.95 -1.95 3.9 3.9">'+''.join(lines)+'</svg></div>'
 
+def binomial_plate():
+    out=[]
+    # The four contributions to A(3) at weight one.
+    for i,val in enumerate([1,24,50,20]):
+        h=val*2.5
+        x=10+54*i
+        color='#b24609' if i==2 else '#19549d'
+        out.append(f'<rect x="{x}" y="{166-h}" width="40" height="{h}" rx="3" fill="{color}"/>')
+        out.append(f'<text x="{x+20}" y="{155-h}" fill="{color}" text-anchor="middle" font-size="19">{val}</text>')
+    return '<div class="plate" aria-hidden="true"><svg viewBox="0 0 222 190">'+''.join(out)+'</svg></div>'
+
+def spiral_plate():
+    from math import gcd,sqrt
+    # View from P(40) looking back at P(0) through the first three rings.
+    points=[(0,0)]
+    for r in range(1,5):
+        for i in range(6):
+            for t in range(1,r+1):
+                points.append([(r,t-r),(r-t,t),(-t,r),(-r,r-t),(t-r,-t),(t,-r)][i])
+    points=points[:41]
+    xy=[(24*(x+y/2),-12*sqrt(3)*y) for x,y in points]
+    path=' '.join(f'{x:.1f},{y:.1f}' for x,y in xy)
+    out=[f'<polyline points="{path}" stroke="#aac3df" fill="none" stroke-width="1.6"/>',
+         '<path d="M 96,0 H0" stroke="#b44415" stroke-dasharray="6 4" stroke-width="2"/>']
+    for (x,y),(u,v) in zip(points,xy):
+        visible=gcd(4-x,y)==1
+        fill,stroke=('#1453a0','white') if visible else ('white','#718499')
+        if x==3 and y==0:
+            out.append('<circle cx="72" cy="0" r="9.2" fill="#fbba38"/>')
+        if (x,y)==(4,0):
+            out.append('<circle cx="96" cy="0" r="8.4" fill="#b44415"/>')
+            continue
+        out.append(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="5" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
+    return '<div class="plate" aria-hidden="true"><svg viewBox="-92 -82 206 164">'+''.join(out)+'</svg></div>'
+
 def question_links(e):
     return ''.join(f'<a href="https://oeis.org/{q}">OEIS {q} ↗</a>' for q in [e['question']]+e['related'])
 
 def index():
-    plates={'a403080':grid_plate(), 'a403329':matrix_plate(), 'a403092':holes_plate(), 'diamond':crystal_plate(),
+    plates={'binomial':binomial_plate(),'a401675':spiral_plate(),'a403080':grid_plate(), 'a403329':matrix_plate(), 'a403092':holes_plate(), 'diamond':crystal_plate(),
       'a403338':'<div class="plate dark" aria-hidden="true"><div><span>1,872 &nbsp;÷&nbsp; 13</span><strong>144</strong><span>2⁴ × 3²</span></div></div>'}
     title='Sequence proofs'
     desc='Solutions, generalizations and independent verifications for questions in the On-Line Encyclopedia of Integer Sequences. Explore the examples, follow each argument and run the checks yourself.'

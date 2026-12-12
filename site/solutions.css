@@ -223,3 +223,64 @@ footer{padding-block:1.5rem;font-size:.94rem}
  .camera button{font-size:.79rem;padding:.4rem .5rem}
  #sites button{font-size:.94rem}
 }
+
+/* The moving observer on a hexagonal lattice */
+.sky-lab .visual{grid-template-rows:auto minmax(0,1fr) auto auto;gap:.8rem}
+#sky{display:block;width:min(100%,31rem);align-self:center;margin:auto;user-select:none}
+#sky [data-i]{cursor:pointer}
+.sky-key{margin-top:0;gap:.4rem 1rem}
+.sky-key span:before{height:.82rem;width:.82rem;border:2px solid transparent;border-radius:50%}
+.sky-key span.hollow:before{background:#fff;border-color:#718499}
+.sky-options{justify-content:center;font-size:.87rem}
+.sky-options label{cursor:pointer}
+#eye,#aim{width:5.3rem;text-align:center;padding-inline:.35rem}
+#eye-slider{width:100%;height:1.85rem;margin:0}
+.sightline{padding:.9rem 1rem;border-left:3px solid #d88336;background:#fff6ec;border-radius:.12rem .6rem .6rem .12rem;min-height:8.6rem}
+#visible-count,#large-value,#line-title,#fraction,#level{font-variant-numeric:tabular-nums}
+.sky-search{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:2rem;margin-top:1.5rem;padding:clamp(1.1rem,2.7vw,2rem)}
+.sky-search>div{min-width:0}
+.sky-search .counts{padding-left:1.5rem;border-left:1px solid var(--line)}
+#big-query{gap:.8rem}
+#big-query .row{flex-wrap:nowrap;gap:.5rem}
+#big-index{min-width:0;flex-grow:1;font-variant-numeric:tabular-nums}
+@media(max-width:850px){
+  .sky-lab .visual{grid-template-rows:auto auto auto auto}
+  .sky-search{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .sky-search .counts{padding:1rem 0 0;border-left:none;border-top:1px solid var(--line)}
+}
+@media(max-width:540px){
+  .sky-lab .visual{gap:.45rem}
+  .sky-key,.sky-options{font-size:.81rem;gap:.35rem .8rem}
+  .sky-options input{margin-left:0}
+  .sky-lab .controls{gap:.85rem}
+  .sky-search .presets button,.sky-lab .presets button{padding-inline:.61rem}
+  .sky-search .presets button{font-size:.82rem}
+  #big-index{padding-inline:.45rem}
+}
+@media(max-width:365px){#big-query .row{flex-wrap:wrap}}
+
+/* The binomial recurrence calculator */
+.sums .btngroup button{padding:.55rem 1rem}
+.sums .counts,.sums .stack{min-width:0}
+#term-index{width:4.4rem;padding-inline:.48rem;text-align:center}
+#bars{width:100%;display:block;overflow:visible;user-select:none;margin:.35rem auto}
+#bars [data-k]{cursor:pointer}
+#factor-term{min-width:3.7rem}
+#term-formula{font:1.12rem/1.4 var(--serif)}
+#factor-values,#result-direct,#weights,#verify{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+#factor-values{color:#87360b}
+#verify{color:#00604f;font-weight:600}
+#weights>div{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding:.62rem 0;border-top:1px solid var(--line)}
+#weights span{color:var(--muted);font-size:.9rem;flex-shrink:0}
+#weights b{min-width:0;text-align:right;font-weight:550}
+#divide{overflow-wrap:anywhere}
+.sums .number{font-size:clamp(2.1rem,3.5vw,3rem)}
+.sums .number.long{font-size:clamp(1.35rem,2.65vw,2rem);line-height:1.3}
+@media(max-width:540px){
+  .sums .btngroup button{padding:.5rem .75rem}
+  .sums .stepper input{max-width:4rem}
+  .sums .split{gap:.5rem}
+  .sums .counts{gap:.45rem}
+  .sums .split label{font-size:.9rem}
+  .sums #restore{font-size:.91rem}
+}
