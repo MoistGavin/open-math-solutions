@@ -1,0 +1,15 @@
+name = "open_math_solutions"
+version = "1.0.0"
+defaultTargets = ["Solutions"]
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Solutions"
+srcDir = "lean"
+globs = ["PentagonalContent"]

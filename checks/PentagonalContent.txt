@@ -1,0 +1,28 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PentagonalContent.lean  SHA-256 767df643ebb7acc4daf30f3aecc89e74e7b723c0fc886eac5c1a20fdf7b66a6c
+
+PentagonalContent.weighted_hasSum (r : ℕ) :
+  HasSum
+    (fun k => PowerSeries.C ((-1) ^ k.natAbs * (6 * k + 1) ^ (2 * r)) * PowerSeries.X ^ (k * (3 * k + 1) / 2).toNat)
+    (PentagonalContent.weighted r)
+'PentagonalContent.weighted_hasSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentagonalContent.quotient_spec (r : ℕ) :
+  PentagonalContent.quotient r * PentagonalContent.euler = PentagonalContent.weighted r
+'PentagonalContent.quotient_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentagonalContent.quotient_unique (r : ℕ) (F : PowerSeries ℤ)
+  (h : F * PentagonalContent.euler = PentagonalContent.weighted r) : F = PentagonalContent.quotient r
+'PentagonalContent.quotient_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentagonalContent.exact_content (r : ℕ) (hr : 0 < r) (d : ℕ) :
+  (∀ (n : ℕ), 0 < n → ↑d ∣ (PowerSeries.coeff n) (PentagonalContent.quotient r)) ↔ d ∣ PentagonalContent.content r
+'PentagonalContent.exact_content' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentagonalContent.a403338 (d : ℕ) :
+  (∀ (n : ℕ), 0 < n → ↑d ∣ (PowerSeries.coeff n) (PentagonalContent.quotient 6)) ↔ d ∣ 144
+'PentagonalContent.a403338' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentagonalContent.a403338_dvd (n : ℕ) (hn : 0 < n) : 144 ∣ (PowerSeries.coeff n) (PentagonalContent.quotient 6)
+'PentagonalContent.a403338_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+PentagonalContent.a403338_literal :
+  ∃! F,
+    F * ∏' (n : ℕ), (1 - PowerSeries.X ^ (n + 1)) =
+        ∑' (k : ℤ), PowerSeries.C ((-1) ^ k.natAbs * (6 * k + 1) ^ 12) * PowerSeries.X ^ (k * (3 * k + 1) / 2).toNat ∧
+      ∀ (d : ℕ), (∀ (n : ℕ), 0 < n → ↑d ∣ (PowerSeries.coeff n) F) ↔ d ∣ 144
+'PentagonalContent.a403338_literal' depends on axioms: [propext, Classical.choice, Quot.sound]
