@@ -1,3 +1,5 @@
+import MatharDFinite
+import MatharShorter
 import SpiralVisibility
 import DiamondResults
 import HiccupLongest
@@ -121,3 +123,33 @@ import PentagonalContent
 #print axioms EisensteinSpiral.visible_discrepancy
 #check EisensteinSpiral.a401675_visible
 #print axioms EisensteinSpiral.a401675_visible
+#check Mathar.A137644.recurrence
+#print axioms Mathar.A137644.recurrence
+#check Mathar.A137637.recurrence
+#print axioms Mathar.A137637.recurrence
+#check Mathar.A137644.weighted_recurrence
+#print axioms Mathar.A137644.weighted_recurrence
+#check Mathar.A137644.weighted_leading_ne_zero
+#print axioms Mathar.A137644.weighted_leading_ne_zero
+#check Mathar.A137644.shorter_recurrence
+#print axioms Mathar.A137644.shorter_recurrence
+#check Mathar.A137637.row_recurrence
+#print axioms Mathar.A137637.row_recurrence
+#check Mathar.A137637.row_leading_ne_zero
+#print axioms Mathar.A137637.row_leading_ne_zero
+#check Mathar.A137644.order_three
+#print axioms Mathar.A137644.order_three
+#check Mathar.A137637.order_four
+#print axioms Mathar.A137637.order_four
+#check Mathar.A137644.homogeneous
+#print axioms Mathar.A137644.homogeneous
+#check Mathar.A137637.inhomogeneous
+#print axioms Mathar.A137637.inhomogeneous
+#check Mathar.A137644.ode
+#print axioms Mathar.A137644.ode
+#check Mathar.A137637.ode
+#print axioms Mathar.A137637.ode
+#check Mathar.A137644.d_finite
+#print axioms Mathar.A137644.d_finite
+#check Mathar.A137637.d_finite
+#print axioms Mathar.A137637.d_finite

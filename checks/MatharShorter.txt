@@ -1,0 +1,56 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+MatharShorter.lean  SHA-256 8b4cb9fc93da09be07d5db0fd61f6657784a6d8d76a0a50fcc548b37d0502e33
+
+Mathar.A137644.recurrence (n : ℕ) (hn : 4 ≤ n) :
+  45 * ↑n * (↑n - 1) * ↑(Mathar.A137644.a n) - 2 * (157 * ↑n - 66) * (↑n - 1) * ↑(Mathar.A137644.a (n - 1)) +
+          12 * (-3 * ↑n ^ 2 + 21 * ↑n - 26) * ↑(Mathar.A137644.a (n - 2)) -
+        2 * (14 * ↑n + 3) * (↑n - 2) * ↑(Mathar.A137644.a (n - 3)) -
+      4 * (2 * ↑n - 5) * (↑n - 3) * ↑(Mathar.A137644.a (n - 4)) =
+    0
+'Mathar.A137644.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.recurrence (n : ℕ) (hn : 5 ≤ n) :
+  -(↑n + 2) * (73 * ↑n - 24) * ↑(Mathar.A137637.a n) +
+              2 * (70 * ↑n ^ 2 + 184 * ↑n + 211) * ↑(Mathar.A137637.a (n - 1)) +
+            (1113 * ↑n ^ 2 + 126 * ↑n + 604) * ↑(Mathar.A137637.a (n - 2)) +
+          4 * (456 * ↑n ^ 2 - 525 * ↑n + 122) * ↑(Mathar.A137637.a (n - 3)) +
+        4 * (310 * ↑n ^ 2 - 696 * ↑n + 291) * ↑(Mathar.A137637.a (n - 4)) +
+      2 * (79 * ↑n - 63) * (2 * ↑n - 5) * ↑(Mathar.A137637.a (n - 5)) =
+    0
+'Mathar.A137637.recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137644.weighted_recurrence (v : ℚ) (n : ℕ) (hn : 3 ≤ n) :
+  Mathar.A137644.c₀ v ↑n * Mathar.A137644.weighted v n + Mathar.A137644.c₁ v ↑n * Mathar.A137644.weighted v (n - 1) +
+        Mathar.A137644.c₂ v ↑n * Mathar.A137644.weighted v (n - 2) +
+      Mathar.A137644.c₃ v ↑n * Mathar.A137644.weighted v (n - 3) =
+    0
+'Mathar.A137644.weighted_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137644.weighted_leading_ne_zero (v : ℚ) (hv : 0 ≤ v) (n : ℕ) (hn : 3 ≤ n) : Mathar.A137644.c₀ v ↑n ≠ 0
+'Mathar.A137644.weighted_leading_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137644.shorter_recurrence (n : ℕ) (hn : 3 ≤ n) :
+  Mathar.A137644.c₀ 1 ↑n * ↑(Mathar.A137644.a n) + Mathar.A137644.c₁ 1 ↑n * ↑(Mathar.A137644.a (n - 1)) +
+        Mathar.A137644.c₂ 1 ↑n * ↑(Mathar.A137644.a (n - 2)) +
+      Mathar.A137644.c₃ 1 ↑n * ↑(Mathar.A137644.a (n - 3)) =
+    0
+'Mathar.A137644.shorter_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.row_recurrence (d n : ℕ) (hn : 5 ≤ n) :
+  Mathar.A137637.rowResidual (2 * ↑n + ↑d) (↑n * (↑n + ↑d)) ↑(Mathar.A137637.row d n) ↑(Mathar.A137637.row d (n - 1))
+      ↑(Mathar.A137637.row d (n - 2)) ↑(Mathar.A137637.row d (n - 3)) ↑(Mathar.A137637.row d (n - 4))
+      ↑(Mathar.A137637.row d (n - 5)) =
+    0
+'Mathar.A137637.row_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.row_leading_ne_zero (d n : ℕ) (hn : 5 ≤ n) : -(2 * ↑n + ↑d - 1) * (↑n * (↑n + ↑d)) ≠ 0
+'Mathar.A137637.row_leading_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137644.order_three (n : ℕ) (hn : 3 ≤ n) :
+  -5 * ↑n * (↑n - 1) * (70 * ↑n - 113) * ↑(Mathar.A137644.a n) +
+          24 * (↑n - 1) * (105 * ↑n ^ 2 - 222 * ↑n + 86) * ↑(Mathar.A137644.a (n - 1)) +
+        4 * (↑n - 1) * (-70 * ↑n ^ 2 + 183 * ↑n - 122) * ↑(Mathar.A137644.a (n - 2)) +
+      2 * (↑n - 2) * (2 * ↑n - 3) * (70 * ↑n - 43) * ↑(Mathar.A137644.a (n - 3)) =
+    0
+'Mathar.A137644.order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.order_four (n : ℕ) (hn : 4 ≤ n) :
+  -(↑n + 2) * (↑n ^ 3 - 6 * ↑n ^ 2 + 15 * ↑n - 6) * ↑(Mathar.A137637.a n) +
+            (3 * ↑n ^ 4 - 15 * ↑n ^ 3 + 29 * ↑n ^ 2 + 23 * ↑n + 32) * ↑(Mathar.A137637.a (n - 1)) +
+          (12 * ↑n ^ 4 - 54 * ↑n ^ 3 + 86 * ↑n ^ 2 + 92 * ↑n + 4) * ↑(Mathar.A137637.a (n - 2)) +
+        (12 * ↑n ^ 4 - 54 * ↑n ^ 3 + 102 * ↑n ^ 2 + 2 * ↑n - 46) * ↑(Mathar.A137637.a (n - 3)) +
+      2 * (2 * ↑n - 3) * (↑n ^ 3 - 3 * ↑n ^ 2 + 6 * ↑n + 4) * ↑(Mathar.A137637.a (n - 4)) =
+    0
+'Mathar.A137637.order_four' depends on axioms: [propext, Classical.choice, Quot.sound]

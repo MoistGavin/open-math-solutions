@@ -1,0 +1,36 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+MatharDFinite.lean  SHA-256 0ae8a6d7881196757238affe923e017f6098d086f06964b2a2b888694bf3aa0d
+
+Mathar.A137644.homogeneous : Mathar.A137644.equation (Mathar.generating Mathar.A137644.a) = 0
+'Mathar.A137644.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.inhomogeneous :
+  Mathar.A137637.equation (Mathar.generating Mathar.A137637.a) = PowerSeries.C 48 * (1 + PowerSeries.X)
+'Mathar.A137637.inhomogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137644.ode :
+  Mathar.A137644.p ≠ 0 ∧
+    Mathar.ode2 Mathar.A137644.p Mathar.A137644.q Mathar.A137644.r (Mathar.generating Mathar.A137644.a) = 0
+'Mathar.A137644.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.ode :
+  Mathar.A137637.p ≠ 0 ∧
+    Mathar.ode2 Mathar.A137637.p Mathar.A137637.q Mathar.A137637.r (Mathar.generating Mathar.A137637.a) =
+      PowerSeries.C 48 * (1 + PowerSeries.X)
+'Mathar.A137637.ode' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137644.d_finite :
+  ∃ u v w,
+    u ≠ 0 ∧
+      ↑u * (PowerSeries.derivative ℤ) ((PowerSeries.derivative ℤ) (Mathar.generating Mathar.A137644.a)) +
+            ↑v * (PowerSeries.derivative ℤ) (Mathar.generating Mathar.A137644.a) +
+          ↑w * Mathar.generating Mathar.A137644.a =
+        0
+'Mathar.A137644.d_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+Mathar.A137637.d_finite :
+  ∃ u v w z,
+    u ≠ 0 ∧
+      ↑u *
+                (PowerSeries.derivative ℤ)
+                  ((PowerSeries.derivative ℤ) ((PowerSeries.derivative ℤ) (Mathar.generating Mathar.A137637.a))) +
+              ↑v * (PowerSeries.derivative ℤ) ((PowerSeries.derivative ℤ) (Mathar.generating Mathar.A137637.a)) +
+            ↑w * (PowerSeries.derivative ℤ) (Mathar.generating Mathar.A137637.a) +
+          ↑z * Mathar.generating Mathar.A137637.a =
+        0
+'Mathar.A137637.d_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
