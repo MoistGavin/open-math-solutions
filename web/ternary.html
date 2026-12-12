@@ -1,0 +1,25 @@
+<section id="explore" class="panel lab experiment">
+<div class="visual" id="experiment" data-kind="ternary">
+<label for="word" class="kicker">Word over a, b and c · up to 32 letters</label>
+<input type="text" id="word" value="cbaabc" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="presets"><button data-word="cba">cba</button><button data-word="accb">accb</button><button data-word="abbac">abbac</button><button data-word="cbaabc">cbaabc</button></div>
+<div id="letters" aria-label="Letters ending a failing prefix are orange"></div>
+<p class="small">Orange marks the end of a prefix that breaks the rule. Later letters cannot undo a failure.</p>
+</div>
+<div class="controls" aria-live="polite">
+<span class="kicker">Prefix test</span><h2 id="answer"></h2><div id="ways" class="formula"></div>
+<p>Every letter must occur at least once by the end. At each earlier point, a letter that has appeared must occur at least as often as every letter later in the alphabet.</p>
+</div></section>
+<div class="read"><article class="reader" id="proof">
+<span class="kicker">Enumerative combinatorics</span><h2>Two gaps determine a suffix</h2>
+<p>The word <strong>cba</strong> works. A letter that has yet to appear imposes no restriction. But <strong>abbac</strong> fails at the third letter, even though its final counts are in descending order. Checking every prefix matters.</p>
+<p>Write <i>A</i> for the ordinary generating function counting valid words. Its first nonzero coefficients are 6, 12, 35, 87, 232 and 599. Mikhail Smirnov proposed a polynomial of degree four in <i>A</i> that should vanish.</p>
+<p class="result">The proposed polynomial vanishes. It has a unique integer power series solution. No polynomial of lower degree over ℚ(<i>x</i>) can describe the same series.</p>
+<p>When the counts are ordered <i>a</i> ≥ <i>b</i> ≥ <i>c</i>, a legal continuation can stop immediately or append one letter and continue. Let <i>t</i> be the solution of <i>t</i> = <i>x</i>(1 + <i>t</i> + <i>t</i>²) with constant term zero. The series for these continuations is</p>
+<div class="formula">(1 − <i>t</i><sup>a+1−b</sup>)(1 − <i>t</i><sup>b+1−c</sup>) / (1 − 3<i>x</i>).</div>
+<p>The factors vanish on the forbidden boundary steps. Direct substitution proves the three-way recurrence, which determines one coefficient at a time. With two letters, a second series <i>s</i> = <i>x</i>(1 + <i>s</i>²) plays the same role.</p>
+<p>Separating the cases where some letters have yet to appear gives a linear combination of 1, <i>t</i> and <i>s</i> with rational-function coefficients. Eliminating the two quadratic roots recovers the proposed quartic. Independence of the two square roots proves that the degree cannot drop. The complete note gives all five polynomial coefficients and the boundary cases.</p>
+<p>Direct counts agree through length 100. A second implementation matches all 2,100 published values and checks the quartic through degree 2,102.</p>
+</article>
+@RESOURCES@
+</div>

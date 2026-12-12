@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Read a word from left to right. Once a letter appears, it must keep up with every later letter in the alphabet. The counting series has degree exactly four.">
+<title>Which three-letter words survive every prefix? · Gavin Lewis</title>
+<link rel="canonical" href="https://math.gavinlewis.us/ternary.html">
+<link rel="stylesheet" href="solutions.css?v=3c4f39f6fa58c3d9">
+<script type="module" src="proof-examples.js?v=8b2e4fbcde892fb0"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><span aria-hidden="true">∴</span>Gavin Lewis</a>
+<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html">Interactive proofs</a><a href="https://github.com/MoistGavin/open-math-solutions">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="intro">
+<div class="byline"><a href="https://oeis.org/A321839">OEIS A321839 ↗</a><span>Combinatorics</span><time datetime="2026-12-12">12 December 2026</time><span class="verified">Lean checked</span></div>
+<h1>Which three-letter words survive every prefix?</h1>
+<p class="dek">Read a word from left to right. Once a letter appears, it must keep up with every later letter in the alphabet. The counting series has degree exactly four.</p>
+<div class="actions"><a class="action" href="#explore">Test a word ↓</a><a href="#proof">Read the proof</a><a href="#files">Source files</a></div>
+</div>
+<noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore,.far-box{display:none}</style></noscript>
+<section id="explore" class="panel lab experiment">
+<div class="visual" id="experiment" data-kind="ternary">
+<label for="word" class="kicker">Word over a, b and c · up to 32 letters</label>
+<input type="text" id="word" value="cbaabc" maxlength="32" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="presets"><button data-word="cba">cba</button><button data-word="accb">accb</button><button data-word="abbac">abbac</button><button data-word="cbaabc">cbaabc</button></div>
+<div id="letters" aria-label="Letters ending a failing prefix are orange"></div>
+<p class="small">Orange marks the end of a prefix that breaks the rule. Later letters cannot undo a failure.</p>
+</div>
+<div class="controls" aria-live="polite">
+<span class="kicker">Prefix test</span><h2 id="answer"></h2><div id="ways" class="formula"></div>
+<p>Every letter must occur at least once by the end. At each earlier point, a letter that has appeared must occur at least as often as every letter later in the alphabet.</p>
+</div></section>
+<div class="read"><article class="reader" id="proof">
+<span class="kicker">Enumerative combinatorics</span><h2>Two gaps determine a suffix</h2>
+<p>The word <strong>cba</strong> works. A letter that has yet to appear imposes no restriction. But <strong>abbac</strong> fails at the third letter, even though its final counts are in descending order. Checking every prefix matters.</p>
+<p>Write <i>A</i> for the ordinary generating function counting valid words. Its first nonzero coefficients are 6, 12, 35, 87, 232 and 599. Mikhail Smirnov proposed a polynomial of degree four in <i>A</i> that should vanish.</p>
+<p class="result">The proposed polynomial vanishes. It has a unique integer power series solution. No polynomial of lower degree over ℚ(<i>x</i>) can describe the same series.</p>
+<p>When the counts are ordered <i>a</i> ≥ <i>b</i> ≥ <i>c</i>, a legal continuation can stop immediately or append one letter and continue. Let <i>t</i> be the solution of <i>t</i> = <i>x</i>(1 + <i>t</i> + <i>t</i>²) with constant term zero. The series for these continuations is</p>
+<div class="formula">(1 − <i>t</i><sup>a+1−b</sup>)(1 − <i>t</i><sup>b+1−c</sup>) / (1 − 3<i>x</i>).</div>
+<p>The factors vanish on the forbidden boundary steps. Direct substitution proves the three-way recurrence, which determines one coefficient at a time. With two letters, a second series <i>s</i> = <i>x</i>(1 + <i>s</i>²) plays the same role.</p>
+<p>Separating the cases where some letters have yet to appear gives a linear combination of 1, <i>t</i> and <i>s</i> with rational-function coefficients. Eliminating the two quadratic roots recovers the proposed quartic. Independence of the two square roots proves that the degree cannot drop. The complete note gives all five polynomial coefficients and the boundary cases.</p>
+<p>Direct counts agree through length 100. A second implementation matches all 2,100 published values and checks the quartic through degree 2,102.</p>
+</article>
+<aside class="resources" id="files" aria-label="Sources and checks">
+<h2>Proof files</h2>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/TernaryResult.lean">Final Lean theorem ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/TernaryResult.txt">Axioms and statement ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/archive/8b17e9087df26ebdfbeef779ae06e5cf281f3936.zip">Download proof project (.zip)</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/notes/ternary.md">Mathematical note ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/ternary.py">Independent Python check ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/TernaryDegree.lean">Minimal degree theorem ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/TernaryDegree.txt">Degree audit ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/TernarySuffix.lean">Suffix formula ↗</a>
+<p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
+<span class="other">Original question</span>
+<a href="https://oeis.org/A321839">OEIS A321839 ↗</a>
+<a href="https://oeis.org/A321839/a321839_1.txt">Smirnov’s polynomial ↗</a>
+<p>Alois P. Heinz submitted the sequence. Mikhail Smirnov proposed the quartic in November 2026. Václav Kotešovec gave an earlier recurrence.</p>
+<p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
+<span class="other">More proofs</span><a href="primes.html">Prime arrangements →</a><a href="dice.html">Rolling dice →</a><a href="animals.html">Directed animals →</a><a href="translations.html">Transitive translations →</a><a href="binomial.html">Binomial recurrences →</a><a href="a401675.html">Spiral visibility →</a><a href="a403092.html">Hiccup growth →</a><a href="a403329.html">The gap of three →</a><a href="diamond.html">Diamond layers →</a><a href="a403338.html">Why 144 survives →</a><a href="a403080.html">Counting grid matchings →</a>
+</aside>
+</div>
+
+</main>
+<footer><div class="wrap split"><a class="brand" href="/">Gavin Lewis · Math research</a><a href="https://github.com/MoistGavin/open-math-solutions/issues">Corrections and earlier references ↗</a></div></footer>
+</body>
+</html>

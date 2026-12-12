@@ -223,3 +223,62 @@ for(const kind of ['A','B']) {
 }
 assert.deepEqual(binomialParts('A',3,1).map(t=>t.value),[1n,24n,50n,20n]);
 console.log('Both recurrence orders matched 1,502 table values and '+familyTests+' family cases matched direct sums.');
+
+import {closure as forcedMoves, coverage, unpack, presets as moveCases} from '../site/translations-explorer.js';
+{
+  const box=[[0,0],[1,0],[0,1],[1,1],[1,-1],[1,2],[-2,-1],[2,0],[-3,0],[4,4],[0,6],[3,6],[0,-2],[3,-3]];
+  const masks=[];
+  for(let mask=0;mask<(1<<box.length);mask++) {
+    const test=forcedMoves(box.filter((_,i)=>mask>>i&1));
+    const forced=box.reduce((v,w,j)=>v+(test(w).forced?1<<j:0),0);
+    assert.equal(forced&mask,mask);
+    masks.push(forced.toString(16));
+  }
+  // Independent incidence-matrix enumeration in checks/translations.py.
+  assert.equal(createHash('sha256').update(masks.join(',')).digest('hex'),'ac6cae2eb2a13788163c59bed00e00a167a3c2425e82ea6a5f7ad038cb7b6a37');
+  assert.deepEqual(moveCases.map(({yes,no})=>no.some(v=>forcedMoves(yes)(v).forced)),[false,true,false,true]);
+  assert.deepEqual(coverage([[2,2]],2),{p:2,covered:3,total:3,separating:null});
+  assert.deepEqual(coverage(moveCases[1].yes,3).separating,[1,1]);
+  assert.deepEqual(unpack('-5,-5_1,5'),[[-5,-5],[1,5]]);
+  for(const s of ['5,5_5,5','6,0','1,-0_1,0','[1,2]','1,2_']) assert.equal(unpack(s),null);
+  console.log('Checked the decisions for all 16,384 planar input masks and every translation preset.');
+}
+
+import {arrangement, support, animalCounts, prefix, wordCounts, diceTable} from '../site/proof-examples.js';
+{
+  function digest(data){return createHash('sha256').update(data.join(',')).digest('hex');}
+  const spins=['ENU','DWN','DES','SDE','SUW','WSU','WND','ESD','NDW','NUE','UWS','UEN','DSW','DNE','SWD','SEU','WDS','WUN','EDN','EUS','NWU','NED','USE','UNW'];
+  const dice=diceTable(),dist=[];
+  assert.equal(dice.orientations.size,24);
+  const rolls=[[4,5,2,3,1,0],[5,4,2,3,0,1],[0,1,4,5,3,2],[0,1,5,4,2,3]];
+  for(let x=-10;x<=10;x++)for(let y=-10;y<=10;y++)for(const t of spins) {
+    const path=dice.route(x,y,t);
+    dist.push(path?.length??-1);
+    if(!path)continue;
+    let dx=x,dy=y,faces=['EWNSUD',dice.orientations.get(t)];
+    for(const m of path) {
+      const i=Number(m>=4),d=i?(m%4)^1:m;
+      faces[i]=rolls[d].map(z=>faces[i][z]).join('');
+      dx-=[1,-1,0,0][m%4];dy-=[0,0,1,-1][m%4];
+      assert.ok(dx||dy);
+    }
+    assert.equal(faces[0],faces[1]);
+    assert.equal(Math.abs(dx)+Math.abs(dy),1);
+  }
+  assert.equal(digest(dist),'957a5f87dcdb86e729cbb98b6a0fc391623b1b72ea86ec14bfb72b22cec8438b');
+  assert.equal(digest([1,...animalCounts(3,529)]),'6af084a2debe8f932bfecba758cb764b98c956ccd7c4be3ba8a122422c4b6d20');
+  assert.equal(digest([1,...animalCounts(5,499)]),'af3821dc04e1865695030db1c473084c8c0afcf88a214f225dfb6d9f1920eb6d');
+  assert.equal(digest(wordCounts(32)),'eaee2ef6d177643951813b15d34f718c28fe538c25f3d5ef86ba7b20bb189ac8');
+  assert.equal(prefix('accb').fail,3);
+  assert.equal(prefix('cba').fail,0);
+  assert.equal(prefix('ab').all,false);
+  for(let m=2;m<=32;m++) {
+    const {path,circle}=arrangement(m);
+    assert.equal(circle.best===path.best,m===3||m>=5);
+    assert.equal(support(path.best).sum,m+1);
+    assert.equal(support(path.best-1).sum,m);
+  }
+  assert.equal(support(30).sum,5);
+  assert.equal(support(1000000).sum,335);
+  console.log('Checked both prime formulas, all word lengths, 1,032 animal coefficients and every shortest dice route in the sample square.');
+}

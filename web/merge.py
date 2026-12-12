@@ -49,7 +49,7 @@ def merge(source):
             if re.search(r"""\b(?:id)["']?\s*:\s*["']"""+re.escape(e['slug'])+r"""["']""",findings):
                 raise ValueError('Existing entry for '+e['slug'])
     findings=inject(findings,'sequence-project','export const projects = {',
-                    '  sequences: {name: "Sequence proofs", profile: "'+host+'solutions.html"},')
+                    '  sequences: {name: "Interactive proofs", profile: "'+host+'solutions.html"},')
     data=json.dumps([record(e) for e in entries],ensure_ascii=False,indent=2)
     findings=inject(findings,'sequence-records','export const findings = [',
                     textwrap.indent('...'+data+',','  '))
@@ -63,13 +63,14 @@ def merge(source):
     files['app.js']=app.encode()
     if 'href="/solutions.html"' not in index:
         anchor='<a href="/physics.html">Physics</a>'
-        index=once(index,anchor,'<a href="/solutions.html">Sequences</a>'+anchor)
+        index=once(index,anchor,'<a href="/solutions.html">Interactive proofs</a>'+anchor)
+    index=re.sub(r'(<a href="/solutions\.html">)(?:Sequences|Sequence proofs)(</a>)',r'\1Interactive proofs\2',index)
     title=re.search(r'<h2 id="latest-title">[^<]+</h2>',index)
     if not title and '<!-- begin sequence-links -->' not in index:
         raise ValueError('Missing latest section')
     links=' · '.join(f'<a href="/{e["path"]}">{e["short"]} ({e["question"]})</a>' for e in entries)
     index=inject(index,'sequence-links',title[0] if title else '',
-                 '      <p><a href="/solutions.html"><strong>Sequence proofs</strong></a> · '+links+'</p>',True)
+                 '      <p><a href="/solutions.html"><strong>Interactive proofs</strong></a> · '+links+'</p>',True)
     index=replace_version(index,'app.js',files['app.js'])
     files['index.html']=index.encode()
     for leaf in sorted((root/'site').iterdir()):

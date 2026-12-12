@@ -27,7 +27,7 @@ def page(path, title, text, body, script=''):
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap top">
 <a class="brand" href="/"><span aria-hidden="true">∴</span>Gavin Lewis</a>
-<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html"{current}>Sequence proofs</a><a href="{repo}">GitHub ↗</a></nav>
+<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html"{current}>Interactive proofs</a><a href="{repo}">GitHub ↗</a></nav>
 </div></header>
 <main id="main" class="wrap">
 {body}
@@ -48,10 +48,10 @@ def resources(e):
 <a href="{e['check']}">Independent Python check ↗</a>
 {''.join('<a href="'+e['tree']+path+'">'+label+' ↗</a>' for label,path in e['more'])}
 <p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
-<span class="other">Original question{'s' if e['related'] else ''}</span>
+<span class="other">Original question{'s' if len(e['references'])>1 else ''}</span>
 {question_links(e)}
 <a href="{e['original']}">{e['extra']} ↗</a>
-<p>{e['author']} submitted {'the sequences' if e['related'] else 'the sequence'}. {e['credit']}</p>
+<p>{e['attribution']} {e['credit']}</p>
 <p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
 <span class="other">More proofs</span>{other}
 </aside>"""
@@ -180,16 +180,75 @@ def spiral_plate():
         out.append(f'<circle cx="{u:.1f}" cy="{v:.1f}" r="5" fill="{fill}" stroke="{stroke}" stroke-width="1.5"/>')
     return '<div class="plate" aria-hidden="true"><svg viewBox="-92 -82 206 164">'+''.join(out)+'</svg></div>'
 
+def puzzle_plate(kind):
+    from math import sin,cos,pi
+    out=[]
+    def dot(x,y,r,c):
+        out.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{c}"/>')
+    def line(x,y,X,Y,c='#9cb4d2',w=2):
+        out.append(f'<line x1="{x:.2f}" y1="{y:.2f}" x2="{X:.2f}" y2="{Y:.2f}" stroke="{c}" stroke-width="{w}"/>')
+    def label(x,y,t,c):
+        out.append(f'<text text-anchor="middle" x="{x:.2f}" y="{y:.2f}" font-size="20" fill="{c}">{t}</text>')
+    blue,green,red='#154ba3','#007354','#b6450f'
+    if kind=='primes':
+        corners=[(110+74*sin(i*2*pi/5),96-74*cos(i*2*pi/5)) for i in range(5)]
+        for i,p in enumerate(corners):
+            line(*p,*corners[(i+1)%5],red if i==3 else '#91add3',5)
+        for (x,y),n in zip(corners,[2,11,3,7,5]):
+            dot(x,y,18,blue)
+            label(x,y+7,n,'white')
+    elif kind=='translations':
+        line(10,96,210,96)
+        line(110,5,110,187)
+        for i in range(-4,5):
+            for j in range(-4,5):
+                x,y=110+21*i,96-21*j
+                if (i,j) in [(1,0),(0,1),(1,1)]:
+                    out.append(f'<rect x="{x-6}" y="{y-6}" width="12" height="12" rx="2" fill="{green}"/>')
+                elif (i,j)==(2,0):
+                    line(x-6,y-6,x+6,y+6,red,4)
+                    line(x+6,y-6,x-6,y+6,red,4)
+                elif (i==0 or j==0 or i==j) and max(abs(i),abs(j)) in (1,2,4):
+                    dot(x,y,5,blue)
+                else:
+                    dot(x,y,2,'#90a6c3')
+    elif kind=='dice':
+        for x,y,pips in [(18,34,[(-1,-1),(0,0),(1,1)]),(118,77,[(-1,-1),(-1,1),(1,-1),(1,1)])]:
+            out.append(f'<rect x="{x}" y="{y}" width="84" height="84" rx="14" stroke="{blue}" fill="white" stroke-width="3"/>')
+            for u,v in pips:
+                dot(x+42+21*u,y+42+21*v,7,blue)
+    elif kind=='animals':
+        line(174,6,174,186,red,3)
+        rows=[[0],[1,3],[0,4],[1,3,7],[2,6,8]]
+        for h,row in enumerate(rows):
+            for r in row:
+                x,y=174-r*17,172-38*h
+                if h:
+                    for parent in rows[h-1]:
+                        if abs(r-parent)<=3:
+                            line(x,y,174-parent*17,y+38)
+        for h,row in enumerate(rows):
+            for r in row:
+                dot(174-r*17,172-38*h,8,green if not h else blue)
+    else:
+        for i,row in enumerate(['c','cb','cba','cbaa','cbaab','cbaabc']):
+            for j,k in enumerate(row):
+                x,y=110+(j-(len(row)-1)/2)*31,21+30*i
+                dot(x,y,13,{'a':blue,'b':red,'c':green}[k])
+                label(x,y+5,k,'white')
+    return '<div class="plate" aria-hidden="true"><svg viewBox="0 0 220 192">'+''.join(out)+'</svg></div>'
+
 def question_links(e):
-    return ''.join(f'<a href="https://oeis.org/{q}">OEIS {q} ↗</a>' for q in [e['question']]+e['related'])
+    return ''.join(f'<a href="{escape(url)}">{escape(label)} ↗</a>' for label,url in e['references'])
 
 def index():
     plates={'binomial':binomial_plate(),'a401675':spiral_plate(),'a403080':grid_plate(), 'a403329':matrix_plate(), 'a403092':holes_plate(), 'diamond':crystal_plate(),
       'a403338':'<div class="plate dark" aria-hidden="true"><div><span>1,872 &nbsp;÷&nbsp; 13</span><strong>144</strong><span>2⁴ × 3²</span></div></div>'}
-    title='Sequence proofs'
-    desc='Solutions, generalizations and independent verifications for questions in the On-Line Encyclopedia of Integer Sequences. Explore the examples, follow each argument and run the checks yourself.'
+    plates.update({k:puzzle_plate(k) for k in ['primes','translations','animals','dice','ternary']})
+    title='Interactive proofs'
+    desc='Explore a mathematical question, try your own examples and follow the proof. Each article links the original problem, the complete Lean source and a separate computational check.'
     body=f"""<div class="intro">
-<div class="byline"><span>Gavin Lewis · Math research</span><span class="verified">{sum(1+len(e['related']) for e in entries)} sequences · {len(entries)} articles</span></div>
+<div class="byline"><span>Gavin Lewis · Math research</span><span class="verified">{len(entries)} articles · {sum(len(e['references']) for e in entries)} source entries</span></div>
 <h1>{title}</h1>
 <p class="dek">{desc}</p></div>
 <div class="archive">"""

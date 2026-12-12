@@ -1,0 +1,29 @@
+<section id="explore" class="lab panel experiment">
+<div class="visual" id="experiment" data-kind="animals">
+<label class="control">Lattice <select id="d">
+<option value="1">L₂</option><option value="3" selected>L₄</option><option value="5">L₆</option><option value="7">L₈</option><option value="9">L₁₀</option></select></label>
+<label for="order">Sites including the source · <output id="order-show"></output></label>
+<input type="range" id="order" min="0" max="80" value="2">
+<span id="child" class="kicker"></span>
+<div id="equation" class="formula"></div>
+<p class="small">The coefficient of the selected power of <i>x</i> in <i>P</i> counts the shapes. For the OEIS animal index, subtract one from the number of sites.</p>
+</div>
+<div class="controls" aria-live="polite"><span class="kicker">Distinct shapes</span><div class="bigcount" id="animal-count"></div>
+<div class="stack hr"><strong>One through six sites</strong><span id="small-counts"></span></div>
+<p>Start with L₄ and three sites. There are two places to put the second site. If you take both places, you are done. Take just the first and you have four ways to continue. Take just the second and you have three. That gives 1 + 4 + 3 = 8.</p>
+</div></section>
+<div class="read"><article class="reader" id="proof">
+<span class="kicker">The counting problem</span><h2>Grow one row at a time</h2>
+<p>A directed animal is a finite set of sites containing the source (0, 0). Every site needs a path from the source inside that set. In lattice <i>L</i><sub>d+1</sub>, a step from (<i>i</i>, <i>h</i>) goes to (<i>i</i> + <i>k</i>, <i>h</i> + 1), with 0 ≤ <i>k</i> ≤ <i>d</i>. The wall rules out positions with 2<i>i</i> &gt; <i>dh</i>.</p>
+<p>Every site above the source needs at least one parent in the previous row. Thus each new row can be any subset of the available children. Counting subsets ensures a site with two parents is counted only once.</p>
+<p class="result">For every positive odd <i>d</i>, the generating function <i>P</i> with constant term 1 satisfies <i>P</i>² = 1 + <i>x</i> + <i>xP</i><sup>d+2</sup>. This equation determines the series uniquely.</p>
+<h3>What the wall contributes</h3>
+<p>Replace column <i>i</i> by its distance coordinate <i>dh</i> − 2<i>i</i>. Neighbors differ in parity and are at most <i>d</i> apart. On an interval of <i>M</i> consecutive nonnegative positions, give an occupied position weight −<i>x</i> and a vacant position weight <i>U</i> = 1 + <i>x</i>. Sum the products of weights over all configurations with no occupied neighbors. Call the result <i>Z</i><sub>M</sub>.</p>
+<p>Inclusion-exclusion on occupied neighbors gives the same recursion as choosing rows. To any fixed degree, once the interval is long enough, requiring position zero to be vacant gives <i>Z</i><sub>N+1</sub><i>P</i> = <i>UZ</i><sub>N</sub>.</p>
+<p>Now append two positions at the other end. At most one can be occupied. Their previous neighbors split the last <i>d</i> old positions into parity classes. Each member of one class is a neighbor of every member of the other. At least one whole class must therefore be vacant. Correcting for the case where both are vacant gives</p>
+<div class="formula"><i>Z</i><sub>M+2</sub> = <i>UZ</i><sub>M</sub> − <i>xU</i><sup>d+1</sup><i>Z</i><sub>M−d</sub>.</div>
+<p>Using the left-end identity twice and then <i>d</i> + 2 times eliminates the interval length. Cancel the common series, whose constant term is 1. The resulting equation holds in every degree.</p>
+<p>Setting <i>d</i> to 3 and 5 proves the two proposed identities with A259757 and A295537, with index shifted by one. Earlier numerical matches include Omar E. Pol’s 2017 comparison. The proof note credits the lattice-gas method and records the limits of the literature search.</p>
+</article>
+@RESOURCES@
+</div>

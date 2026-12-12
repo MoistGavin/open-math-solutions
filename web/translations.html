@@ -1,0 +1,67 @@
+<div class="lab panel moves-lab" id="explore">
+<section class="visual">
+<div>
+<div class="split"><span class="kicker">Translation vectors</span><span class="small">−5 to 5 on each axis</span></div>
+<div class="btngroup" role="group" aria-label="Click action">
+<button data-mode="yes">Require</button><button data-mode="no">Forbid</button><button data-mode="erase">Erase</button><button data-mode="inspect">Inspect</button>
+</div>
+<div id="move-grid" role="group" aria-label="Translation grid. Use arrow keys to explore, then space to apply the selected action."></div>
+<div class="move-key"><span data-state="required">Required</span><span data-state="forced">Forced</span><span data-state="forbidden">Forbidden</span><span data-state="conflict">Conflict</span><span data-state="optional">Optional</span></div>
+</div>
+<p class="small">The axes meet at (0, 0). Right adds one to <i>x</i> and up adds one to <i>y</i>. Click again to undo a mark, or use arrow keys and Space.</p>
+</section>
+<section class="controls">
+<div class="counts" aria-live="polite">
+<span class="kicker" id="grid-count"></span>
+<h2 id="compatibility"></h2>
+<p id="conflicts"></p>
+</div>
+<div class="stack">
+<span class="kicker">Try a configuration</span>
+<div class="presets">
+<button data-preset="0">Two axes</button><button data-preset="1">Add the diagonal</button>
+<button data-preset="2">Try triples</button><button data-preset="3">Require zero</button>
+</div></div>
+<div class="stack hr" aria-live="polite"><h3 id="chosen-move"></h3><p id="move-why"></p></div>
+<div class="stack hr">
+<strong>Lines met by required moves</strong>
+<div id="kernel-counts"></div>
+<p class="small">Reduce both coordinates modulo a prime. When the bar fills, every line through the origin contains a required point after reduction. That prime cannot block any move.</p>
+</div>
+<div class="split"><button id="clear-grid">Clear grid</button><a id="share" href="#explore">Link to these choices</a></div>
+</section>
+</div>
+<div class="read"><article class="reader" id="proof">
+<span class="kicker">The question</span>
+<h2>What makes a move work?</h2>
+<p>Imagine an infinite sheet of zeros and ones. Choose a collection of allowed sheets that stays the same under every translation. Require that if a sheet is excluded, some finite window already shows why. Mathematicians call such a collection a <em>subshift</em>.</p>
+<p>A vector <i>v</i> works if, given any two allowed windows, we can find a sheet showing the first window here and the second one some positive number of steps of <i>v</i> away. This is transitivity of the translation by <i>v</i>. Each point in the grid is a possible step.</p>
+<p>Take the moves (1, 0) and (0, 1). Both can work even when (2, 0) fails. Once you also require (1, 1), the double step must work. Why does a diagonal move settle a question about a horizontal one?</p>
+<h2>The complete list of obstructions</h2>
+<p>In any positive dimension, a one-point subshift allows every move. All other possibilities come from starting with the integer lattice and deleting the following sets.</p>
+<ol>
+<li>The origin.</li>
+<li>Any collection of whole lines through the origin, keeping only lattice points in mind.</li>
+<li>For each prime <i>p</i>, at most one set of solutions of <i>c</i> · <i>v</i> = 0 modulo <i>p</i>, where the coefficients of <i>c</i> are not all zero modulo <i>p</i>.</li>
+</ol>
+<p><strong>Every such choice can be realized with zeros and ones.</strong> Here the question concerns the individual translation vectors of a multidimensional subshift. The linked note distinguishes this question from the other parts of the original post.</p>
+<h3>Where the primes enter</h3>
+<p>Suppose a step <i>v</i> works but <i>pv</i> fails. Take two open patches that the long step cannot connect. The short step connects them in some number <i>m</i> of steps. Restrict the starting patch to the points making that connection. Its positive return times along <i>v</i> must avoid the residue −<i>m</i> modulo <i>p</i>.</p>
+<p>Among smaller nonempty open patches, pick one with as few return residues as possible. Shrinking again preserves these residues. Intersect it with a translate corresponding to a return. This shows that return residues are closed under addition. Any nonzero residue would generate all residues, so every return is divisible by <i>p</i>.</p>
+<p>We can now assign a residue to any displacement <i>z</i>. Choose <i>a</i> so that <i>av</i> − <i>z</i> returns to this patch, and use the residue of <i>a</i>. Combining returns shows that the answer is independent of the choice and additive. It is 1 on <i>v</i> and zero on returns. Any transitive move must be nonzero under this map, since its multiples have to reach every residue.</p>
+<p>Choose one such map per relevant prime. On a line containing a transitive vector, two integer vectors have a common multiple up to sign. Factoring the multiplier into primes and applying the return argument one factor at a time proves that the chosen maps account for every failure on the line.</p>
+<h3>How to build the sheets</h3>
+<p>Give each excluded line and prime a different marker made of three equally spaced ones along a fixed diagonal. For a line marker, prohibit two distinct starts whose difference lies on that line. For a prime marker, require that every start have the same residue under the chosen map. These rules exclude the unwanted translations.</p>
+<p>For any surviving vector, trim two permitted sheets to the finite windows we want to join. Once we separate them far enough, a new three-point marker cannot straddle both pieces. Each relevant line rules out at most one separation. Each relevant prime prescribes one residue for the separation. The Chinese remainder theorem gives arbitrarily large separations that meet all those conditions.</p>
+<h2>Which choices force another move?</h2>
+<p>If you require zero, every move must work. Otherwise a nonzero move <i>v</i> is forced precisely when both tests below pass.</p>
+<ol>
+<li>A required point lies on its line.</li>
+<li>For each prime dividing every coordinate of <i>v</i>, every possible congruence kernel at that prime contains a required point.</li>
+</ol>
+<p>To see why those primes suffice, let <i>w</i> be a required parallel point. If a linear form vanishes on <i>v</i> but is nonzero on <i>w</i>, applying it to <i>vᵢw</i> = <i>wᵢv</i> shows that each coordinate <i>vᵢ</i> vanishes modulo that prime.</p>
+<p>In the plane, modulo 2 there are only three lines. The axes miss the kernel of <i>x</i> + <i>y</i>. The diagonal fills that gap. Modulo 3 the same form is nonzero on all three required points, so triples can still be excluded.</p>
+<p><strong>All optional moves can be excluded at once.</strong> Delete each unrepresented line and choose one available kernel for each prime. This gives the smallest possible set of working moves. The full proof also constructs a subshift directly from a test for membership in the required set and proves that every inconsistent list, even an infinite one, has a finite contradiction.</p>
+</article>
+@RESOURCES@
+</div>

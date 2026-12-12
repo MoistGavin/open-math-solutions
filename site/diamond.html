@@ -7,14 +7,14 @@
 <meta name="description" content="At distance three, two sites in the same crystal see 24 and 25 atoms. One formula explains the difference and proves three empirical predictions for layered diamond, including the full generating functions.">
 <title>How many atoms are exactly n bonds away? · Gavin Lewis</title>
 <link rel="canonical" href="https://math.gavinlewis.us/diamond.html">
-<link rel="stylesheet" href="solutions.css?v=81d91ca9595b66cf">
+<link rel="stylesheet" href="solutions.css?v=3c4f39f6fa58c3d9">
 <script type="module" src="diamond-explorer.js?v=fd464f55f060ecef"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap top">
 <a class="brand" href="/"><span aria-hidden="true">∴</span>Gavin Lewis</a>
-<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html">Sequence proofs</a><a href="https://github.com/MoistGavin/open-math-solutions">GitHub ↗</a></nav>
+<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html">Interactive proofs</a><a href="https://github.com/MoistGavin/open-math-solutions">GitHub ↗</a></nav>
 </div></header>
 <main id="main" class="wrap">
 <div class="intro">
@@ -111,25 +111,28 @@
   <p>Use <i>b</i> = 2 for 4H and 3 for 6H. The second difference of the right side vanishes. This gives Baker’s recurrences from index 11 for <a href="https://oeis.org/A403005">A403005</a> and 15 for <a href="https://oeis.org/A403066">A403066</a>. For <a href="https://oeis.org/A403291">A403291</a>, multiply the generating series by (1 − <i>x</i>)²(1 − <i>x</i>¹²). Only degrees 0 through 14 remain. Their coefficients are</p>
   <div class="formula">1, 2, 5, 5, 5, 5, 7, 3, 7, 5, 5, 5, 5, 2, 1.</div>
   <p>The Lean proof includes all three generating functions, upper and lower sites, and all starting positions of each indicated type.</p>
+  <h3>Can the shell counts recover the layers?</h3>
+  <p>Each successive shell supplies one missing product of sign counts. Knowing their sum and product recovers the pair in either order. Whenever the two counts are equal, the next sign can be chosen freely. Otherwise the change in product determines that sign.</p>
+  <p>Count the balanced cuts on both sides, including the empty prefix when a side is nonempty and excluding its final cut. For <i>b</i> such cuts there are exactly 2<sup>b</sup> oriented sign windows with this profile. The inverse proof counts sign sequences before any symmetry quotient. An independent check grouped all 131,071 windows through radius 16.</p>
   <h3>What was known</h3>
   <p><a href="https://neilsloane.com/doc/Me220.pdf#page=20">Conway and Sloane’s 1997 formula for Barlow packings</a> gives the even distances by joining lower atoms two bonds apart. Odd distances need the unequal depths above and below the starting layer. <a href="https://doi.org/10.1021/cm00014a025">O’Keeffe’s 1991 paper</a> concerns site classification. Only its abstract and bibliographic record were available for this review.</p>
   <p>We found no earlier proof of these three empirical formulas in the sources checked. A separate graph search matched all 154 terms in the three entries and the direct formula through distance 64 for the three example roots.</p>
 </article>
 <aside class="resources" id="files" aria-label="Sources and checks">
 <h2>Proof files</h2>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/a3da9c229e98fbc617ff5f68e3844c458ddff85d/lean/DiamondResults.lean">Final Lean theorem ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/a3da9c229e98fbc617ff5f68e3844c458ddff85d/checks/DiamondResults.txt">Axioms and statement ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/archive/a3da9c229e98fbc617ff5f68e3844c458ddff85d.zip">Download proof project (.zip)</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/a3da9c229e98fbc617ff5f68e3844c458ddff85d/notes/diamond.md">Mathematical note ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/a3da9c229e98fbc617ff5f68e3844c458ddff85d/checks/diamond.py">Independent Python check ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/a3da9c229e98fbc617ff5f68e3844c458ddff85d/lean/DiamondCoordination.lean">General counting theorem ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/a3da9c229e98fbc617ff5f68e3844c458ddff85d/lean/DiamondSeries.lean">Formal generating functions ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/DiamondResults.lean">Final Lean theorem ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/DiamondResults.txt">Axioms and statement ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/archive/8b17e9087df26ebdfbeef779ae06e5cf281f3936.zip">Download proof project (.zip)</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/notes/diamond.md">Mathematical note ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/diamond.py">Independent Python check ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/DiamondCoordination.lean">General counting theorem ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/DiamondSeries.lean">Formal generating functions ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/DiamondInverse.lean">Inverse problem ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/DiamondMultiplicity.lean">Exact multiplicity ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/diamond_inverse.py">Inverse check ↗</a>
 <p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
 <span class="other">Original questions</span>
 <a href="https://oeis.org/A403005">OEIS A403005 ↗</a><a href="https://oeis.org/A403066">OEIS A403066 ↗</a><a href="https://oeis.org/A403291">OEIS A403291 ↗</a>
 <a href="https://neilsloane.com/doc/Me220.pdf#page=20">Conway and Sloane, §4 ↗</a>
 <p>James Baker submitted the sequences. The three entries give the conjectured formulas and graph-search programs. The earlier Barlow formula accounts for the even distances.</p>
 <p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
-<span class="other">More proofs</span><a href="binomial.html">Binomial recurrences →</a><a href="a401675.html">Spiral visibility →</a><a href="a403092.html">Hiccup growth →</a><a href="a403329.html">The gap of three →</a><a href="a403338.html">Why 144 survives →</a><a href="a403080.html">Counting grid matchings →</a>
+<span class="other">More proofs</span><a href="primes.html">Prime arrangements →</a><a href="dice.html">Rolling dice →</a><a href="ternary.html">Ternary words →</a><a href="animals.html">Directed animals →</a><a href="translations.html">Transitive translations →</a><a href="binomial.html">Binomial recurrences →</a><a href="a401675.html">Spiral visibility →</a><a href="a403092.html">Hiccup growth →</a><a href="a403329.html">The gap of three →</a><a href="a403338.html">Why 144 survives →</a><a href="a403080.html">Counting grid matchings →</a>
 </aside>
 </div>
 

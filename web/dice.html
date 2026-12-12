@@ -1,0 +1,29 @@
+<section id="explore" class="panel lab experiment">
+<div class="visual" id="experiment" data-kind="dice">
+<h2>Place the second die</h2>
+<label for="east">East of the first die · <output id="dx"></output></label><input type="range" id="east" min="-10" max="10" value="1">
+<label for="north">North of the first die · <output id="dy"></output></label><input type="range" id="north" min="-10" max="10" value="0">
+<label class="control">East, north and top faces <select id="orientation"></select></label>
+<p class="small">Label the first die’s faces by direction. Read the matching labels on the second die. E, W, N, S, U and D mean east, west, north, south, up and down. ENU is aligned. ESD is a half turn around the east–west axis.</p>
+</div><div class="controls" aria-live="polite">
+<span class="kicker">Shortest collision-free route</span>
+<h2 id="answer"></h2><div id="turns" class="formula"></div><strong id="excess"></strong>
+<p class="small">Each step names a die and the direction in which to roll it. The solver searches outward from the four winning positions. All 24 orientations here have the same handedness as the first die.</p>
+</div></section>
+<div class="read"><article class="reader" id="proof">
+<span class="kicker">The infinite square grid</span>
+<h2>When can two dice align?</h2>
+<p>Each roll tips one die onto an adjacent empty square. We want the dice side by side, with all corresponding faces pointing the same way. The dice must have the same handedness, since rolling preserves it.</p>
+<p>Let <i>D</i> be their distance along the grid. Match the three opposite-face pairs across the dice. This gives a permutation of the unsigned axes. Put <i>e</i> = 0 for even parity and 1 for odd parity.</p>
+<p class="result">For matching handedness and distinct squares, alignment is possible exactly when <i>D</i> + <i>e</i> is odd.</p>
+<p>Each roll swaps two axes and changes the distance by one. The parity of the sum stays fixed. A win has distance one and aligned axes, so the condition is necessary.</p>
+<h3>Why it suffices</h3>
+<p>Roll the first die along a shortest path until the two dice touch. The remaining permutation of the axes must be even. Face the board so the second die is east of the first. Only twelve relative orientations remain. The proof note lists a route for each, using only the first die. For example the ESD position is solved by rolling south, west, west, north, east and east.</p>
+<p>Every solvable position therefore takes at most <i>D</i> − 1 + 6 rolls. In that last example, six are necessary even if both dice may move. When both coordinate differences have magnitude at least four, every solvable orientation takes exactly <i>D</i> − 1 rolls.</p>
+<h3>How to certify infinitely many distances</h3>
+<p>The Lean proof writes the optimum as <i>D</i> − 1 plus a correction of 0, 2, 4 or 6. Beyond coordinate magnitude six it repeats each correction with period four. Three local checks certify the formula. A score of zero is exactly a win. No legal roll reduces the score by more than one. Every positive score has a legal roll reducing it by one.</p>
+<p>To transfer these checks to the whole grid, replace a large coordinate with one of the same sign and residue having magnitude 8 through 11. Its immediate neighbors have the same correction pattern and changes in distance as those of the original coordinate. This reduces the proof to a finite set of verified comparisons. Following decreasing scores now produces an optimal play from any solvable start.</p>
+<p>The browser uses an independent breadth-first search. A separate Python search checked 5,280 solvable states against the Lean certificate and verified every route in the twelve-case hand solution.</p>
+</article>
+@RESOURCES@
+</div>

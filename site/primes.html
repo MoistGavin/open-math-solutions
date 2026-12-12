@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Put the first five primes in a circle. No arrangement keeps every neighboring product below 35. A line with one more prime has the same optimum. We prove exactly when this coincidence holds.">
+<title>When can you cut a circle of primes? · Gavin Lewis</title>
+<link rel="canonical" href="https://math.gavinlewis.us/primes.html">
+<link rel="stylesheet" href="solutions.css?v=3c4f39f6fa58c3d9">
+<script type="module" src="proof-examples.js?v=8b2e4fbcde892fb0"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><span aria-hidden="true">∴</span>Gavin Lewis</a>
+<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html">Interactive proofs</a><a href="https://github.com/MoistGavin/open-math-solutions">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="intro">
+<div class="byline"><a href="https://oeis.org/A332765">OEIS A332765 ↗</a><a href="https://oeis.org/A332877">OEIS A332877 ↗</a><a href="https://oeis.org/A400042">OEIS A400042 ↗</a><span>Number theory</span><time datetime="2026-12-12">12 December 2026</time><span class="verified">Lean checked</span></div>
+<h1>When can you cut a circle of primes?</h1>
+<p class="dek">Put the first five primes in a circle. No arrangement keeps every neighboring product below 35. A line with one more prime has the same optimum. We prove exactly when this coincidence holds.</p>
+<div class="actions"><a class="action" href="#explore">Compare arrangements ↓</a><a href="#proof">Read the proof</a><a href="#files">Source files</a></div>
+</div>
+<noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore,.far-box{display:none}</style></noscript>
+<section class="panel lab experiment" id="explore">
+<div class="visual" id="experiment" data-kind="primes">
+<div class="stack"><label for="size" class="kicker">Primes on the circle · <output id="size-show"></output></label>
+<input id="size" type="range" min="2" max="32" value="5">
+<h3>Circle</h3><p id="ring-order" class="trail"></p><strong id="ring-max"></strong></div>
+<div class="stack hr"><h3>Line with one more prime</h3><p id="line-order" class="trail"></p><strong id="line-max"></strong></div>
+<div class="result" id="answer" aria-live="polite"></div>
+<p class="small">The last 2 in the circle display closes the loop. Try 4, then 5. Each bold product is the largest in that order.</p>
+</div>
+<div class="controls"><span class="kicker">A second use for the same products</span>
+<h2>Prime coverage</h2>
+<p>Number the primes starting at zero. Among all distinct pairs whose product exceeds the bound, find the smallest sum of their indices.</p>
+<label class="control">Bound <i>n</i> <input type="number" min="4" max="1000000" value="30" id="bound" inputmode="numeric"></label>
+<div class="formula" id="pair" aria-live="polite"></div>
+<p class="small">The comparison uses the partition sequence A227568 at <i>n</i> − 3. Try 29, 30, 35 and 40 to see the intervals of agreement.</p>
+</div></section>
+<div class="read"><article class="reader" id="proof">
+<span class="kicker">Elizabeth Axoy’s 2020 conjecture</span>
+<h2>Cut the circle at 2</h2>
+<p>Arrange the first <i>m</i> primes around a circle. Multiply each neighboring pair and record the largest product. Minimize that number over all arrangements. Now do the same on a line with one additional prime.</p>
+<p class="result">For <i>m</i> ≥ 2 the optima agree exactly at <i>m</i> = 3 and at every <i>m</i> ≥ 5.</p>
+<p>Write <i>p</i><sub>0</sub> = 2, <i>p</i><sub>1</sub> = 3 and so on. For a line of <i>t</i> primes the optimum is the largest product <i>pₐ pᵦ</i> over <i>a</i> &lt; <i>b</i> with <i>a</i> + <i>b</i> = <i>t</i> − 1. Alternating largest, smallest, next largest, next smallest achieves it. No neighboring indices add to more than <i>t</i> − 1.</p>
+<p>For the opposite inequality, suppose every product were below one such <i>pₐ pᵦ</i>. From each prime of index at least <i>b</i>, take one step toward <i>pₐ</i>. You must land at an index below <i>a</i>. The landing spots are distinct, since approaches from opposite sides could meet only at <i>pₐ</i> itself. There are <i>a</i> + 1 starting points and only <i>a</i> places to land.</p>
+<p>On a circle alternate starting at 2, then the largest prime, then 3. This stays below or at the line optimum for <i>m</i> + 1. Conversely, open any circle just before 2 and prepend the next prime <i>pₘ</i>. The only new product is 2<i>pₘ</i>.</p>
+<p>At <i>m</i> = 5, that extra product is 26, while 5 × 7 = 35 is necessary on the line. The strict inequality persists for every larger size. The full proof gives explicit estimates from prime counts and verifies all small cases. The extra edge cannot supply the line optimum, so some edge from the circle must do so.</p>
+<h2>What the products say about coverage</h2>
+<p>Choose any π(<i>n</i>) + 1 distinct numbers from 1 through <i>n</i>. A number is covered if every prime dividing it is among your chosen primes. How many primes must you be allowed to choose so you can always cover more numbers than the number of primes chosen?</p>
+<p>At <i>n</i> = 2 or 3 the answer is zero. For <i>n</i> ≥ 4 it is the smallest <i>a</i> + <i>b</i> with <i>a</i> &lt; <i>b</i> and <i>pₐ pᵦ</i> &gt; <i>n</i>. Equivalently, the line optimum with <i>t</i> primes is the first bound where the coverage answer reaches <i>t</i>.</p>
+<p>The companion proof uses a path of primes for one inequality and two unequal cutoffs among the prime divisors for the other. It then compares the answer with ⌊√(4(<i>n</i> − 3)/3)⌋. Agreement holds precisely at 3 through 29 and 35 through 39. Albayrak’s earlier data already show the mismatch at 30. The theorem handles all indices and proves eventual separation for every fixed shift.</p>
+<p>The two complete notes give the estimates, the finite cases and the credit for earlier constructions. The independent computation checks both arrangement problems on all 409,112 permutations of sizes 2 through 9.</p>
+</article>
+<aside class="resources" id="files" aria-label="Sources and checks">
+<h2>Proof files</h2>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/PrimeSupportCircle.lean">Final Lean theorem ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/PrimeSupportCircle.txt">Axioms and statement ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/archive/8b17e9087df26ebdfbeef779ae06e5cf281f3936.zip">Download proof project (.zip)</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/notes/prime-circle.md">Mathematical note ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/prime_support.py">Independent Python check ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/notes/prime-support.md">Coverage proof ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/PrimeSupportExact.lean">Prime-pair theorem ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/lean/PrimeSupportComparison.lean">All coincidences ↗</a><a href="https://github.com/MoistGavin/open-math-solutions/blob/8b17e9087df26ebdfbeef779ae06e5cf281f3936/checks/PrimeSupportComparison.txt">Coverage audit ↗</a>
+<p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
+<span class="other">Original questions</span>
+<a href="https://oeis.org/A332765">OEIS A332765 ↗</a><a href="https://oeis.org/A332877">OEIS A332877 ↗</a><a href="https://oeis.org/A400042">OEIS A400042 ↗</a>
+<a href="https://oeis.org/history?seq=A332765&start=40">April 2020 proposal ↗</a>
+<p>Bobby Jacobs introduced the arrangement sequences and Alp Albayrak introduced the coverage sequence. Elizabeth Axoy proposed the shift in 2020. The notes credit Ivan N. Ianakiev, Gus Wiseman and earlier coverage arguments.</p>
+<p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
+<span class="other">More proofs</span><a href="dice.html">Rolling dice →</a><a href="ternary.html">Ternary words →</a><a href="animals.html">Directed animals →</a><a href="translations.html">Transitive translations →</a><a href="binomial.html">Binomial recurrences →</a><a href="a401675.html">Spiral visibility →</a><a href="a403092.html">Hiccup growth →</a><a href="a403329.html">The gap of three →</a><a href="diamond.html">Diamond layers →</a><a href="a403338.html">Why 144 survives →</a><a href="a403080.html">Counting grid matchings →</a>
+</aside>
+</div>
+
+</main>
+<footer><div class="wrap split"><a class="brand" href="/">Gavin Lewis · Math research</a><a href="https://github.com/MoistGavin/open-math-solutions/issues">Corrections and earlier references ↗</a></div></footer>
+</body>
+</html>
