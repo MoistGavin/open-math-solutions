@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. A bijection gives an exact factorial formula for every even side length.">
+<title>How many grid matchings use the most diagonals? · Gavin Lewis</title>
+<link rel="canonical" href="https://math.gavinlewis.us/a403080.html">
+<link rel="stylesheet" href="solutions.css?v=52c17116a471b822">
+<script type="module" src="board-explorer.js?v=03d96443a58e0fbd"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap top">
+<a class="brand" href="/"><span aria-hidden="true">∴</span>Gavin Lewis</a>
+<nav aria-label="Main navigation"><a href="/#findings">Research tracker</a><a href="solutions.html">Sequence proofs</a><a href="https://github.com/MoistGavin/open-math-solutions">GitHub ↗</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<div class="intro">
+<div class="byline"><a href="https://oeis.org/A403080">OEIS A403080 ↗</a><span>Combinatorics</span><time datetime="2026-12-12">12 December 2026</time><span class="verified">Lean checked</span></div>
+<h1>How many grid matchings use the most diagonals?</h1>
+<p class="dek">A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. A bijection gives an exact factorial formula for every even side length.</p>
+<div class="actions"><a class="action" href="#explore">Explore the grid ↓</a><a href="#proof">Read the proof</a><a href="#files">Source files</a></div>
+</div>
+<noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore{display:none}</style></noscript>
+<section id="explore" class="lab panel" aria-label="Interactive perfect matching">
+  <figure class="visual">
+    <svg id="board" role="img" aria-label="Perfect matching on a six by six grid"></svg>
+    <figcaption class="legend">
+      <span style="--color:#8195b1">Diagonal</span>
+      <span style="--color:#124891">Grid edge</span>
+      <span style="--color:#ba4508">Selected grid edge</span>
+    </figcaption>
+  </figure>
+  <div class="controls">
+    <div class="split">
+      <label class="control">Board <select id="which"><option value="1">2 × 2</option><option value="2">4 × 4</option><option value="3">6 × 6</option><option value="4">8 × 8</option><option value="5">10 × 10</option><option value="6">12 × 12</option><option value="7">14 × 14</option><option value="8">16 × 16</option><option value="9">18 × 18</option><option value="10">20 × 20</option></select></label>
+      <button type="button" id="mix">Shuffle</button>
+    </div>
+    <div class="counts" aria-live="polite">
+      <div class="bigcount"><span id="ways">48</span> matchings</div>
+      <span id="factors">2 × 12 × 2 = 2! × 4!</span>
+      <small>Each has <b id="diag-total">12</b> diagonal pairs and <b id="grid-total">6</b> grid edges.</small>
+    </div>
+    <div class="stack">
+      <label class="kicker" for="position">Matching number</label>
+      <div class="stepper">
+        <button id="prev" aria-label="Previous matching">←</button>
+        <input id="position" type="number" inputmode="numeric" min="1" max="48" value="15">
+        <button id="next" aria-label="Next matching">→</button>
+        <span id="outof">of 48</span>
+      </div>
+    </div>
+    <div class="stack hr">
+      <div class="split"><span class="kicker">Select a triple</span><span class="fine" id="triple"></span></div>
+      <div id="blocks" class="btngroup" role="group" aria-label="Line triple"></div>
+    </div>
+    <div class="stack">
+      <div id="choose" role="group" aria-label="Local choices for the selected triple"></div>
+      <p id="pairing" class="hint" aria-live="polite"></p>
+      <p class="fine">Change one choice. Only the three shaded lines move.</p>
+    </div>
+    <a class="fine share" id="share" href="#explore">Link to this matching ↗</a>
+  </div>
+</section>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Where the factorials come from</h2>
+  <p>Take a <i>2n</i> by <i>2n</i> board. A perfect matching pairs every cell exactly once. A pair can go across, down, or diagonally from northwest to southeast. How many perfect matchings use the most diagonal pairs?</p>
+  <p class="result">The maximum is 2<i>n</i>(<i>n</i> − 1).<br>For even <i>n</i>, there are (<i>n</i>!)² such matchings.<br>For odd <i>n</i>, there are (<i>n</i> − 1)!(<i>n</i> + 1)!.</p>
+  <h3>One gap on each odd line</h3>
+  <p>Number rows and columns from zero. Write <i>i</i> = 2<i>n</i> + column − row. Cells with the same <i>i</i> form a diagonal line. Its length is min(<i>i</i>, 4<i>n</i> − <i>i</i>). Number its positions, or slots, from zero at the northwest end.</p>
+  <p>Each diagonal pair occupies two consecutive slots. As Dawid Ryłko observed, every odd-length line must give at least one slot to a horizontal or vertical edge. Such a grid edge touches just one odd line. With 2<i>n</i> odd lines and 2<i>n</i>² pairs in all, this proves the upper bound.</p>
+  <h3>Why three lines belong together</h3>
+  <p>At equality every odd line has exactly one gap filled by a grid edge. This gap must have an even slot number so that both remaining runs have even length. Every even line has at most two gaps, one from each side. Parity forces it to have zero or two.</p>
+  <p>Line 1 can only reach line 2. Line 2 must therefore take a second edge from line 3. Both odd lines have spent their one gap. Repeating from the next unused odd line forces the triples (1, 2, 3), (5, 6, 7), and so on. The intervening lines fill uniquely with diagonal pairs.</p>
+  <h3>Count the two gaps in the middle</h3>
+  <p>In triple <i>s</i>, counting from zero, the middle line 4<i>s</i> + 2 has length 2<i>m</i>, where <i>m</i> = min(2<i>s</i> + 1, 2<i>n</i> − 1 − 2<i>s</i>). Let <i>u</i> be its slot that connects to the preceding line and <i>v</i> the one that connects to the following line.</p>
+  <p>The smaller of these slots must be even and the larger odd. That makes all three remaining runs even. Each gap determines its neighboring endpoint uniquely. For a slot <i>z</i> next to a shorter line, round <i>z</i> down to an even number. Next to a longer line, round up. This picks the only adjacent even slot, including at the ends.</p>
+  <p>The controls above use a rectangle of choices. Pick 0 ≤ <i>a</i> &lt; <i>m</i> and 0 ≤ <i>b</i> ≤ <i>m</i>.</p>
+  <div class="formula">If <i>a</i> &lt; <i>b</i>, set (<i>u</i>, <i>v</i>) = (2<i>a</i>, 2<i>b</i> − 1).<br>Otherwise set (<i>u</i>, <i>v</i>) = (2<i>a</i> + 1, 2<i>b</i>).</div>
+  <p>Recover <i>a</i> by rounding <i>u</i>/2 down and <i>b</i> by rounding <i>v</i>/2 up. Every allowed pair of gaps occurs once. The rest of each line pairs consecutively, so every choice gives a complete matching. This also proves that the maximum is attainable.</p>
+  <h3>Multiply the independent choices</h3>
+  <p>Each triple contributes <i>m</i>(<i>m</i> + 1) ways. On a 6 × 6 board the middle lengths are 2, 6, 2. This gives 2 × 12 × 2 = 48. In general the values of <i>m</i> rise through odd numbers when read inward from either end. Give the first side ⌈<i>n</i>/2⌉ triples and the other side ⌊<i>n</i>/2⌋. Each side supplies consecutive factors starting at 1. Their product is</p>
+  <div class="formula">(2⌈<i>n</i>/2⌉)! × (2⌊<i>n</i>/2⌋)!.</div>
+  <p>This yields the two formulas above. The empty board has the one empty matching.</p>
+  <h3>What was checked</h3>
+  <p>Lean counts sets of actual edges in row and column coordinates. The proof includes both directions of the construction and verifies that exactly one edge touches every cell. A separate grid enumeration agrees up to 14 × 14. All eleven last entries of <a href="https://oeis.org/A403080/b403080.txt">the published table</a> agree.</p>
+</article>
+<aside class="resources" id="files" aria-label="Sources and checks">
+<h2>Proof files</h2>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/lean/SquareGrid.lean">Final Lean theorem ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/checks/SquareGrid.txt">Axioms and statement ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/archive/cd0322221b020daed28f5641b022563c6eb7646d.zip">Download proof project (.zip)</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/notes/diagonal-matchings.md">Mathematical note ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/checks/square.py">Independent Python check ↗</a>
+<p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
+<span class="other">Original question</span>
+<a href="https://oeis.org/A403080">OEIS A403080 ↗</a>
+<a href="https://dawidrylko.github.io/lattice-dimers/notes/triangular-lattice/rectangles-by-diagonal-pieces.html">Ryłko’s original note ↗</a>
+<p>Dawid Ryłko submitted the sequence. The original note gives the upper bound. The factorial count was conjectured from the first eleven rows.</p>
+<p>Developed with OpenAI Codex. The kernel checks the stated theorem. Historical priority and peer review are separate questions.</p>
+<span class="other">More proofs</span><a href="a403338.html">Why 144 survives →</a>
+</aside>
+</div>
+
+</main>
+<footer><div class="wrap split"><a class="brand" href="/">Gavin Lewis · Math research</a><a href="https://github.com/MoistGavin/open-math-solutions/issues">Corrections and earlier references ↗</a></div></footer>
+</body>
+</html>

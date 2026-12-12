@@ -1,0 +1,66 @@
+<section id="explore" class="lab panel" aria-label="Interactive perfect matching">
+  <figure class="visual">
+    <svg id="board" role="img" aria-label="Perfect matching on a six by six grid"></svg>
+    <figcaption class="legend">
+      <span style="--color:#8195b1">Diagonal</span>
+      <span style="--color:#124891">Grid edge</span>
+      <span style="--color:#ba4508">Selected grid edge</span>
+    </figcaption>
+  </figure>
+  <div class="controls">
+    <div class="split">
+      <label class="control">Board <select id="which">@SIZES@</select></label>
+      <button type="button" id="mix">Shuffle</button>
+    </div>
+    <div class="counts" aria-live="polite">
+      <div class="bigcount"><span id="ways">48</span> matchings</div>
+      <span id="factors">2 × 12 × 2 = 2! × 4!</span>
+      <small>Each has <b id="diag-total">12</b> diagonal pairs and <b id="grid-total">6</b> grid edges.</small>
+    </div>
+    <div class="stack">
+      <label class="kicker" for="position">Matching number</label>
+      <div class="stepper">
+        <button id="prev" aria-label="Previous matching">←</button>
+        <input id="position" type="number" inputmode="numeric" min="1" max="48" value="15">
+        <button id="next" aria-label="Next matching">→</button>
+        <span id="outof">of 48</span>
+      </div>
+    </div>
+    <div class="stack hr">
+      <div class="split"><span class="kicker">Select a triple</span><span class="fine" id="triple"></span></div>
+      <div id="blocks" class="btngroup" role="group" aria-label="Line triple"></div>
+    </div>
+    <div class="stack">
+      <div id="choose" role="group" aria-label="Local choices for the selected triple"></div>
+      <p id="pairing" class="hint" aria-live="polite"></p>
+      <p class="fine">Change one choice. Only the three shaded lines move.</p>
+    </div>
+    <a class="fine share" id="share" href="#explore">Link to this matching ↗</a>
+  </div>
+</section>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Where the factorials come from</h2>
+  <p>Take a <i>2n</i> by <i>2n</i> board. A perfect matching pairs every cell exactly once. A pair can go across, down, or diagonally from northwest to southeast. How many perfect matchings use the most diagonal pairs?</p>
+  <p class="result">The maximum is 2<i>n</i>(<i>n</i> − 1).<br>For even <i>n</i>, there are (<i>n</i>!)² such matchings.<br>For odd <i>n</i>, there are (<i>n</i> − 1)!(<i>n</i> + 1)!.</p>
+  <h3>One gap on each odd line</h3>
+  <p>Number rows and columns from zero. Write <i>i</i> = 2<i>n</i> + column − row. Cells with the same <i>i</i> form a diagonal line. Its length is min(<i>i</i>, 4<i>n</i> − <i>i</i>). Number its positions, or slots, from zero at the northwest end.</p>
+  <p>Each diagonal pair occupies two consecutive slots. As Dawid Ryłko observed, every odd-length line must give at least one slot to a horizontal or vertical edge. Such a grid edge touches just one odd line. With 2<i>n</i> odd lines and 2<i>n</i>² pairs in all, this proves the upper bound.</p>
+  <h3>Why three lines belong together</h3>
+  <p>At equality every odd line has exactly one gap filled by a grid edge. This gap must have an even slot number so that both remaining runs have even length. Every even line has at most two gaps, one from each side. Parity forces it to have zero or two.</p>
+  <p>Line 1 can only reach line 2. Line 2 must therefore take a second edge from line 3. Both odd lines have spent their one gap. Repeating from the next unused odd line forces the triples (1, 2, 3), (5, 6, 7), and so on. The intervening lines fill uniquely with diagonal pairs.</p>
+  <h3>Count the two gaps in the middle</h3>
+  <p>In triple <i>s</i>, counting from zero, the middle line 4<i>s</i> + 2 has length 2<i>m</i>, where <i>m</i> = min(2<i>s</i> + 1, 2<i>n</i> − 1 − 2<i>s</i>). Let <i>u</i> be its slot that connects to the preceding line and <i>v</i> the one that connects to the following line.</p>
+  <p>The smaller of these slots must be even and the larger odd. That makes all three remaining runs even. Each gap determines its neighboring endpoint uniquely. For a slot <i>z</i> next to a shorter line, round <i>z</i> down to an even number. Next to a longer line, round up. This picks the only adjacent even slot, including at the ends.</p>
+  <p>The controls above use a rectangle of choices. Pick 0 ≤ <i>a</i> &lt; <i>m</i> and 0 ≤ <i>b</i> ≤ <i>m</i>.</p>
+  <div class="formula">If <i>a</i> &lt; <i>b</i>, set (<i>u</i>, <i>v</i>) = (2<i>a</i>, 2<i>b</i> − 1).<br>Otherwise set (<i>u</i>, <i>v</i>) = (2<i>a</i> + 1, 2<i>b</i>).</div>
+  <p>Recover <i>a</i> by rounding <i>u</i>/2 down and <i>b</i> by rounding <i>v</i>/2 up. Every allowed pair of gaps occurs once. The rest of each line pairs consecutively, so every choice gives a complete matching. This also proves that the maximum is attainable.</p>
+  <h3>Multiply the independent choices</h3>
+  <p>Each triple contributes <i>m</i>(<i>m</i> + 1) ways. On a 6 × 6 board the middle lengths are 2, 6, 2. This gives 2 × 12 × 2 = 48. In general the values of <i>m</i> rise through odd numbers when read inward from either end. Give the first side ⌈<i>n</i>/2⌉ triples and the other side ⌊<i>n</i>/2⌋. Each side supplies consecutive factors starting at 1. Their product is</p>
+  <div class="formula">(2⌈<i>n</i>/2⌉)! × (2⌊<i>n</i>/2⌋)!.</div>
+  <p>This yields the two formulas above. The empty board has the one empty matching.</p>
+  <h3>What was checked</h3>
+  <p>Lean counts sets of actual edges in row and column coordinates. The proof includes both directions of the construction and verifies that exactly one edge touches every cell. A separate grid enumeration agrees up to 14 × 14. All eleven last entries of <a href="https://oeis.org/A403080/b403080.txt">the published table</a> agree.</p>
+</article>
+@RESOURCES@
+</div>

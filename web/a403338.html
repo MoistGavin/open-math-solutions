@@ -1,0 +1,64 @@
+<section id="explore" class="series panel" aria-label="Interactive running greatest common divisor">
+  <section>
+    <div class="split">
+      <label class="control">Exponent 2<i>r</i> <select id="exponent"></select></label>
+      <div class="presets" role="group" aria-label="Examples">
+        <button data-exp="12" data-index="6">12</button>
+        <button data-exp="60" data-index="39">60</button>
+        <button data-exp="78" data-index="259">78</button>
+        <button data-exp="96" data-index="391">96</button>
+      </div>
+    </div>
+    <div aria-live="polite" class="stack">
+      <label for="index" class="kicker">Gcd through index <span id="n">6</span></label>
+      <div class="number" id="now">1,872</div>
+      <p id="excess" class="emphasis">Extra factor of 13</p>
+    </div>
+    <div class="stepper">
+      <button id="back" aria-label="Remove the last coefficient">−</button>
+      <div class="slider">
+        <input type="range" min="1" max="12" value="6" id="index">
+        <div class="split"><span>1</span><span id="end">12</span></div>
+      </div>
+      <button id="ahead" aria-label="Add one coefficient">+</button>
+    </div>
+    <div class="stack hr">
+      <span class="kicker">Gcd of all nonconstant coefficients</span>
+      <div class="number" id="exact">144</div>
+      <p class="hint" id="math"></p>
+    </div>
+    <a class="fine share" id="share" href="#explore">Link to this example ↗</a>
+  </section>
+  <section>
+    <h2>When the gcd changes</h2>
+    <p class="hint">Choose a point in the calculation. Each step includes every coefficient from index 1 through the indicated index.</p>
+    <div id="milestones" role="group" aria-label="Changes in the running gcd"></div>
+    <p id="why" aria-live="polite"></p>
+    <details class="hr"><summary id="trigger">Arithmetic at the latest change</summary><p id="calculation"></p></details>
+    <p class="fine">Try power 78 and add one coefficient. The first 259 terms share an extra factor of 79. At index 260 the base itself becomes 79.</p>
+  </section>
+</section>
+<div class="read">
+<article class="reader" id="proof">
+  <h2>Which factors survive forever?</h2>
+  <p>Karan Sharma recorded a pattern in a sequence built from a weighted version of Euler’s pentagonal number theorem. The initial coefficient is 1. The next 10,000 are all divisible by 144. Can any later coefficient break the pattern? Could a larger divisor work?</p>
+  <p>Write <i>P</i>(<i>q</i>) for the product of (1 − <i>q</i><sup><i>m</i></sup>) over positive integers <i>m</i>. For each positive integer <i>r</i>, take the unique integer power series <i>F</i><sub><i>r</i></sub> satisfying</p>
+  <div class="formula"><i>P</i>(<i>q</i>) <i>F</i><sub><i>r</i></sub>(<i>q</i>) = ∑<sub><i>k</i> ∈ ℤ</sub> (−1)<sup><i>k</i></sup> (6<i>k</i> + 1)<sup>2<i>r</i></sup> <i>q</i><sup><i>k</i>(3<i>k</i>+1)/2</sup>.</div>
+  <p>Sharma’s sequence uses <i>r</i> = 6. Here is the answer for the entire family.</p>
+  <div class="result">The gcd after the constant term is<br>2<sup>3+<i>v</i>₂(<i>r</i>)</sup> × 3<sup>1+<i>v</i>₃(<i>r</i>)</sup>.</div>
+  <p>The symbol <i>v</i><sub><i>p</i></sub>(<i>r</i>) counts how many times the prime <i>p</i> divides <i>r</i>. Multiply <i>r</i> by 24 and keep just its factors of 2 and 3, with their multiplicities. For <i>r</i> = 6, this gives 144.</p>
+  <h3>Remove the denominator</h3>
+  <p>The product <i>P</i> starts with 1, so it has an inverse with integer coefficients. Each coefficient of a product uses a finite sum of coefficients of the factors. If an integer divides the first <i>N</i> coefficients after the zero constant term of <i>F</i><sub><i>r</i></sub> − 1, it also divides those of <i>P</i>(<i>F</i><sub><i>r</i></sub> − 1). Multiplication by the inverse gives the converse. This explains why the explorer can check a finite prefix with only a few terms.</p>
+  <p>Euler’s pentagonal number theorem writes <i>P</i> as the same sum with every weight replaced by 1. The exponents for distinct integers <i>j</i> and <i>k</i> cannot coincide. Equality would imply (<i>j</i> − <i>k</i>)(3<i>j</i> + 3<i>k</i> + 1) = 0, whose second factor is never zero. Subtracting the two sums leaves the gcd of the numbers</p>
+  <div class="formula">(6<i>k</i> + 1)<sup>2<i>r</i></sup> − 1, &nbsp; <i>k</i> ∈ ℤ.</div>
+  <h3>Rule out every prime above 3</h3>
+  <p>For any prime <i>p</i> greater than 3, the number 6 is invertible modulo <i>p</i>. Choose <i>k</i> so that 6<i>k</i> + 1 is a multiple of <i>p</i>. The difference is then −1 modulo <i>p</i>, which rules out <i>p</i> as a common factor.</p>
+  <h3>Find the exact powers of 2 and 3</h3>
+  <p>Put <i>x</i> = (6<i>k</i> + 1)². Then <i>x</i> − 1 = 24 · <i>k</i>(3<i>k</i> + 1)/2. For <i>k</i> ≠ 0 the lifting-the-exponent lemma gives, for <i>p</i> = 2 or 3,</p>
+  <div class="formula"><i>v</i><sub><i>p</i></sub>(<i>x</i><sup><i>r</i></sup> − 1) = <i>v</i><sub><i>p</i></sub>(<i>x</i> − 1) + <i>v</i><sub><i>p</i></sub>(<i>r</i>).</div>
+  <p>The condition at 2 holds since <i>x</i> is 1 modulo 4. At <i>k</i> = −1, <i>x</i> = 25. The difference 24 attains both minima simultaneously. The zero difference at <i>k</i> = 0 has no effect. This proves the formula and the exactness of 144.</p>
+  <h3>What was checked</h3>
+  <p>Lean constructs the integer series and proves its uniqueness using the infinite product and two-sided sum. It then proves both directions of the divisibility criterion. Independent integer division reproduces <a href="https://oeis.org/A403338/b403338.txt">all 10,001 published coefficients</a>.</p>
+</article>
+@RESOURCES@
+</div>

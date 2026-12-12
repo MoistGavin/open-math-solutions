@@ -18,6 +18,16 @@ lake exe cache get
 
 The script builds the modules, prints the public theorem types, checks their axiom dependencies and the recorded source digests, then runs Lean’s kernel replay tool on the compiled declarations. The reported axioms are limited to `propext`, `Classical.choice` and `Quot.sound`. The numerical checks use Python 3.9 or later and can be run separately.
 
+## Interactive articles
+
+The [sequence collection](site/solutions.html) includes a grid matching explorer and a running common-divisor calculator. The files are self-contained apart from links to the source materials. To view them locally, serve the `site` folder over HTTP.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory site
+```
+
+Open [the local collection](http://127.0.0.1:8000/solutions.html). The tracker links point to the full website at deployment. Run `node checks/explorers.mjs` with Node 22.7 or newer to test the interactive calculations. Article templates and the optional tracker staging tool are in [web](web/).
+
 ## Reading the status
 
 “Lean checked” means the displayed mathematical statement has a complete kernel-checked proof. It does not certify historical priority or peer review. Each note records what the source said and what earlier work was found when the problem was selected. Corrections and references to earlier solutions are welcome in [Issues](https://github.com/MoistGavin/open-math-solutions/issues).
