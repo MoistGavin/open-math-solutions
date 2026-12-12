@@ -1,0 +1,32 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+SpiralVisibility.lean  SHA-256 75f72b5afd6f5bdef9a4c85741d57583bf088c5776cf1470b24bfbb8e4eb101c
+
+EisensteinSpiral.point_inj : Function.Injective EisensteinSpiral.point
+'EisensteinSpiral.point_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.exact_formula (n : ℕ) :
+  ↑(EisensteinSpiral.count n) =
+    ∑ d ∈ Finset.Icc 1 (2 * EisensteinSpiral.level n),
+      ArithmeticFunction.moebius d * ↑(EisensteinSpiral.residueCount d n)
+'EisensteinSpiral.exact_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.discrepancy (n : ℕ) :
+  |↑(EisensteinSpiral.count n) - ↑n * (6 / Real.pi ^ 2)| ≤
+    ↑(EisensteinSpiral.level n) * (47 + 18 * Real.log (2 * ↑(EisensteinSpiral.level n)))
+'EisensteinSpiral.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.a401675 :
+  Filter.Tendsto (fun n => ↑(EisensteinSpiral.count n) / ↑n) Filter.atTop (nhds (6 / Real.pi ^ 2))
+'EisensteinSpiral.a401675' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.visible_iff (p q : EisensteinSpiral.Point) :
+  EisensteinSpiral.Visible p q ↔ EisensteinSpiral.gap p q = 1
+'EisensteinSpiral.visible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.visible_formula (n : ℕ) :
+  ↑(EisensteinSpiral.visibleCount n) =
+    ∑ d ∈ Finset.Icc 1 (2 * EisensteinSpiral.level n),
+      ArithmeticFunction.moebius d * ↑(EisensteinSpiral.residueCount d n)
+'EisensteinSpiral.visible_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.visible_discrepancy (n : ℕ) :
+  |↑(EisensteinSpiral.visibleCount n) - ↑n * (6 / Real.pi ^ 2)| ≤
+    ↑(EisensteinSpiral.level n) * (47 + 18 * Real.log (2 * ↑(EisensteinSpiral.level n)))
+'EisensteinSpiral.visible_discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+EisensteinSpiral.a401675_visible :
+  Filter.Tendsto (fun n => ↑(EisensteinSpiral.visibleCount n) / ↑n) Filter.atTop (nhds (6 / Real.pi ^ 2))
+'EisensteinSpiral.a401675_visible' depends on axioms: [propext, Classical.choice, Quot.sound]

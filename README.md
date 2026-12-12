@@ -4,6 +4,7 @@ An archive of results and independent verifications developed with OpenAI Codex 
 
 | Question | Result | Evidence |
 | --- | --- | --- |
+| [OEIS A401675](https://oeis.org/A401675) | [Visibility from the moving endpoint of a hexagonal spiral. The fraction tends to $6/\pi^2$, with an explicit error estimate and exact count for every stop.](notes/spiral.md) | [Lean](lean/SpiralVisibility.lean) · [Axioms](checks/SpiralVisibility.txt) · [Lattice check](checks/spiral.py) |
 | [A403005](https://oeis.org/A403005) · [A403066](https://oeis.org/A403066) · [A403291](https://oeis.org/A403291) | [An exact formula for stacked diamond at every graph distance, proving three empirical formulas for the 4H and 6H structures.](notes/diamond.md) | [Lean](lean/DiamondResults.lean) · [Axioms](checks/DiamondResults.txt) · [Graph search](checks/diamond.py) |
 | [OEIS A403092](https://oeis.org/A403092) | [Two growth laws for a hiccup sequence. Exact leading constants for the excess and longest run of unit gaps.](notes/hiccup.md) [Direct lookup](notes/hiccup_fast.md) for both quantities. | [Lean](lean/HiccupGrowth.lean) · [Axioms](checks/HiccupGrowth.txt) · [Recursion check](checks/hiccup.py) · [Term](lean/HiccupLookup.lean) · [Run](lean/HiccupLongest.lean) |
 | [OEIS A403329](https://oeis.org/A403329) | [The minimum Hessenberg–Toeplitz permanent. The minimizer is unique from order 3, and the next value is exactly three larger.](notes/minimum-permanent.md) | [Minimum](lean/HessenbergMinimum.lean) · [Next value](lean/HessenbergSecond.lean) · [Axioms](checks/HessenbergSecond.txt) · [Matrix check](checks/minimum.py) |
@@ -23,7 +24,7 @@ The script builds the modules, prints the public theorem types, checks their axi
 
 ## Interactive articles
 
-The [live sequence collection](https://math.gavinlewis.us/solutions.html) includes calculators for the permanent, hiccup sequence and common divisors, an interactive grid of matched pairs and a rotatable diamond network. The files are self-contained apart from links to the source materials. To view them locally, serve the `site` folder over HTTP.
+The [live sequence collection](https://math.gavinlewis.us/solutions.html) includes calculators for the permanent, hiccup sequence and common divisors, a hexagonal spiral, an interactive grid of matched pairs and a rotatable diamond network. The files are self-contained apart from links to the source materials. To view them locally, serve the `site` folder over HTTP.
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory site

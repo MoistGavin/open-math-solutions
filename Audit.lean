@@ -1,3 +1,4 @@
+import SpiralVisibility
 import DiamondResults
 import HiccupLongest
 import HiccupLookup
@@ -104,3 +105,19 @@ import PentagonalContent
 #print axioms DiamondNet.a403066_full
 #check DiamondNet.a403291_full
 #print axioms DiamondNet.a403291_full
+#check EisensteinSpiral.point_inj
+#print axioms EisensteinSpiral.point_inj
+#check EisensteinSpiral.exact_formula
+#print axioms EisensteinSpiral.exact_formula
+#check EisensteinSpiral.discrepancy
+#print axioms EisensteinSpiral.discrepancy
+#check EisensteinSpiral.a401675
+#print axioms EisensteinSpiral.a401675
+#check EisensteinSpiral.visible_iff
+#print axioms EisensteinSpiral.visible_iff
+#check EisensteinSpiral.visible_formula
+#print axioms EisensteinSpiral.visible_formula
+#check EisensteinSpiral.visible_discrepancy
+#print axioms EisensteinSpiral.visible_discrepancy
+#check EisensteinSpiral.a401675_visible
+#print axioms EisensteinSpiral.a401675_visible
