@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. A bijection gives an exact factorial formula for every even side length.">
+<meta name="description" content="A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. Explore an independent verification of the factorial formula previously proved by Vankadari and Neon, and by Ihle.">
 <title>How many grid matchings use the most diagonals? · Gavin Lewis</title>
 <link rel="canonical" href="https://math.gavinlewis.us/a403080.html">
 <link rel="stylesheet" href="solutions.css?v=52c17116a471b822">
@@ -18,9 +18,9 @@
 </div></header>
 <main id="main" class="wrap">
 <div class="intro">
-<div class="byline"><a href="https://oeis.org/A403080">OEIS A403080 ↗</a><span>Combinatorics</span><time datetime="2026-12-12">12 December 2026</time><span class="verified">Lean checked</span></div>
+<div class="byline"><a href="https://oeis.org/A403080">OEIS A403080 ↗</a><span>Independent verification</span><time datetime="2026-12-12">12 December 2026</time><span class="verified">Lean checked</span></div>
 <h1>How many grid matchings use the most diagonals?</h1>
-<p class="dek">A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. A bijection gives an exact factorial formula for every even side length.</p>
+<p class="dek">A 6 × 6 grid has 48 ways to pair every cell while using the most possible diagonal pairs. Explore an independent verification of the factorial formula previously proved by Vankadari and Neon, and by Ihle.</p>
 <div class="actions"><a class="action" href="#explore">Explore the grid ↓</a><a href="#proof">Read the proof</a><a href="#files">Source files</a></div>
 </div>
 <noscript><p>Turn on JavaScript to use the interactive example. <a href="#proof">The proof is available below.</a></p><style>#explore{display:none}</style></noscript>
@@ -67,6 +67,7 @@
 <div class="read">
 <article class="reader" id="proof">
   <h2>Where the factorials come from</h2>
+  <p><strong>Earlier proofs.</strong> <a href="https://github.com/aarushvan/math-conjectures/tree/7b620be8cacd477afa1b02e7af7bcea6ad0e1322/13-oeis-a403080-diagonal-grid">Aarush Vankadari and Neon</a> published a bijective proof. <a href="https://github.com/Xaragan/Mathebeweise/tree/2fe05b536b7b8ab257f3522e67293772ca7d3a35/Mathebeweise/A403080">David Ihle</a> also published a Lean proof. We found both after initially publishing this independent verification. The interactive construction below the introduction lets readers inspect the bijection.</p>
   <p>Take a <i>2n</i> by <i>2n</i> board. A perfect matching pairs every cell exactly once. A pair can go across, down, or diagonally from northwest to southeast. How many perfect matchings use the most diagonal pairs?</p>
   <p class="result">The maximum is 2<i>n</i>(<i>n</i> − 1).<br>For even <i>n</i>, there are (<i>n</i>!)² such matchings.<br>For odd <i>n</i>, there are (<i>n</i> − 1)!(<i>n</i> + 1)!.</p>
   <h3>One gap on each odd line</h3>
@@ -90,11 +91,11 @@
 </article>
 <aside class="resources" id="files" aria-label="Sources and checks">
 <h2>Proof files</h2>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/lean/SquareGrid.lean">Final Lean theorem ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/checks/SquareGrid.txt">Axioms and statement ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/archive/cd0322221b020daed28f5641b022563c6eb7646d.zip">Download proof project (.zip)</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/notes/diagonal-matchings.md">Mathematical note ↗</a>
-<a href="https://github.com/MoistGavin/open-math-solutions/blob/cd0322221b020daed28f5641b022563c6eb7646d/checks/square.py">Independent Python check ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9/lean/SquareGrid.lean">Final Lean theorem ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9/checks/SquareGrid.txt">Axioms and statement ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/archive/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9.zip">Download proof project (.zip)</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9/notes/diagonal-matchings.md">Mathematical note ↗</a>
+<a href="https://github.com/MoistGavin/open-math-solutions/blob/f4c35d15569f6f9070e38af2a4f7b07151dc8ea9/checks/square.py">Independent Python check ↗</a>
 <p>Lean 4.33.1 · Mathlib 4.33.1. The project includes its dependencies’ revisions. Run <code>lake exe cache get</code> and then <code>./verify.sh</code> from its root.</p>
 <span class="other">Original question</span>
 <a href="https://oeis.org/A403080">OEIS A403080 ↗</a>

@@ -99,7 +99,7 @@ def index():
     plates={'a403080':grid_plate(),
       'a403338':'<div class="plate dark" aria-hidden="true"><div><span>1,872 &nbsp;÷&nbsp; 13</span><strong>144</strong><span>2⁴ × 3²</span></div></div>'}
     title='Sequence proofs'
-    desc='Complete Lean proofs for questions from the On-Line Encyclopedia of Integer Sequences. Explore the examples, follow each argument and run the checks yourself.'
+    desc='Solutions, generalizations and independent verifications for questions in the On-Line Encyclopedia of Integer Sequences. Explore the examples, follow each argument and run the checks yourself.'
     body=f"""<div class="intro">
 <div class="byline"><span>Gavin Lewis · Math research</span><span class="verified">{len(entries)} complete proofs</span></div>
 <h1>{title}</h1>
