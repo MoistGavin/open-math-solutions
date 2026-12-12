@@ -1,0 +1,28 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+TernaryResult.lean  SHA-256 828dbd677701d3267e6041f43bcd4d61fbe59678e409938eda56da280c69f873
+
+TernaryPrefixes.closed_form : TernaryPrefixes.gf = TernaryPrefixes.total
+'TernaryPrefixes.closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+TernaryPrefixes.linear :
+  TernaryPrefixes.denom PowerSeries.X * TernaryPrefixes.gf =
+    TernaryPrefixes.p PowerSeries.X * TernaryPrefixes.t + TernaryPrefixes.q PowerSeries.X * TernaryPrefixes.s +
+      TernaryPrefixes.r PowerSeries.X
+'TernaryPrefixes.linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+TernaryPrefixes.two_roots :
+  TernaryPrefixes.lead PowerSeries.X * TernaryPrefixes.gf + TernaryPrefixes.base PowerSeries.X =
+    TernaryPrefixes.p PowerSeries.X * (2 * PowerSeries.X * TernaryPrefixes.t - (1 - PowerSeries.X)) +
+      TernaryPrefixes.q PowerSeries.X * (2 * PowerSeries.X * TernaryPrefixes.s - 1)
+'TernaryPrefixes.two_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+TernaryPrefixes.A321839 :
+  TernaryPrefixes.c4 PowerSeries.X * TernaryPrefixes.gf ^ 4 +
+            TernaryPrefixes.c3 PowerSeries.X * TernaryPrefixes.gf ^ 3 +
+          TernaryPrefixes.c2 PowerSeries.X * TernaryPrefixes.gf ^ 2 +
+        TernaryPrefixes.c1 PowerSeries.X * TernaryPrefixes.gf +
+      TernaryPrefixes.c0 PowerSeries.X =
+    0
+'TernaryPrefixes.A321839' depends on axioms: [propext, Classical.choice, Quot.sound]
+TernaryPrefixes.unique_solution : ∃! A, TernaryPrefixes.polynomial A = 0
+'TernaryPrefixes.unique_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+TernaryPrefixes.coefficient {A : TernaryPrefixes.PS} (h : TernaryPrefixes.polynomial A = 0) (n : ℕ) :
+  ↑(TernaryPrefixes.count n) = (PowerSeries.coeff n) A
+'TernaryPrefixes.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]

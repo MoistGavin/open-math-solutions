@@ -1,0 +1,29 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PrimeSupportComparison.lean  SHA-256 f8785f7b8aadbc1a5f7082bae96ab9c6bb5a59b20f4f7c2defcac978378b51ea
+
+PrimeSupport.cut_upper {n a b : ℕ} (hab : a < b) (hlarge : n < PrimeSupport.P a * PrimeSupport.P b)
+  (hcount : 2 * b ≤ n.primeCounting) : PrimeSupport.Good n (a + b)
+'PrimeSupport.cut_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.Fits.lower {n t : ℕ} (h : PrimeSupport.Fits n t) (ht : 2 ≤ t) : t ≤ PrimeSupport.value n
+'PrimeSupport.Fits.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.exact_value {n : ℕ} (hn : 4 ≤ n) : PrimeSupport.value n = PrimeSupport.threshold n
+'PrimeSupport.exact_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.a400042 {n : ℕ} (hn : 2 ≤ n) : PrimeSupport.value n = if n ≤ 3 then 0 else PrimeSupport.threshold n
+'PrimeSupport.a400042' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.first_forbidden {n : ℕ} (hn : 4 ≤ n) :
+  IsLeast {r | ∃ a b, a < b ∧ a + b = r ∧ n < PrimeSupport.P a * PrimeSupport.P b} (PrimeSupport.value n)
+'PrimeSupport.first_forbidden' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.exact_criterion {n t : ℕ} (hn : 4 ≤ n) : t ≤ PrimeSupport.value n ↔ PrimeSupport.Fits n t
+'PrimeSupport.exact_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.Partition.largest_formula (m : ℕ) : PrimeSupport.Partition.largest m = (4 * m / 3).sqrt
+'PrimeSupport.Partition.largest_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.comparison {n : ℕ} (hn : 3 ≤ n) :
+  PrimeSupport.value n ≤ PrimeSupport.Partition.largest (n - 3) ∧
+    (PrimeSupport.value n = PrimeSupport.Partition.largest (n - 3) ↔ n ≤ 29 ∨ 35 ≤ n ∧ n ≤ 39)
+'PrimeSupport.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.first_mismatch :
+  IsLeast {n | 3 ≤ n ∧ PrimeSupport.value n ≠ PrimeSupport.Partition.largest (n - 3)} 30 ∧
+    PrimeSupport.value 30 = 5 ∧ PrimeSupport.Partition.largest 27 = 6
+'PrimeSupport.first_mismatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.all_offsets (i j : ℕ) : ∃ N, ∀ n ≥ N, PrimeSupport.value (n + i) < PrimeSupport.Partition.largest (n + j)
+'PrimeSupport.all_offsets' depends on axioms: [propext, Classical.choice, Quot.sound]

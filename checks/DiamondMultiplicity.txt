@@ -1,0 +1,20 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+DiamondMultiplicity.lean  SHA-256 417fab4855f60d9ddcbbf7bd49725475888c13b90da74ec7767b4bb07b069638
+
+DiamondNet.profile_iff {g h : DiamondNet.Stack} {N : ℕ} :
+  DiamondNet.Observed g h N ↔ DiamondNet.Excursions g.up h.up (N / 2) ∧ DiamondNet.Excursions g.dn h.dn ((N + 1) / 2)
+'DiamondNet.profile_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.observations_iff {g h : DiamondNet.Stack} {N : ℕ} :
+  DiamondNet.Observed g h N ↔
+    DiamondNet.SameProducts g.up h.up (N / 2) ∧ DiamondNet.SameProducts g.dn h.dn ((N + 1) / 2)
+'DiamondNet.observations_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.products_iff_excursions {m : ℕ} {s t : ℕ → Bool} :
+  DiamondNet.SameProducts s t m ↔ DiamondNet.Excursions s t m
+'DiamondNet.products_iff_excursions' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.half_count (u : ℕ → Bool) (n : ℕ) :
+  Nat.card (DiamondNet.HalfWords u n) = 2 ^ Nat.card (DiamondNet.FreeCut u n)
+'DiamondNet.half_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.profile_count (g : DiamondNet.Stack) (N : ℕ) :
+  Nat.card (DiamondNet.ProfileWords g N) =
+    2 ^ (Nat.card (DiamondNet.FreeCut g.up (N / 2)) + Nat.card (DiamondNet.FreeCut g.dn ((N + 1) / 2)))
+'DiamondNet.profile_count' depends on axioms: [propext, Classical.choice, Quot.sound]

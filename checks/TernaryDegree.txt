@@ -1,0 +1,6 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+TernaryDegree.lean  SHA-256 876b60bcd9d39163d31dd1915f54f36d7f8e71cf940027af53b463f4903c33d1
+
+TernaryPrefixes.Degree.exact_degree_four :
+  TernaryPrefixes.Degree.HasQuartic TernaryPrefixes.Degree.G ∧ TernaryPrefixes.Degree.NoCubic TernaryPrefixes.Degree.G
+'TernaryPrefixes.Degree.exact_degree_four' depends on axioms: [propext, Classical.choice, Quot.sound]

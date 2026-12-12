@@ -124,3 +124,21 @@ The coordinate convention also agrees with §2 of DICTO's [loop equality paper](
 The Lean argument runs from [planar steps](../lean/DiamondSlices.lean) and [walks](../lean/DiamondWalks.lean) through [hexagon counts](../lean/DiamondTally.lean), [finite shells](../lean/DiamondShells.lean), the [direct formula](../lean/DiamondCoordination.lean), [periodicity](../lean/DiamondPeriodic.lean) and [formal series](../lean/DiamondSeries.lean). The [site classification](../lean/DiamondSites.lean) and [occupied crystal graph](../lean/DiamondCrystal.lean) give the [final statements](../lean/DiamondResults.lean) for every specified atom.
 
 The [independent Python check](../checks/diamond.py) enumerates shortest planar offsets and performs breadth-first search. It matches all 154 published terms and every distance through 64 for the three roots. It also checks all 20 positions and orientations in the two periods through distance 24, 32 random finite stacking windows through distance 22, and the shift and generating function identities through index 10,000.
+
+## Inverting a single shell profile
+
+[Recovery theorem](../lean/DiamondInverse.lean) · [Exact multiplicity](../lean/DiamondMultiplicity.lean) · [Dependency audit](../checks/DiamondMultiplicity.txt) · [Enumeration](../checks/diamond_inverse.py)
+
+For a marked lower atom, suppose we know the counts through radius $N$, in order. The formulas in Section 1 let us recover $D(1)$, then $U(1)$, then $D(2)$, then $U(2)$ and so on. Each time the new shell contains just one unknown product. This gives the upper products through $u=\lfloor N/2\rfloor$ signs and the lower products through $d=\lceil N/2\rceil$ signs.
+
+How much of the actual sign pattern has been lost? On either side, call a cut *balanced* if the signs before the cut contain as many positives as negatives. Include the empty prefix if that side is nonempty, and exclude the cut after the last available sign. Let $b_+$ and $b_-$ be the numbers of such cuts above and below the root. Exactly
+
+$$
+2^{b_++b_-}
+$$
+
+oriented sign windows give the same profile. The count distinguishes the two signs, fixes the marked atom and ignores signs outside the observed window. We take no quotient by relabelings or symmetries.
+
+Indeed, a prefix of length $k$ with counts $p,q$ supplies the sum $k$ and the product $pq$. These determine the unordered pair. After a balanced prefix either next sign gives the same product. At an unbalanced cut, a positive next step increases the product by $q$ and a negative step increases it by $p$. Those alternatives differ. Thus each stretch from a balanced cut to the next one can independently retain or reverse all its signs. This is a bijection, valid even when the last stretch ends early. The two sides are independent.
+
+For example, the four upper signs $+,-,+,-$ have free cuts at 0 and 2. There are four words with the same upper products. Each is a concatenation of two opposite-sign pairs. The Python checker grouped all 131,071 oriented windows at radii 0 through 16 by shell profile and verified the predicted multiplicity of every group.

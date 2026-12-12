@@ -1,0 +1,33 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+MSE5158194.lean  SHA-256 a27664462a048741665360ae4f9cd52b8d38f7cffb09581c9fe6e4a23d55b395
+
+Dice.can_align_iff (s : Dice.Board) (hc : s.clear) : (∃ n, Dice.Play s n) ↔ Dice.Eligible s
+'Dice.can_align_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dice.one_die_iff (s : Dice.Board) (hc : s.clear) :
+  (∃ ms, Dice.Completes s ms ∧ Dice.Stay ms ∧ ↑ms.length ≤ Dice.distance s.x s.y + 5) ↔ Dice.Eligible s
+'Dice.one_die_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dice.optimum {s : Dice.Board} {r : Dice.Spin} (hc : s.clear) (hr : Dice.Matches s r) (hp : Dice.compatible s.x s.y r) :
+  Dice.Play s (Dice.score s.x s.y r).toNat ∧ ∀ (n : ℕ), Dice.Play s n → (Dice.score s.x s.y r).toNat ≤ n
+'Dice.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dice.sharp_example :
+  Dice.sharpBoard.clear ∧
+    Dice.distance Dice.sharpBoard.x Dice.sharpBoard.y = 1 ∧
+      Dice.Play Dice.sharpBoard 6 ∧ ∀ (n : ℕ), Dice.Play Dice.sharpBoard n → 6 ≤ n
+'Dice.sharp_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dice.worst_case (x y : ℤ) (hc : 0 < Dice.distance x y) :
+  (∀ (s : Dice.Board),
+      s.x = x → s.y = y → Dice.Eligible s → ∃ n, Dice.Play s n ∧ ↑n ≤ Dice.distance x y - 1 + 2 * ↑(Dice.peak x y)) ∧
+    ∃ s,
+      s.x = x ∧ s.y = y ∧ Dice.Eligible s ∧ ∀ (n : ℕ), Dice.Play s n → Dice.distance x y - 1 + 2 * ↑(Dice.peak x y) ≤ ↑n
+'Dice.worst_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+Dice.period (x y : ℤ) (r : Dice.Spin) :
+  (7 ≤ |x| → Dice.delay (if x < 0 then x - 4 else x + 4) y r = Dice.delay x y r) ∧
+    (7 ≤ |y| → Dice.delay x (if y < 0 then y - 4 else y + 4) r = Dice.delay x y r)
+'Dice.period' depends on axioms: [propext, Quot.sound]
+Dice.threshold_sharp : Dice.compatible 6 2 18 ∧ Dice.compatible 10 2 18 ∧ Dice.delay 6 2 18 = 1 ∧ Dice.delay 10 2 18 = 0
+'Dice.threshold_sharp' depends on axioms: [propext]
+Dice.solve_spec (s : Dice.Board) (hc : s.clear) :
+  match Dice.solve s with
+  | none => ¬∃ n, Dice.Play s n
+  | some ms => Dice.Completes s ms ∧ ∀ (n : ℕ), Dice.Play s n → ms.length ≤ n
+'Dice.solve_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

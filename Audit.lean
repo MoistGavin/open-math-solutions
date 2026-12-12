@@ -1,3 +1,9 @@
+import MSE5158194
+import DiamondMultiplicity
+import TernaryDegree
+import TernaryResult
+import PrimeSupportCircle
+import PrimeSupportComparison
 import AnimalIteration
 import AnimalResults
 import RankCompletion
@@ -246,3 +252,83 @@ import PentagonalContent
 #print axioms HalfAnimals.count_zero
 #check HalfAnimals.count_successor
 #print axioms HalfAnimals.count_successor
+#check PrimeSupport.cut_upper
+#print axioms PrimeSupport.cut_upper
+#check PrimeSupport.Fits.lower
+#print axioms PrimeSupport.Fits.lower
+#check PrimeSupport.exact_value
+#print axioms PrimeSupport.exact_value
+#check PrimeSupport.a400042
+#print axioms PrimeSupport.a400042
+#check PrimeSupport.first_forbidden
+#print axioms PrimeSupport.first_forbidden
+#check PrimeSupport.exact_criterion
+#print axioms PrimeSupport.exact_criterion
+#check PrimeSupport.Partition.largest_formula
+#print axioms PrimeSupport.Partition.largest_formula
+#check PrimeSupport.comparison
+#print axioms PrimeSupport.comparison
+#check PrimeSupport.first_mismatch
+#print axioms PrimeSupport.first_mismatch
+#check PrimeSupport.all_offsets
+#print axioms PrimeSupport.all_offsets
+#check PrimeSupport.first_level
+#print axioms PrimeSupport.first_level
+#check PrimeSupport.level_iff
+#print axioms PrimeSupport.level_iff
+#check PrimeSupport.prime_count_formula
+#print axioms PrimeSupport.prime_count_formula
+#check PrimeSupport.a332765
+#print axioms PrimeSupport.a332765
+#check PrimeSupport.line_inverse
+#print axioms PrimeSupport.line_inverse
+#check PrimeSupport.endpoint_lt
+#print axioms PrimeSupport.endpoint_lt
+#check PrimeSupport.a332877
+#print axioms PrimeSupport.a332877
+#check PrimeSupport.circle_inverse
+#print axioms PrimeSupport.circle_inverse
+#check PrimeSupport.weave_all
+#print axioms PrimeSupport.weave_all
+#check PrimeSupport.circle_shift_iff
+#print axioms PrimeSupport.circle_shift_iff
+#check TernaryPrefixes.closed_form
+#print axioms TernaryPrefixes.closed_form
+#check TernaryPrefixes.linear
+#print axioms TernaryPrefixes.linear
+#check TernaryPrefixes.two_roots
+#print axioms TernaryPrefixes.two_roots
+#check TernaryPrefixes.A321839
+#print axioms TernaryPrefixes.A321839
+#check TernaryPrefixes.unique_solution
+#print axioms TernaryPrefixes.unique_solution
+#check TernaryPrefixes.coefficient
+#print axioms TernaryPrefixes.coefficient
+#check TernaryPrefixes.Degree.exact_degree_four
+#print axioms TernaryPrefixes.Degree.exact_degree_four
+#check DiamondNet.profile_iff
+#print axioms DiamondNet.profile_iff
+#check DiamondNet.observations_iff
+#print axioms DiamondNet.observations_iff
+#check DiamondNet.products_iff_excursions
+#print axioms DiamondNet.products_iff_excursions
+#check DiamondNet.half_count
+#print axioms DiamondNet.half_count
+#check DiamondNet.profile_count
+#print axioms DiamondNet.profile_count
+#check Dice.can_align_iff
+#print axioms Dice.can_align_iff
+#check Dice.one_die_iff
+#print axioms Dice.one_die_iff
+#check Dice.optimum
+#print axioms Dice.optimum
+#check Dice.sharp_example
+#print axioms Dice.sharp_example
+#check Dice.worst_case
+#print axioms Dice.worst_case
+#check Dice.period
+#print axioms Dice.period
+#check Dice.threshold_sharp
+#print axioms Dice.threshold_sharp
+#check Dice.solve_spec
+#print axioms Dice.solve_spec

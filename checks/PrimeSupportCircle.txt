@@ -1,0 +1,25 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+PrimeSupportCircle.lean  SHA-256 98794e5f44122169f53437de3ea47574c1523641a5728d627d8abac24f07ae84
+
+PrimeSupport.first_level {t : ℕ} (ht : 2 ≤ t) : IsLeast {n | 2 ≤ n ∧ t ≤ PrimeSupport.value n} (PrimeSupport.onset t)
+'PrimeSupport.first_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.level_iff {n t : ℕ} (hn : 2 ≤ n) (ht : 2 ≤ t) :
+  PrimeSupport.value n = t ↔ PrimeSupport.onset t ≤ n ∧ n < PrimeSupport.onset (t + 1)
+'PrimeSupport.level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.prime_count_formula {n : ℕ} (hn : 4 ≤ n) : PrimeSupport.value n = (PrimeSupport.candidates n).min' ⋯
+'PrimeSupport.prime_count_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.a332765 (t : ℕ) : PrimeSupport.line t = PrimeSupport.onset t
+'PrimeSupport.a332765' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.line_inverse {n t : ℕ} (hn : 2 ≤ n) (ht : 2 ≤ t) : PrimeSupport.line t ≤ n ↔ t ≤ PrimeSupport.value n
+'PrimeSupport.line_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.endpoint_lt {m : ℕ} (hm : 5 ≤ m) : PrimeSupport.P m * PrimeSupport.P 0 < PrimeSupport.onset (m + 1)
+'PrimeSupport.endpoint_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.a332877 {m : ℕ} (hm : 5 ≤ m) : PrimeSupport.circle m = PrimeSupport.line (m + 1)
+'PrimeSupport.a332877' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.circle_inverse {n m : ℕ} (hn : 2 ≤ n) (hm : 5 ≤ m) :
+  PrimeSupport.circle m ≤ n ↔ m + 1 ≤ PrimeSupport.value n
+'PrimeSupport.circle_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.weave_all {m : ℕ} (hm : 2 ≤ m) : PrimeSupport.circle m = PrimeSupport.cycleCost m (PrimeSupport.weave m)
+'PrimeSupport.weave_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+PrimeSupport.circle_shift_iff {m : ℕ} (hm : 2 ≤ m) : PrimeSupport.circle m = PrimeSupport.line (m + 1) ↔ m = 3 ∨ 5 ≤ m
+'PrimeSupport.circle_shift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
