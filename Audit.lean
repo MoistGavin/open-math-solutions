@@ -1,3 +1,6 @@
+import DiamondResults
+import HiccupLongest
+import HiccupLookup
 import HiccupGrowth
 import HessenbergSecond
 import HessenbergMinimum
@@ -65,3 +68,39 @@ import PentagonalContent
 #print axioms Hiccup.longest_asymptotic
 #check Hiccup.arbitrarily_long
 #print axioms Hiccup.arbitrarily_long
+#check Hiccup.generation_spec
+#print axioms Hiccup.generation_spec
+#check Hiccup.Round.read
+#print axioms Hiccup.Round.read
+#check Hiccup.lookup_eq
+#print axioms Hiccup.lookup_eq
+#check Hiccup.finiteLongest_eq
+#print axioms Hiccup.finiteLongest_eq
+#check Hiccup.Round.longest_at
+#print axioms Hiccup.Round.longest_at
+#check Hiccup.longestAt_eq
+#print axioms Hiccup.longestAt_eq
+#check DiamondNet.coordination
+#print axioms DiamondNet.coordination
+#check DiamondNet.Repeat.increment
+#print axioms DiamondNet.Repeat.increment
+#check DiamondNet.a403005
+#print axioms DiamondNet.a403005
+#check DiamondNet.a403066
+#print axioms DiamondNet.a403066
+#check DiamondNet.a403291
+#print axioms DiamondNet.a403291
+#check DiamondNet.gf4
+#print axioms DiamondNet.gf4
+#check DiamondNet.gf6h
+#print axioms DiamondNet.gf6h
+#check DiamondNet.nearest_iff
+#print axioms DiamondNet.nearest_iff
+#check DiamondNet.crystal_coord
+#print axioms DiamondNet.crystal_coord
+#check DiamondNet.a403005_full
+#print axioms DiamondNet.a403005_full
+#check DiamondNet.a403066_full
+#print axioms DiamondNet.a403066_full
+#check DiamondNet.a403291_full
+#print axioms DiamondNet.a403291_full

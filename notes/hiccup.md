@@ -2,7 +2,7 @@
 
 **12 December 2026 · Combinatorics · Lean checked**
 
-[OEIS A403092](https://oeis.org/A403092) · [Final theorems](../lean/HiccupGrowth.lean) · [Axiom report](../checks/HiccupGrowth.txt) · [Independent numerical check](../checks/hiccup.py)
+[OEIS A403092](https://oeis.org/A403092) · [Final theorems](../lean/HiccupGrowth.lean) · [Axiom report](../checks/HiccupGrowth.txt) · [Independent numerical check](../checks/hiccup.py) · [Exact random access](hiccup_fast.md)
 
 Benoît Cloitre's sequence starts $3,5,7,9,10,12,13,15,16,17,18,19,21,\ldots$. It takes steps of one or two. Whether it skips an integer is determined by checking earlier terms. How many omissions accumulate by the $n$th term? How long can a stretch without omissions get?
 

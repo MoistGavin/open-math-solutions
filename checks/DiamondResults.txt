@@ -1,0 +1,102 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+DiamondResults.lean  SHA-256 8b3985a7f50ddd38141047c4df359a5021c16b6964465ac48dfdc9db88da0628
+
+DiamondNet.coordination (g : DiamondNet.Stack) (n : ℕ) : DiamondNet.coord g n = DiamondNet.formula g n
+'DiamondNet.coordination' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.Repeat.increment {g : DiamondNet.Stack} {b : ℕ} (h : DiamondNet.Repeat g b) {n : ℕ} (hn : 0 < n) :
+  DiamondNet.coord g (n + 4 * b) = DiamondNet.coord g n + 21 * b * (n + 2 * b)
+'DiamondNet.Repeat.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.a403005 (n : ℕ) (hn : 11 ≤ n) :
+  ↑(DiamondNet.coord DiamondNet.net4 n) =
+    2 * ↑(DiamondNet.coord DiamondNet.net4 (n - 1)) - ↑(DiamondNet.coord DiamondNet.net4 (n - 2)) +
+          ↑(DiamondNet.coord DiamondNet.net4 (n - 8)) -
+        2 * ↑(DiamondNet.coord DiamondNet.net4 (n - 9)) +
+      ↑(DiamondNet.coord DiamondNet.net4 (n - 10))
+'DiamondNet.a403005' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.a403066 (n : ℕ) (hn : 15 ≤ n) :
+  ↑(DiamondNet.coord DiamondNet.net6h n) =
+    2 * ↑(DiamondNet.coord DiamondNet.net6h (n - 1)) - ↑(DiamondNet.coord DiamondNet.net6h (n - 2)) +
+          ↑(DiamondNet.coord DiamondNet.net6h (n - 12)) -
+        2 * ↑(DiamondNet.coord DiamondNet.net6h (n - 13)) +
+      ↑(DiamondNet.coord DiamondNet.net6h (n - 14))
+'DiamondNet.a403066' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.a403291 :
+  DiamondNet.series DiamondNet.net6c =
+    (1 + 2 * PowerSeries.X + 5 * PowerSeries.X ^ 2 + 5 * PowerSeries.X ^ 3 + 5 * PowerSeries.X ^ 4 +
+                          5 * PowerSeries.X ^ 5 +
+                        7 * PowerSeries.X ^ 6 +
+                      3 * PowerSeries.X ^ 7 +
+                    7 * PowerSeries.X ^ 8 +
+                  5 * PowerSeries.X ^ 9 +
+                5 * PowerSeries.X ^ 10 +
+              5 * PowerSeries.X ^ 11 +
+            5 * PowerSeries.X ^ 12 +
+          2 * PowerSeries.X ^ 13 +
+        PowerSeries.X ^ 14) *
+      ((1 - PowerSeries.X) ^ 2 * (1 - PowerSeries.X ^ 12)).invOfUnit 1
+'DiamondNet.a403291' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.gf4 :
+  DiamondNet.series DiamondNet.net4 =
+    (1 + 2 * PowerSeries.X + 5 * PowerSeries.X ^ 2 + 4 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 4 +
+                  6 * PowerSeries.X ^ 5 +
+                6 * PowerSeries.X ^ 6 +
+              4 * PowerSeries.X ^ 7 +
+            5 * PowerSeries.X ^ 8 +
+          2 * PowerSeries.X ^ 9 +
+        PowerSeries.X ^ 10) *
+      (DiamondNet.denom 8).invOfUnit 1
+'DiamondNet.gf4' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.gf6h :
+  DiamondNet.series DiamondNet.net6h =
+    (1 + 2 * PowerSeries.X + 5 * PowerSeries.X ^ 2 + 4 * PowerSeries.X ^ 3 + 6 * PowerSeries.X ^ 4 +
+                          4 * PowerSeries.X ^ 5 +
+                        6 * PowerSeries.X ^ 6 +
+                      7 * PowerSeries.X ^ 7 +
+                    6 * PowerSeries.X ^ 8 +
+                  4 * PowerSeries.X ^ 9 +
+                6 * PowerSeries.X ^ 10 +
+              4 * PowerSeries.X ^ 11 +
+            5 * PowerSeries.X ^ 12 +
+          2 * PowerSeries.X ^ 13 +
+        PowerSeries.X ^ 14) *
+      (DiamondNet.denom 12).invOfUnit 1
+'DiamondNet.gf6h' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.nearest_iff {L : ℤ → ℤ} (hl : DiamondNet.Legal L) (k r : ℤ) (u v : DiamondNet.Point)
+  (hu : DiamondNet.Occupies L k u) (hv : DiamondNet.Occupies L (k + 1) v) :
+  DiamondNet.normPlane u v ≤ 3 ↔ DiamondNet.Shift ((DiamondNet.stacking L r).sign k) u v
+'DiamondNet.nearest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.crystal_coord {L : ℤ → ℤ} (hl : DiamondNet.Legal L) (r : ℤ) (a : DiamondNet.Crystal L) (n : ℕ) :
+  DiamondNet.crystalCoord a n = DiamondNet.coordAt (DiamondNet.stacking L r).sign (↑a) n
+'DiamondNet.crystal_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.a403005_full (a : DiamondNet.Crystal DiamondNet.abac)
+  (ha : DiamondNet.hexLayer DiamondNet.abac (↑a).k = true) (n : ℕ) (hn : 11 ≤ n) :
+  ↑(DiamondNet.crystalCoord a n) =
+    2 * ↑(DiamondNet.crystalCoord a (n - 1)) - ↑(DiamondNet.crystalCoord a (n - 2)) +
+          ↑(DiamondNet.crystalCoord a (n - 8)) -
+        2 * ↑(DiamondNet.crystalCoord a (n - 9)) +
+      ↑(DiamondNet.crystalCoord a (n - 10))
+'DiamondNet.a403005_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.a403066_full (a : DiamondNet.Crystal DiamondNet.abcacb)
+  (ha : DiamondNet.hexLayer DiamondNet.abcacb (↑a).k = true) (n : ℕ) (hn : 15 ≤ n) :
+  ↑(DiamondNet.crystalCoord a n) =
+    2 * ↑(DiamondNet.crystalCoord a (n - 1)) - ↑(DiamondNet.crystalCoord a (n - 2)) +
+          ↑(DiamondNet.crystalCoord a (n - 12)) -
+        2 * ↑(DiamondNet.crystalCoord a (n - 13)) +
+      ↑(DiamondNet.crystalCoord a (n - 14))
+'DiamondNet.a403066_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+DiamondNet.a403291_full (a : DiamondNet.Crystal DiamondNet.abcacb)
+  (ha : DiamondNet.cubicByHex DiamondNet.abcacb (↑a).k (↑a).top = true) :
+  (PowerSeries.mk fun n => ↑(DiamondNet.crystalCoord a n)) =
+    (1 + 2 * PowerSeries.X + 5 * PowerSeries.X ^ 2 + 5 * PowerSeries.X ^ 3 + 5 * PowerSeries.X ^ 4 +
+                          5 * PowerSeries.X ^ 5 +
+                        7 * PowerSeries.X ^ 6 +
+                      3 * PowerSeries.X ^ 7 +
+                    7 * PowerSeries.X ^ 8 +
+                  5 * PowerSeries.X ^ 9 +
+                5 * PowerSeries.X ^ 10 +
+              5 * PowerSeries.X ^ 11 +
+            5 * PowerSeries.X ^ 12 +
+          2 * PowerSeries.X ^ 13 +
+        PowerSeries.X ^ 14) *
+      ((1 - PowerSeries.X) ^ 2 * (1 - PowerSeries.X ^ 12)).invOfUnit 1
+'DiamondNet.a403291_full' depends on axioms: [propext, Classical.choice, Quot.sound]

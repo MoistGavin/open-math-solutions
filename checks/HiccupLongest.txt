@@ -1,0 +1,11 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HiccupLongest.lean  SHA-256 63a11b872444b88bd0422e7507a353a5a72c967fd1dc729782b96b8988a10178
+
+Hiccup.finiteLongest_eq (n : ℕ) : Hiccup.finiteLongest n = Hiccup.longest n
+'Hiccup.finiteLongest_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.Round.longest_at {n z r j m : ℕ} (h : Hiccup.Round z r j) (hj : 1 ≤ j) (rec : Hiccup.Record z r j m)
+  (lo : z + 2 ≤ n + 1) (hi : n + 1 < Hiccup.nextZ z r j + 2) :
+  Hiccup.updated m (Hiccup.nextR r j) (Hiccup.nextJ r j) (n + 1 - (z + 2)) = Hiccup.longest n
+'Hiccup.Round.longest_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.longestAt_eq (n : ℕ) : Hiccup.longestAt n = Hiccup.longest n
+'Hiccup.longestAt_eq' depends on axioms: [propext, Classical.choice, Quot.sound]

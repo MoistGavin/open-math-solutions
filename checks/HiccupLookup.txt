@@ -1,0 +1,12 @@
+Lean 4.33.1 with Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+HiccupLookup.lean  SHA-256 78209d4fd7f6d198c495bef1556a88fd8f5d7609f4c00ca470b9988b50292a01
+
+Hiccup.generation_spec {n : ℕ} (hn : 71 ≤ n) :
+  have g := Hiccup.generation n;
+  Hiccup.Round g.1 g.2.1 g.2.2 ∧ g.1 + 2 ≤ n ∧ n < Hiccup.nextZ g.1 g.2.1 g.2.2 + 2
+'Hiccup.generation_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.Round.read {z r j t k : ℕ} (h : Hiccup.Round z r j) (e : Hiccup.a t = z + 1) (ht : 1 ≤ t)
+  (hu : Hiccup.a (t + k) ≤ Hiccup.nextZ z r j) : Hiccup.a (t + k) = Hiccup.readAt z r j k
+'Hiccup.Round.read' depends on axioms: [propext, Classical.choice, Quot.sound]
+Hiccup.lookup_eq (n : ℕ) : Hiccup.lookup n = Hiccup.a n
+'Hiccup.lookup_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
